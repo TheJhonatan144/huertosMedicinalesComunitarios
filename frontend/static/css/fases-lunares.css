@@ -1,0 +1,82 @@
+/* Fases lunares (HU-043, HU-044). Usa los roles de paleta.css; no redefine colores globales. */
+.lunar { --lunar-luz: #f4eccd; --lunar-sombra: var(--al-cafe); }
+
+.lunar-heroe { background: var(--al-sauce-claro); padding: 1.75rem 2rem; border-radius: 1rem; }
+.lunar-ceja { color: var(--al-verde); text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; margin-bottom: .5rem; }
+
+.lunar-diseno { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 1.5rem; align-items: start; }
+.lunar-calendario-caja, .lunar-panel { background: var(--al-superficie); border: 1px solid var(--al-borde); border-radius: 1rem; padding: 1.25rem; }
+.lunar-panel { position: sticky; top: 1rem; }
+
+.lunar-navegacion { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.lunar-mes { margin: 0 .25rem; min-width: 11ch; text-align: center; flex: 1 1 auto; }
+.lunar-flecha { font-size: 1.4rem; line-height: 1; padding: .2rem .8rem; }
+.lunar-hoy { margin-left: auto; }
+
+.lunar-calendario { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: .3rem; }
+.lunar-calendario th { text-align: center; font-size: .8rem; font-weight: 600; color: var(--al-texto-suave); text-transform: capitalize; }
+.lunar-calendario td { padding: 0; vertical-align: top; }
+.lunar-dia {
+    display: flex; flex-direction: column; align-items: center; gap: .15rem; min-height: 5.2rem;
+    padding: .35rem .2rem; border-radius: .7rem; border: 1px solid transparent;
+    color: var(--al-texto); text-decoration: none; background: var(--al-fondo);
+    transition: background-color .15s ease, border-color .15s ease;
+}
+.lunar-dia:hover { background: var(--al-sauce-claro); border-color: var(--al-sauce); }
+.lunar-dia:focus-visible { outline: 3px solid var(--al-verde); outline-offset: 2px; }
+.lunar-numero { font-weight: 700; font-size: .9rem; align-self: flex-start; padding-left: .2rem; }
+.lunar-nombre { font-size: .68rem; line-height: 1.15; text-align: center; color: var(--al-texto-suave); }
+.lunar-dia.es-principal .lunar-nombre { color: var(--al-texto); font-weight: 600; }
+.lunar-dia.es-hoy { border: 2px solid var(--al-verde); }
+.lunar-dia.es-hoy .lunar-numero::after { content: " · hoy"; font-weight: 600; color: var(--al-verde); font-size: .7rem; }
+td[aria-selected="true"] .lunar-dia { background: var(--al-sauce-medio); border-color: var(--al-verde); }
+
+.lunar-icono { width: 1.9rem; height: 1.9rem; flex: none; }
+.lunar-disco { fill: var(--lunar-sombra); }
+.lunar-luz { fill: var(--lunar-luz); }
+.lunar-contorno { fill: none; stroke: color-mix(in srgb, var(--lunar-sombra) 60%, #fff); stroke-width: 2; }
+
+.lunar-leyenda { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
+.lunar-leyenda li { display: flex; align-items: center; gap: .3rem; font-size: .8rem; }
+.lunar-leyenda .lunar-icono { width: 1.3rem; height: 1.3rem; }
+
+.lunar-dibujo { display: block; width: min(200px, 60%); height: auto; margin: 0 auto 1rem; }
+.lunar-fase { font-size: 1.35rem; font-weight: 700; text-align: center; margin-bottom: .25rem; color: var(--al-titulo); }
+.lunar-datos { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
+.lunar-datos div { text-align: center; }
+.lunar-datos dt { font-size: .75rem; font-weight: 600; color: var(--al-texto-suave); text-transform: uppercase; letter-spacing: .06em; }
+.lunar-datos dd { margin: 0; font-size: 1.1rem; font-weight: 600; }
+
+.lunar-ciclo { border-top: 1px solid var(--al-borde); padding-top: 1rem; }
+.lunar-marcas { display: flex; justify-content: space-between; font-size: .65rem; color: var(--al-texto-suave); margin-top: -.2rem; }
+.lunar-marcas span { flex: 1; text-align: center; }
+.lunar-marcas span:first-child { text-align: left; }
+.lunar-marcas span:last-child { text-align: right; }
+.lunar-ciclo-acciones { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+.form-range:focus-visible { outline: 3px solid var(--al-verde); outline-offset: 4px; }
+
+.lunar-labores { border-top: 1px solid var(--al-borde); padding-top: 1rem; margin-top: 1rem; }
+.lunar-aviso { background: var(--al-oxido-claro); border-left: 4px solid var(--al-oxido); border-radius: .5rem; padding: .6rem .8rem; font-size: .85rem; }
+.lunar-fuente { font-size: .78rem; color: var(--al-texto-suave); margin-bottom: .25rem; }
+.lunar-fuente span { font-weight: 600; }
+.lunar-pendiente { font-size: .75rem; font-style: italic; color: var(--al-texto-suave); margin: 0; }
+
+@media (max-width: 991px) {
+    .lunar-diseno { grid-template-columns: 1fr; }
+    .lunar-panel { position: static; }
+}
+@media (max-width: 575px) {
+    .lunar-heroe { padding: 1.25rem; }
+    .lunar-calendario-caja, .lunar-panel { padding: .75rem; }
+    .lunar-calendario { border-spacing: .15rem; }
+    .lunar-dia { min-height: 3.6rem; padding: .25rem .1rem; }
+    .lunar-icono { width: 1.5rem; height: 1.5rem; }
+    /* En celular solo se escriben las fases principales; el nombre completo sigue en la etiqueta accesible. */
+    .lunar-dia:not(.es-principal) .lunar-nombre { display: none; }
+    .lunar-nombre { font-size: .58rem; }
+    .lunar-dia.es-hoy .lunar-numero::after { content: ""; }
+    .lunar-marcas span:nth-child(2), .lunar-marcas span:nth-child(4) { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lunar-dia { transition: none; }
+}
