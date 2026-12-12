@@ -51,14 +51,24 @@
             + ' A' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + sombraSweep + ' ' + c + ' ' + (c - r) + ' Z';
     }
 
+    // Además del trazo, el brillo de la luna y el anillo del ciclo se mueven con variables CSS del panel.
     function dibujar(f) {
         fraccionVisible = normalizar(f);
         luz.setAttribute('d', trazo(fraccionVisible, 100, 90));
+        panel.style.setProperty('--brillo', iluminado(fraccionVisible).toFixed(2));
+        panel.style.setProperty('--avance', (fraccionVisible * 100).toFixed(1));
     }
 
     function mostrarTexto(f, liFase) {
         var porcentaje = Math.round(iluminado(f) * 100);
+        if (fase.textContent !== nombre(liFase) && !movimientoReducido.matches) {
+            // Reinicia la animación corta del nombre cuando cambia la fase.
+            fase.classList.remove('cambia');
+            void fase.offsetWidth;
+            fase.classList.add('cambia');
+        }
         fase.textContent = nombre(liFase);
+        panel.style.setProperty('--ilum', porcentaje + '%');
         tituloDibujo.textContent = 'Dibujo de la luna: ' + nombre(liFase);
         iluminacion.textContent = porcentaje;
         edad.textContent = (normalizar(f) * CICLO).toFixed(1).replace('.', ',');
@@ -76,7 +86,7 @@
         var origen = fraccionVisible;
         var delta = normalizar(destino - origen + 0.5) - 0.5;
         var inicio = null;
-        var duracion = 450;
+        var duracion = 650;
         function paso(t) {
             if (inicio === null) inicio = t;
             var p = Math.min(1, (t - inicio) / duracion);
