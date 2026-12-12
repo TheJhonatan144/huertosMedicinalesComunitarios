@@ -3,6 +3,7 @@ package ec.edu.epn.huertos.lunar.aplicacion;
 import ec.edu.epn.huertos.lunar.dominio.CalculadoraLunar;
 import ec.edu.epn.huertos.lunar.dominio.DibujoLuna;
 import ec.edu.epn.huertos.lunar.dominio.EstadoLunar;
+import ec.edu.epn.huertos.lunar.dominio.FaseLunar;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -123,6 +124,28 @@ public class FasesLunaresServicio {
     /** Términos shuar de esta página, con su página del diccionario. */
     public VocabularioShuar vocabulario() {
         return vocabulario;
+    }
+
+    /** Archivo para descargar: nombre y contenido iCalendar. */
+    public record Exportacion(String nombreArchivo, String contenido) {}
+
+    /** Lunas nuevas y llenas del mes, en el día que les asigna el calendario. */
+    public List<EstadoLunar> lunasNuevasYLlenas(YearMonth pedido) {
+        YearMonth mes = mesValido(pedido);
+        List<EstadoLunar> resultado = new ArrayList<>();
+        for (LocalDate dia = mes.atDay(1); !dia.isAfter(mes.atEndOfMonth()); dia = dia.plusDays(1)) {
+            EstadoLunar estado = CalculadoraLunar.estadoDelDia(dia);
+            if (estado.fase() == FaseLunar.NUEVA || estado.fase() == FaseLunar.LLENA) resultado.add(estado);
+        }
+        return resultado;
+    }
+
+    /** Lunas nuevas y llenas del mes como archivo .ics para cualquier calendario. */
+    public Exportacion exportarMes(YearMonth pedido) {
+        YearMonth mes = mesValido(pedido);
+        String contenido = CalendarioIcs.generar(
+                calendario(mes).titulo(), lunasNuevasYLlenas(mes), labores, reloj.instant());
+        return new Exportacion("fases-lunares-" + mes + ".ics", contenido);
     }
 
     /** Estado de la luna hoy en Ecuador, para la cabecera de la página. */

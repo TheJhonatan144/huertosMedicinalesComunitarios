@@ -24,9 +24,17 @@ Como es el ciclo medio, la fecha puede diferir hasta en un día de la fase real.
 ## Labores tradicionales
 
 - Los textos están en `src/main/resources/lunar/labores-lunares.yml`, nunca en la plantilla.
-- Cada periodo lleva su fuente y un estado. Todos están en `PENDIENTE` hasta acordarlos con Camila.
+- Cada labor lleva su propia fuente (autor, año y página) y, si corresponde, el tipo de actividad del huerto con el que se registra (`TipoActividad`: abonado orgánico, siembra, cosecha o mantenimiento). Una labor sin fuente válida no se muestra.
+- Cada periodo tiene un estado. Todos están en `PENDIENTE` hasta acordarlos con Camila.
 - La página los presenta como saber tradicional, no como recomendación técnica comprobada.
-- Menguante no tiene labores todavía: no se encontró una fuente citable. La página lo dice en lugar de inventar un texto.
+- Fuentes: Mera Andrade et al. (2017), UNIANDES EPISTEME 4(1), p. 40, y Guerrero Portillo y Meneses Quelal (2024), Reciena 4(3), tabla 1, p. 47. No se encontró una publicación del MAG ni del INIAP sobre labores según la luna.
+- Las tradiciones cambian según la región; por ejemplo, en Santa Elena se recoge la siembra en menguante (Balmaseda Espinosa et al., 2019).
+
+## Exportar al calendario
+
+- El botón «Agregar al calendario» descarga un archivo `.ics` con las lunas nuevas y llenas del mes visible, como eventos de día completo. Lo abren Google Calendar, Outlook y el calendario del celular.
+- Cada evento trae en su descripción las labores tradicionales del periodo, el aviso y las fuentes.
+- Usa la misma ruta pública con un parámetro: `/fases-lunares?mes=2026-12&formato=ics`. Así no hubo que tocar la configuración de seguridad.
 
 ## Accesibilidad
 
@@ -55,7 +63,8 @@ Como es el ciclo medio, la fecha puede diferir hasta en un día de la fase real.
 
 - `CalculadoraLunarTest`: 14 fechas del almanaque del USNO («Dates of Primary Phases of the Moon», 2026 y 2027), con margen de ±1 día, más casos de borde del cálculo.
 - `DibujoLunaTest`: trazado SVG de la parte iluminada.
-- `FasesLunaresServicioTest`: armado del calendario, día de hoy, límites de meses y lectura de labores.
+- `FasesLunaresServicioTest`: armado del calendario, día de hoy, límites de meses, lectura de labores con fuente y tipo de actividad, y lunas nuevas y llenas del mes.
+- `CalendarioIcsTest`: eventos de día completo, labores y fuentes en la descripción, líneas de máximo 75 octetos y escape de caracteres.
 - `FasesLunaresPaginaTest`: la página es pública, renderiza el calendario, el panel, el deslizador, la fuente y el enlace del menú, y tolera parámetros inválidos.
 
 ## Guion de demostración (fases lunares)
@@ -67,5 +76,6 @@ Como es el ciclo medio, la fecha puede diferir hasta en un día de la fase real.
 5. Mover el deslizador de un extremo a otro: la sombra avanza, cambian el nombre y el porcentaje, y aparece «Volver al día elegido».
 6. Pulsar «Reproducir» para recorrer el ciclo y luego pausar.
 7. Solo con teclado: Tab hasta el calendario, mover con las flechas y elegir con Enter. Pasar del último día del mes con la flecha derecha para mostrar que carga el mes siguiente.
-8. Mostrar la sección de labores: el aviso de saber tradicional, la fuente citada y la marca «Texto en revisión por el equipo». En menguante se ve el mensaje de que aún no hay labores con fuente.
+8. Mostrar la sección de labores: el aviso de saber tradicional, la fuente citada , la etiqueta «Se registra como …» y la marca «Texto en revisión por el equipo». Ahora menguante también tiene labores.
+8b. Pulsar «Agregar al calendario» y abrir el archivo en el calendario del celular o de Google.
 9. Opcional: activar «Reducir movimiento» en el sistema y recargar. Ya no hay animación y el botón «Reproducir» desaparece.

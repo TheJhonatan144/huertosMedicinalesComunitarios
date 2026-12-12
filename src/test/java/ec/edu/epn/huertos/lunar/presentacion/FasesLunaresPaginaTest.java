@@ -4,6 +4,7 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import ec.edu.epn.huertos.compartido.configuracion.SeguridadConfig;
@@ -81,5 +82,36 @@ class FasesLunaresPaginaTest {
                 .andExpect(content().string(containsString("class=\"lunar-hoy-chip\"")))
                 .andExpect(content().string(containsString("class=\"lunar-shuar\" lang=\"jiv\">nantu</span>")))
                 .andExpect(content().string(containsString("% iluminada")));
+    }
+
+    @Test
+    void lasLaboresMuestranSuTipoDeActividadYSusFuentesNumeradas() throws Exception {
+        mvc.perform(get("/fases-lunares").param("mes", "2026-12").param("dia", "2026-12-24"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("class=\"lunar-labor-actividad\"")))
+                .andExpect(content().string(containsString("<strong>Cosecha</strong>")))
+                .andExpect(content().string(containsString("<strong>Mantenimiento del huerto</strong>")))
+                .andExpect(content().string(containsString("Reciena, 4(3), p. 47")))
+                .andExpect(content().string(not(containsString("Todavía no hay labores registradas"))));
+    }
+
+    @Test
+    void ofreceAgregarLasLunasDelMesAlCalendario() throws Exception {
+        mvc.perform(get("/fases-lunares").param("mes", "2026-12"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("href=\"/fases-lunares?mes=2026-12&amp;formato=ics\"")))
+                .andExpect(content().string(containsString("download=\"fases-lunares-2026-12.ics\"")))
+                .andExpect(content().string(containsString("Agregar al calendario")));
+    }
+
+    @Test
+    void laExportacionEsPublicaYDevuelveUnArchivoIcs() throws Exception {
+        mvc.perform(get("/fases-lunares").param("mes", "2026-12").param("formato", "ics"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Type", containsString("text/calendar")))
+                .andExpect(header().string("Content-Disposition", containsString("fases-lunares-2026-12.ics")))
+                .andExpect(content().string(containsString("BEGIN:VCALENDAR")))
+                .andExpect(content().string(containsString("SUMMARY:Luna nueva")))
+                .andExpect(content().string(containsString("SUMMARY:Luna llena")));
     }
 }
