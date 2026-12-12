@@ -178,6 +178,17 @@ td[aria-selected="true"] .lunar-disco { fill: #2a2740; }
 .lunar-aviso { background: var(--al-oxido-claro); border-left: 4px solid var(--al-oxido); border-radius: .5rem; padding: .6rem .8rem; font-size: .85rem; }
 .lunar-fuente { font-size: .78rem; color: var(--al-texto-suave); margin-bottom: .25rem; }
 .lunar-fuente > span { font-weight: 600; }
+.lunar-lista-labores { padding-left: 1.1rem; }
+.lunar-lista-labores li { margin-bottom: .45rem; }
+.lunar-labor-actividad {
+    display: inline-block; margin-left: .35rem; padding: .05rem .5rem; border-radius: 999px;
+    font-size: .72rem; background: rgba(46, 125, 50, .12); color: #1b5e20;
+}
+.lunar-labor-ref { font-weight: 600; color: var(--al-texto-suave); margin-left: .15rem; }
+.lunar-fuentes { padding-left: 1.1rem; }
+.lunar-fuentes li { margin-bottom: .2rem; }
+.lunar-exportar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .75rem; }
+.lunar-exportar small { color: var(--al-texto-suave); }
 .lunar-pendiente { font-size: .75rem; font-style: italic; color: var(--al-texto-suave); margin: 0; }
 
 /* ---------- Vocabulario shuar ---------- */

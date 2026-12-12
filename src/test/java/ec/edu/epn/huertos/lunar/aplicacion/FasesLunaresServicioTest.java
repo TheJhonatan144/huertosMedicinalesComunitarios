@@ -2,6 +2,7 @@ package ec.edu.epn.huertos.lunar.aplicacion;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import ec.edu.epn.huertos.actividades.dominio.TipoActividad;
 import ec.edu.epn.huertos.lunar.dominio.CalculadoraLunar;
 import ec.edu.epn.huertos.lunar.dominio.FaseLunar;
 import ec.edu.epn.huertos.lunar.dominio.PeriodoLunar;
@@ -9,7 +10,9 @@ import ec.edu.epn.huertos.lunar.dominio.PeriodoLunar;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.springframework.core.io.ByteArrayResource;
 
+import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -93,16 +96,93 @@ class FasesLunaresServicioTest {
         LaboresLunares labores = servicio.labores();
         assertThat(labores.aviso()).contains("saber tradicional").contains("No son una");
         assertThat(labores.todas()).extracting(LaboresLunares.Labores::periodo).containsExactly(PeriodoLunar.values());
-        assertThat(labores.de(PeriodoLunar.LLENA).tieneFuente()).isTrue();
-        assertThat(labores.de(PeriodoLunar.LLENA).fuente()).contains("UNIANDES EPISTEME");
-        assertThat(labores.todas())
-                .filteredOn(LaboresLunares.Labores::tieneFuente)
-                .allSatisfy(l -> assertThat(l.fuente()).isNotBlank());
+        assertThat(labores.todas()).allSatisfy(l -> {
+            assertThat(l.tieneFuente()).isTrue();
+            assertThat(l.labores()).allSatisfy(labor -> assertThat(labor.fuente()).isNotBlank());
+        });
+        assertThat(labores.de(PeriodoLunar.LLENA).fuentes())
+                .anySatisfy(f -> assertThat(f).contains("UNIANDES EPISTEME").contains("p. 40"))
+                .anySatisfy(f -> assertThat(f).contains("Reciena").contains("p. 47"));
     }
 
     @Test
-    void unPeriodoSinFuenteNoSeMuestraComoLabor() {
-        assertThat(servicio.labores().de(PeriodoLunar.MENGUANTE).tieneFuente()).isFalse();
+    void cadaLaborSeUneConSuTipoDeActividadCuandoCorresponde() {
+        LaboresLunares labores = servicio.labores();
+        assertThat(actividades(labores, PeriodoLunar.NUEVA)).contains(TipoActividad.ABONADO_ORGANICO);
+        assertThat(actividades(labores, PeriodoLunar.CRECIENTE)).contains(TipoActividad.SIEMBRA);
+        assertThat(actividades(labores, PeriodoLunar.LLENA)).contains(TipoActividad.COSECHA);
+        assertThat(actividades(labores, PeriodoLunar.MENGUANTE)).contains(TipoActividad.MANTENIMIENTO);
+        assertThat(labores.de(PeriodoLunar.LLENA).labores())
+                .filteredOn(l -> l.texto().startsWith("Evitar sembrar"))
+                .singleElement()
+                .satisfies(l -> assertThat(l.tieneActividad()).isFalse());
+    }
+
+    @Test
+    void menguanteYaTieneLaboresConFuente() {
+        var menguante = servicio.labores().de(PeriodoLunar.MENGUANTE);
+        assertThat(menguante.tieneFuente()).isTrue();
+        assertThat(menguante.labores()).extracting(LaboresLunares.Labor::texto).anyMatch(t -> t.startsWith("Podar"));
+        assertThat(menguante.acordado()).isFalse();
+    }
+
+    @Test
+    void unaLaborSinFuenteValidaNoSePublicaYUnaActividadDesconocidaSeIgnora() {
+        String yml = """
+                aviso: Prueba
+                fuentes:
+                  libro: Libro de prueba, p. 3.
+                periodos:
+                  NUEVA:
+                    estado: ACORDADO
+                    labores:
+                      - texto: Con fuente
+                        actividad: SIEMBRA
+                        fuente: libro
+                      - texto: Fuente que no existe
+                        fuente: otra
+                      - texto: Sin fuente
+                      - texto: Actividad inventada
+                        actividad: VOLAR
+                        fuente: libro
+                """;
+        LaboresLunares labores = LaboresLunares.desde(new ByteArrayResource(yml.getBytes(StandardCharsets.UTF_8)));
+        var nueva = labores.de(PeriodoLunar.NUEVA);
+        assertThat(nueva.acordado()).isTrue();
+        assertThat(nueva.labores()).extracting(LaboresLunares.Labor::texto)
+                .containsExactly("Con fuente", "Actividad inventada");
+        assertThat(nueva.labores().get(0).actividad()).isEqualTo(TipoActividad.SIEMBRA);
+        assertThat(nueva.labores().get(1).actividad()).isNull();
+        assertThat(nueva.fuentes()).containsExactly("Libro de prueba, p. 3.");
+        assertThat(labores.de(PeriodoLunar.LLENA).tieneFuente()).isFalse();
+    }
+
+    @Test
+    void lasLunasNuevasYLlenasDelMesSonLasDelCalendario() {
+        var principales = servicio.lunasNuevasYLlenas(YearMonth.of(2026, 12));
+        assertThat(principales).isNotEmpty()
+                .allSatisfy(e -> assertThat(e.fase()).isIn(FaseLunar.NUEVA, FaseLunar.LLENA))
+                .allSatisfy(e -> assertThat(YearMonth.from(e.fecha())).isEqualTo(YearMonth.of(2026, 12)));
+        assertThat(principales).extracting(e -> e.fase()).contains(FaseLunar.NUEVA, FaseLunar.LLENA);
+        var delCalendario = dias(servicio.calendario(YearMonth.of(2026, 12))).stream()
+                .map(FasesLunaresServicio.Dia::estado)
+                .filter(e -> e.fase() == FaseLunar.NUEVA || e.fase() == FaseLunar.LLENA)
+                .toList();
+        assertThat(principales).isEqualTo(delCalendario);
+    }
+
+    @Test
+    void exportarMesDaUnArchivoIcsConNombreDelMes() {
+        var archivo = servicio.exportarMes(YearMonth.of(2026, 12));
+        assertThat(archivo.nombreArchivo()).isEqualTo("fases-lunares-2026-12.ics");
+        assertThat(archivo.contenido()).startsWith("BEGIN:VCALENDAR\r\n").contains("SUMMARY:Luna llena");
+    }
+
+    private static List<TipoActividad> actividades(LaboresLunares labores, PeriodoLunar periodo) {
+        return labores.de(periodo).labores().stream()
+                .map(LaboresLunares.Labor::actividad)
+                .filter(Objects::nonNull)
+                .toList();
     }
 
     private static List<FasesLunaresServicio.Dia> dias(FasesLunaresServicio.Calendario calendario) {

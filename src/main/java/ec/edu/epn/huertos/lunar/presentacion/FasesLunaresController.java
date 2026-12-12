@@ -6,11 +6,16 @@ import ec.edu.epn.huertos.lunar.dominio.DibujoLuna;
 import ec.edu.epn.huertos.lunar.dominio.EstadoLunar;
 import ec.edu.epn.huertos.lunar.dominio.FaseLunar;
 
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.DateTimeParseException;
@@ -65,7 +70,19 @@ public class FasesLunaresController {
         model.addAttribute("trazoHoy", DibujoLuna.trazoIluminado(hoy.fraccion(), 100, 90));
         model.addAttribute("shuar", servicio.vocabulario().porClave());
         model.addAttribute("vocabulario", servicio.vocabulario());
+        model.addAttribute("principalesMes", servicio.lunasNuevasYLlenas(calendario.mes()));
         return "publico/fases-lunares";
+    }
+
+    /** Lunas nuevas y llenas del mes como archivo .ics (misma ruta pública, con formato=ics). */
+    @GetMapping(value = "/fases-lunares", params = "formato=ics")
+    ResponseEntity<byte[]> exportarCalendario(@RequestParam(required = false) String mes) {
+        FasesLunaresServicio.Exportacion archivo = servicio.exportarMes(mes(mes));
+        return ResponseEntity.ok()
+                .contentType(new MediaType("text", "calendar", StandardCharsets.UTF_8))
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.attachment().filename(archivo.nombreArchivo()).build().toString())
+                .body(archivo.contenido().getBytes(StandardCharsets.UTF_8));
     }
 
     private static YearMonth mes(String texto) {

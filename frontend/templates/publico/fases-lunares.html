@@ -129,6 +129,15 @@
                 </tbody>
             </table>
 
+            <div class="lunar-exportar">
+                <a class="btn btn-sm btn-outline-huerto" download
+                   th:href="@{/fases-lunares(mes=${calendario.mes()}, formato='ics')}"
+                   th:attr="download=${'fases-lunares-' + calendario.mes() + '.ics'}">Agregar al calendario</a>
+                <small>Lunas nuevas y llenas de <span th:text="${calendario.titulo()}">Diciembre 2026</span>
+                    (<span th:each="e, it : ${principalesMes}"><span th:text="${e.fase().nombre() + ' ' + e.fecha().dayOfMonth}">Luna nueva 9</span><span th:unless="${it.last}">, </span></span>),
+                    para el calendario de tu celular o de tu correo.</small>
+            </div>
+
             <!-- Leyenda de las ocho fases. js/fases-lunares.js también la usa para nombrar la fase del deslizador. -->
             <ul class="lunar-leyenda" id="lunar-fases" aria-label="Fases del ciclo lunar">
                 <li th:each="l : ${leyenda}" th:with="f=${l.fase()}"
@@ -198,8 +207,18 @@
                 <div th:each="l : ${labores.todas()}" class="lunar-labores-periodo"
                      th:attr="data-periodo=${l.periodo().name()}" th:hidden="${l.periodo() != detalle.fase().periodo()}">
                     <th:block th:if="${l.tieneFuente()}">
-                        <ul class="mb-2"><li th:each="texto : ${l.labores()}" th:text="${texto}">Labor</li></ul>
-                        <p class="lunar-fuente"><span>Fuente:</span> <cite th:text="${l.fuente()}">Fuente</cite></p>
+                        <ul class="lunar-lista-labores mb-2">
+                            <li th:each="labor : ${l.labores()}">
+                                <span class="lunar-labor-texto" th:text="${labor.texto()}">Labor</span>
+                                <span class="lunar-labor-actividad" th:if="${labor.tieneActividad()}">Se registra como
+                                    <strong th:text="${labor.actividad().etiqueta()}">Siembra</strong></span>
+                                <sup class="lunar-labor-ref" th:text="${l.fuentes().indexOf(labor.fuente()) + 1}"
+                                     th:attr="aria-label=${'Fuente ' + (l.fuentes().indexOf(labor.fuente()) + 1)}">1</sup>
+                            </li>
+                        </ul>
+                        <ol class="lunar-fuente lunar-fuentes">
+                            <li th:each="f : ${l.fuentes()}"><cite th:text="${f}">Fuente</cite></li>
+                        </ol>
                         <p class="lunar-pendiente" th:unless="${l.acordado()}">Texto en revisión por el equipo.</p>
                     </th:block>
                     <p class="text-muted mb-0" th:unless="${l.tieneFuente()}">Todavía no hay labores registradas con su fuente para este periodo.</p>
