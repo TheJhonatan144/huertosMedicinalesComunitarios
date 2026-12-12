@@ -35,6 +35,22 @@ Como es el ciclo medio, la fecha puede diferir hasta en un día de la fase real.
 - Con `prefers-reduced-motion` no hay transiciones ni animación de la sombra, y el botón «Reproducir» se oculta.
 - Funciona sin JavaScript: cada día es un enlace normal.
 
+## Vocabulario shuar (observación de la docente)
+
+- Solo dentro de esta página: el título lleva «nantu» (luna) y, debajo del calendario, el bloque «Palabras shuar del cielo y del huerto» muestra 14 palabras con su página.
+- Las palabras están en `src/main/resources/lunar/vocabulario-shuar.yml`, no en la plantilla. Cada una lleva clave, español, categoría y página impresa del *Chicham nekátai – Diccionario ilustrado shuar* (UNICEF, DINEIB, EIBAMAZ, 2008). Páginas revisadas a mano el 12/12/2026.
+- Sin página o sin fuente, el término no se muestra (misma regla que RN-IDI-01). Si falta la palabra de una clave, la página muestra solo el español.
+- Cada palabra shuar va con `lang="jiv"` para que los lectores de pantalla la identifiquen.
+- El menú, los títulos generales y el glosario son de Camila (HU-041, HU-042). Cuando exista su catálogo, estas entradas pueden pasar tal cual a su archivo; la página solo pide términos por clave.
+- El diccionario no trae saberes sobre la luna ni calendarios de siembra, así que no sirve como fuente de labores.
+
+## Diseño y animación
+
+- Cabecera de cielo nocturno con estrellas que titilan, una estrella fugaz, colinas con plantas y la luna de hoy con su brillo.
+- El día elegido se ve como una ventana de noche dentro del calendario; hoy tiene un latido suave; los días se elevan al pasar el ratón.
+- El panel dibuja la luna con cráteres y un borde de sombra suave; el brillo crece con la iluminación y un anillo muestra en qué parte del ciclo va.
+- Con `prefers-reduced-motion` se apagan todas las animaciones y transiciones de la página.
+
 ## Pruebas
 
 - `CalculadoraLunarTest`: 14 fechas del almanaque del USNO («Dates of Primary Phases of the Moon», 2026 y 2027), con margen de ±1 día, más casos de borde del cálculo.

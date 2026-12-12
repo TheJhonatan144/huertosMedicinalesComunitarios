@@ -62,4 +62,24 @@ class FasesLunaresPaginaTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(not(containsString("no-es-mes"))));
     }
+
+    @Test
+    void muestraVocabularioShuarMarcadoConSuIdiomaYSuPagina() throws Exception {
+        mvc.perform(get("/fases-lunares").param("mes", "2026-12"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("lang=\"jiv\">nantu</span>")))
+                .andExpect(content().string(containsString("lang=\"jiv\">yaa</span>")))
+                .andExpect(content().string(containsString("Palabras shuar del cielo y del huerto")))
+                .andExpect(content().string(containsString("Diccionario, p. <span>71</span>")))
+                .andExpect(content().string(containsString("Chicham nekátai")));
+    }
+
+    @Test
+    void laCabeceraMuestraLaLunaDeHoy() throws Exception {
+        mvc.perform(get("/fases-lunares"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("class=\"lunar-hoy-chip\"")))
+                .andExpect(content().string(containsString("class=\"lunar-shuar\" lang=\"jiv\">nantu</span>")))
+                .andExpect(content().string(containsString("% iluminada")));
+    }
 }

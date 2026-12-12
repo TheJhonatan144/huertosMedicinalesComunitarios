@@ -59,6 +59,12 @@ public class FasesLunaresController {
         model.addAttribute("labores", servicio.labores());
         model.addAttribute("cicloDias", CalculadoraLunar.CICLO_DIAS);
         model.addAttribute("leyenda", LEYENDA);
+        EstadoLunar hoy = servicio.estadoDeHoy();
+        model.addAttribute("estadoHoy", hoy);
+        model.addAttribute("fechaHoy", FasesLunaresServicio.fechaLarga(hoy.fecha()));
+        model.addAttribute("trazoHoy", DibujoLuna.trazoIluminado(hoy.fraccion(), 100, 90));
+        model.addAttribute("shuar", servicio.vocabulario().porClave());
+        model.addAttribute("vocabulario", servicio.vocabulario());
         return "publico/fases-lunares";
     }
 

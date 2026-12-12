@@ -30,14 +30,21 @@ public class FasesLunaresServicio {
     private static final Locale ES = Locale.forLanguageTag("es-EC");
 
     private final LaboresLunares labores;
+    private final VocabularioShuar vocabulario;
     private final Clock reloj;
 
     public FasesLunaresServicio() {
-        this(LaboresLunares.desdeClasspath(), Clock.system(CalculadoraLunar.ZONA_ECUADOR));
+        this(LaboresLunares.desdeClasspath(), VocabularioShuar.desdeClasspath(),
+                Clock.system(CalculadoraLunar.ZONA_ECUADOR));
     }
 
     FasesLunaresServicio(LaboresLunares labores, Clock reloj) {
+        this(labores, VocabularioShuar.desdeClasspath(), reloj);
+    }
+
+    FasesLunaresServicio(LaboresLunares labores, VocabularioShuar vocabulario, Clock reloj) {
         this.labores = labores;
+        this.vocabulario = vocabulario;
         this.reloj = reloj;
     }
 
@@ -111,6 +118,16 @@ public class FasesLunaresServicio {
 
     public LaboresLunares labores() {
         return labores;
+    }
+
+    /** Términos shuar de esta página, con su página del diccionario. */
+    public VocabularioShuar vocabulario() {
+        return vocabulario;
+    }
+
+    /** Estado de la luna hoy en Ecuador, para la cabecera de la página. */
+    public EstadoLunar estadoDeHoy() {
+        return CalculadoraLunar.estadoDelDia(hoy());
     }
 
     private Dia dia(LocalDate fecha, YearMonth mes, LocalDate hoy) {
