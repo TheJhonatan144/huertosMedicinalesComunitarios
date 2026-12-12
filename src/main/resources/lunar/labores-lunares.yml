@@ -1,0 +1,36 @@
+# Labores del huerto asociadas tradicionalmente a cada periodo lunar (RF-LUN-02, HU-044).
+#
+# Reglas:
+#   - Se presentan como saber tradicional, NO como recomendación comprobada.
+#   - Cada periodo lleva su fuente. Sin fuente, la pantalla no muestra labores y avisa que faltan.
+#   - estado: PENDIENTE mientras Camila (analista) no apruebe el texto; ACORDADO cuando lo haga.
+#   - Las plantillas no deben escribir estos textos: se editan solo aquí.
+#
+# Fuente consultada (borrador de Jhonatan, 12/12/2026):
+#   Mera Andrade, R. I., Artieda Rojas, J., Muñoz Espinoza, M. y Romero Viamonte, K. (2017).
+#   Influencia lunar en cultivos, animales y ser humano. UNIANDES EPISTEME, 4(1), p. 40.
+#   https://dialnet.unirioja.es/descarga/articulo/6756394.pdf
+aviso: >-
+  Estas labores provienen del saber tradicional de comunidades agrícolas. No son una
+  recomendación técnica comprobada: consulta también la experiencia de tu comunidad.
+periodos:
+  NUEVA:
+    estado: PENDIENTE
+    labores:
+      - Dejar reposar el suelo.
+      - Preparar la tierra antes de sembrar.
+    fuente: "Mera Andrade et al. (2017), Influencia lunar en cultivos, animales y ser humano, UNIANDES EPISTEME 4(1), p. 40."
+  CRECIENTE:
+    estado: PENDIENTE
+    labores:
+      - Acompañar el crecimiento de las plantas ya sembradas; se dice que la luz de la luna lo favorece.
+    fuente: "Mera Andrade et al. (2017), Influencia lunar en cultivos, animales y ser humano, UNIANDES EPISTEME 4(1), p. 40."
+  LLENA:
+    estado: PENDIENTE
+    labores:
+      - Evitar sembrar y trasplantar; la tradición lo asocia con más plagas.
+    fuente: "Mera Andrade et al. (2017), Influencia lunar en cultivos, animales y ser humano, UNIANDES EPISTEME 4(1), p. 40."
+  MENGUANTE:
+    estado: PENDIENTE
+    labores: []
+    fuente: ""
