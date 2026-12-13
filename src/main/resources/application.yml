@@ -24,6 +24,11 @@ spring:
       max-request-size: 56MB
   thymeleaf:
     cache: true
+  web:
+    # Spring Boot 4 movió estas opciones desde server.error (ya obsoletas e ignoradas).
+    error:
+      include-message: never
+      include-stacktrace: never
 
 server:
   # Render (y otros servicios en la nube) indican el puerto con la variable PORT; en local se usa 8080.
@@ -36,9 +41,6 @@ server:
       cookie:
         http-only: true
         same-site: lax
-  error:
-    include-message: never
-    include-stacktrace: never
 
 management:
   endpoints:
