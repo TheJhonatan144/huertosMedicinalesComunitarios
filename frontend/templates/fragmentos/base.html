@@ -11,6 +11,7 @@
     <link rel="stylesheet" th:href="@{/css/app.css(v='20261111')}">
     <link rel="stylesheet" th:href="@{/css/interior.css(v='20261112c')}">
     <link rel="stylesheet" th:href="@{/css/huerto-virtual.css(v='20261113c')}">
+    <link rel="stylesheet" th:href="@{/css/juego.css(v='3')}">
 </head>
 <body class="d-flex flex-column min-vh-100">
 <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
@@ -35,10 +36,13 @@
                     <li class="nav-item"><a class="nav-link" th:href="@{/gestor}">Mi comunidad</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/gestor/actividades}">Actividades</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/gestor/plantas}">Plantas</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/gestor/bodega}">Bodega</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Más</a>
                         <ul class="dropdown-menu al-menu">
+                            <li><a class="dropdown-item" th:href="@{/gestor/misiones}">Misiones</a></li>
                             <li><a class="dropdown-item" th:href="@{/gestor/integrantes}">Integrantes</a></li>
+                            <li><a class="dropdown-item" th:href="@{/gestor/huerto}">Datos del huerto</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" th:href="@{/mapa}">Mapa</a></li>
                             <li><a class="dropdown-item" th:href="@{/ranking}">Ranking</a></li>
@@ -70,6 +74,7 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Más</a>
                         <ul class="dropdown-menu al-menu">
+                            <li><a class="dropdown-item" th:href="@{/revision/siembras}">Siembras por revisar</a></li>
                             <li><a class="dropdown-item" th:href="@{/revision/historial}">Historial</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" th:href="@{/mapa}">Mapa</a></li>
@@ -169,8 +174,9 @@
         Los datos y textos de demostración son ficticios o ilustrativos; no constituyen recomendaciones clínicas.
     </div>
 </footer>
+<link rel="stylesheet" th:href="@{/css/juego.css(v='3')}">
 <script th:src="@{/vendor/bootstrap/bootstrap.bundle.min.js}"></script>
-<script th:src="@{/js/app.js}"></script>
+<script th:src="@{/js/app.js(v='2')}"></script>
 <script th:src="@{/js/interior.js(v='20261111')}"></script>
 </body>
 </html>
