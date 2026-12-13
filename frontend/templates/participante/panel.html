@@ -10,7 +10,7 @@
     </div>
 
     <div class="row g-3 mb-4">
-        <div class="col-md-4"><div class="card tarjeta-huerto h-100"><div class="card-body">
+        <div class="col-md-4"><div class="card tarjeta-huerto h-100"><img class="jg-emblema" width="52" height="52" th:src="@{/img/juego/estrella.svg}" alt=""><div class="card-body">
             <div class="small text-muted">Mis puntos individuales</div>
             <div class="display-6" th:text="${panel.puntos().puntos()}">0</div>
             <div>Nivel: <strong th:text="${panel.puntos().nivel().etiqueta()}">Aprendiz</strong></div>
@@ -19,12 +19,12 @@
             <div class="small text-muted" th:if="${panel.puntos().siguiente() == null}">Alcanzaste el nivel más alto.</div>
             <div th:replace="~{fragmentos/componentes :: progresoNivel(${panel.puntos()})}"></div>
         </div></div></div>
-        <div class="col-md-4"><div class="card tarjeta-huerto h-100"><div class="card-body">
+        <div class="col-md-4"><div class="card tarjeta-huerto h-100"><img class="jg-emblema" width="52" height="52" th:src="@{/img/juego/estrella.svg}" alt=""><div class="card-body">
             <div class="small text-muted">Puntos comunitarios (aparte de los individuales)</div>
             <div class="display-6" th:text="${panel.puntosComunitarios()}">0</div>
             <a th:href="@{/ranking}">Ver ranking</a>
         </div></div></div>
-        <div class="col-md-4"><div class="card tarjeta-huerto h-100"><div class="card-body">
+        <div class="col-md-4"><div class="card tarjeta-huerto h-100"><img class="jg-emblema" width="52" height="52" th:src="@{/img/juego/estrella.svg}" alt=""><div class="card-body">
             <div class="small text-muted mb-1">Huerto virtual de mi comunidad</div>
             <div th:replace="~{fragmentos/componentes :: progreso(${panel.progreso()})}"></div>
         </div></div></div>

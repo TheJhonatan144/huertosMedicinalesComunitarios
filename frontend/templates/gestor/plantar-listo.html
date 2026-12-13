@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(titulo='Plantar: listo', contenido=~{::#asistente}, avisosPlantas=true)}">
+<body>
+<section id="asistente" class="as-caja as-angosta">
+    <ol th:replace="~{fragmentos/asistente :: pasos(3)}"></ol>
+    <div class="plantas-panel text-center">
+        <img class="as-estrella" th:src="@{/img/juego/estrella.svg}" alt="" width="72" height="72">
+        <h1 class="h2" th:text="${planta.plantada} ? '¡' + ${planta.nombreComun} + ' ya está en tu huerto!' : ${planta.nombreComun} + ' quedó en tu lista'">Listo</h1>
+        <p th:text="|${planta.cantidad} ${planta.cantidad == 1 ? 'planta' : 'plantas'}|"></p>
+        <p class="text-muted" th:if="${planta.plantada and planta.estadoRevision.name() == 'PENDIENTE'}">
+            El Ministerio de Salud revisará la siembra. Mientras tanto se ve en tu huerto como «En revisión».
+        </p>
+        <p class="text-muted" th:unless="${planta.plantada}">Cuando la siembres, toca «+» en el huerto y elígela otra vez.</p>
+        <div class="as-acciones justify-content-center">
+            <a class="btn btn-huerto btn-lg" th:href="@{/gestor(nueva=${planta.nombreComun})} + '#mi-huerto'">Ver mi huerto</a>
+            <a class="btn btn-outline-success" th:href="@{/gestor/plantar}">Plantar otra</a>
+            <a class="btn btn-outline-success" th:href="@{/gestor/actividades/nueva}">Registrar actividad con foto</a>
+        </div>
+        <p class="small text-muted mb-0">Los puntos se ganan al registrar actividades y que sean aprobadas.</p>
+    </div>
+</section>
+</body>
+</html>
