@@ -13,6 +13,16 @@
         }, 0);
     });
 
+    // Contador: <button data-paso="1" data-para="idDelCampo">
+    document.addEventListener('click', function (evento) {
+        var boton = evento.target.closest('[data-paso]');
+        var campo = boton && document.getElementById(boton.getAttribute('data-para'));
+        if (campo) {
+            var valor = (parseInt(campo.value, 10) || 0) + Number(boton.getAttribute('data-paso'));
+            campo.value = Math.min(Number(campo.max) || valor, Math.max(1, valor));
+        }
+    });
+
     // Confirmación para acciones sensibles: <button data-confirmar="¿Seguro?">
     document.addEventListener('click', function (evento) {
         var boton = evento.target.closest('[data-confirmar]');

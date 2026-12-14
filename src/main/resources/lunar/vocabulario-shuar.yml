@@ -1,0 +1,89 @@
+# Vocabulario shuar de la página de fases lunares (observación de la docente, versión 2).
+#
+# Reglas (las mismas del plan V2 para RF-IDI-01 y RN-IDI-01):
+#   - Solo palabras que trae el diccionario, tal como las trae. No se traduce por analogía ni se arman frases.
+#   - Cada término lleva la página impresa del diccionario donde aparece. Sin página, la pantalla no lo muestra.
+#   - El español es el texto principal; el shuar lo acompaña y se marca con lang="jiv".
+#   - Las plantillas no escriben palabras shuar: se editan solo aquí.
+#
+# Migración: el catálogo general de términos (menú, títulos y glosario) es de Camila (HU-041, HU-042).
+# Cuando exista, estas entradas pueden pasar tal cual a su archivo; cada una ya trae clave, español,
+# categoría y página. Esta página solo necesita que siga existiendo una búsqueda por clave.
+#
+# Páginas verificadas a mano en el PDF el 12/12/2026. La página es la impresa en la hoja
+# (en el visor del PDF es una más, porque la portada no lleva número).
+fuente: >-
+  Chicham nekátai. Diccionario ilustrado shuar. Tunki, G., Awak, A., Yankur, O., Kayap, A.,
+  Puenchir, R. y Huamutzreque, F. UNICEF, DINEIB y Universidad de Cuenca, proyecto EIBAMAZ, 2008.
+enlace: https://educacionbilingue.gob.ec/wp-content/uploads/2025/05/Diccionario-ilustrado-Shuar_compressed.pdf
+terminos:
+  - clave: luna
+    shuar: nantu
+    espanol: luna
+    categoria: Cielo
+    pagina: 71
+  - clave: sol
+    shuar: etsa
+    espanol: sol
+    categoria: Cielo
+    pagina: 64
+  - clave: estrella
+    shuar: yaa
+    espanol: estrella
+    categoria: Cielo
+    pagina: 83
+  - clave: lucero
+    shuar: yankuam
+    espanol: lucero
+    categoria: Cielo
+    pagina: 83
+  - clave: cielo
+    shuar: nayaimp
+    espanol: cielo
+    categoria: Cielo
+    pagina: 71
+  - clave: astro
+    shuar: payar
+    espanol: astro
+    categoria: Cielo
+    pagina: 73
+  - clave: de-dia
+    shuar: tsawai
+    espanol: de día
+    categoria: Tiempo
+    pagina: 79
+  - clave: de-manana
+    shuar: kashik
+    espanol: de mañana
+    categoria: Tiempo
+    pagina: 67
+  - clave: tarde
+    shuar: kiarai
+    espanol: tarde
+    categoria: Tiempo
+    pagina: 68
+  - clave: noche
+    shuar: kashi
+    espanol: noche
+    categoria: Tiempo
+    pagina: 67
+  - clave: nube
+    shuar: yurankim
+    espanol: nube
+    categoria: Clima
+    pagina: 83
+  - clave: lluvia
+    shuar: yumi
+    espanol: lluvia
+    categoria: Clima
+    pagina: 83
+  - clave: tierra
+    shuar: nunka
+    espanol: tierra
+    categoria: Huerto
+    pagina: 72
+  - clave: semilla-de-yuca
+    shuar: tsanimp
+    espanol: semilla de yuca
+    categoria: Huerto
+    pagina: 79
