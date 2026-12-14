@@ -18,7 +18,7 @@
     <div class="table-responsive" th:if="${!integrantesActivos.isEmpty()}">
         <table class="table align-middle">
             <caption class="visually-hidden">Integrantes activos de la comunidad</caption>
-            <thead><tr><th scope="col">Nombre</th><th scope="col">Usuario</th><th scope="col">Rol en la comunidad</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead>
+            <thead><tr><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Nombre', 'nombre')}">Nombre</span></th><th scope="col">Usuario</th><th scope="col">Rol en la comunidad</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead>
             <tbody>
             <tr th:each="i : ${integrantesActivos}">
                 <td th:text="${i.nombre()}">Nombre</td>
@@ -42,7 +42,7 @@
     <div class="table-responsive" th:if="${!integrantesHistorial.isEmpty()}">
         <table class="table align-middle">
             <caption class="visually-hidden">Historial de integrantes dados de baja</caption>
-            <thead><tr><th scope="col">Nombre</th><th scope="col">Usuario</th><th scope="col">Rol en la comunidad</th><th scope="col">Estado</th></tr></thead>
+            <thead><tr><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Nombre', 'nombre')}">Nombre</span></th><th scope="col">Usuario</th><th scope="col">Rol en la comunidad</th><th scope="col">Estado</th></tr></thead>
             <tbody>
             <tr th:each="i : ${integrantesHistorial}">
                 <td th:text="${i.nombre()}">Nombre</td>

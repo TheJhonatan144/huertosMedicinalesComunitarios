@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/base :: pagina('Crear comunidad y huerta', ~{::section})}">
 <body><section>
-    <h1 class="h3">Crear comunidad y huerta</h1>
+    <h1 class="h3">Crear comunidad y huerta<small th:replace="~{fragmentos/vocabulario-shuar :: palabra('Huerta', 'huerto')}"></small></h1>
     <p class="text-muted">Al guardar, tu cuenta quedará como gestora de esta comunidad. Solo las cuentas sin comunidad pueden crearla.</p>
     <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
     <form th:action="@{/cuenta/comunidad}" th:object="${formulario}" method="post" class="row g-4">
@@ -19,7 +19,7 @@
 
         <fieldset class="col-12"><legend class="h5">Ubicación del huerto</legend>
             <div class="row g-3">
-                <div class="col-md-3"><label class="form-label" for="provincia">Provincia</label><input class="form-control" id="provincia" th:field="*{provincia}" maxlength="60" required></div>
+                <div class="col-md-3"><label class="form-label" for="provincia"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Provincia', 'provincia')}">Provincia</span></label><input class="form-control" id="provincia" th:field="*{provincia}" maxlength="60" required></div>
                 <div class="col-md-3"><label class="form-label" for="canton">Cantón</label><input class="form-control" id="canton" th:field="*{canton}" maxlength="60" required></div>
                 <div class="col-md-3"><label class="form-label" for="parroquia">Parroquia</label><input class="form-control" id="parroquia" th:field="*{parroquia}" maxlength="100" required></div>
                 <div class="col-md-3"><label class="form-label" for="direccion">Dirección o referencia</label><input class="form-control" id="direccion" th:field="*{direccion}" maxlength="250" required></div>
@@ -28,7 +28,7 @@
             </div>
         </fieldset>
 
-        <fieldset class="col-12"><legend class="h5">Ficha del huerto</legend>
+        <fieldset class="col-12"><legend class="h5">Ficha del huerto<small th:replace="~{fragmentos/vocabulario-shuar :: palabra('Huerto', 'huerto')}"></small></legend>
             <div class="row g-3">
                 <div class="col-md-6"><label class="form-label" for="nombre">Nombre del huerto</label><input class="form-control" id="nombre" th:field="*{nombre}" maxlength="120" required></div>
                 <div class="col-md-6"><label class="form-label" for="areaM2">Área (m²)</label><input class="form-control" id="areaM2" type="number" step="0.01" min="0.01" max="1000000" th:field="*{areaM2}" required></div>

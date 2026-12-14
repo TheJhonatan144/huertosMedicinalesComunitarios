@@ -20,7 +20,7 @@
          th:classappend="'hv-suelo-' + ${hv.claveSuelo()} + ' hv-composicion-' + ${hv.composicion()} + ' hv-etapa-' + ${hv.etapaEscena()}">
     <div class="card-body">
         <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
-            <h2 class="h5 mb-0">Huerto virtual</h2>
+            <h2 class="h5 mb-0">Huerto virtual<small th:replace="~{fragmentos/vocabulario-shuar :: palabra('Huerto', 'huerto')}"></small></h2>
             <span class="small text-muted" th:text="${hv.nombreHuerto()}">Huerto</span>
         </div>
 

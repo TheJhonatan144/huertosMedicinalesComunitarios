@@ -11,7 +11,7 @@
             <h1 class="h2">Mis plantas</h1>
             <p class="mb-0 text-muted">Consulta qué está sembrado y qué queda por plantar.</p>
         </div>
-        <a class="btn btn-huerto" th:href="@{/gestor/plantas/catalogo}">Seleccionar del catálogo</a>
+        <a class="btn btn-huerto" th:href="@{/gestor/plantas/catalogo}">Seleccionar del catálogo<small th:replace="~{fragmentos/vocabulario-shuar :: palabra('Seleccionar', 'seleccionar')}"></small></a>
     </header>
 
     <p class="plantas-panel" th:if="${plantas.isEmpty()}">

@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
-@Component
+@Component("glosarioShuar")
 public class GlosarioShuar {
 
     private static final Pattern DIACRITICOS = Pattern.compile("\\p{M}+");
@@ -28,6 +28,10 @@ public class GlosarioShuar {
         }
     }
 
+    public Termino porClave(String clave) {
+        return catalogo.stream().filter(t -> t.clave().equals(clave)).findFirst().orElse(null);
+    }
+
     public List<String> categorias() {
         return catalogo.stream().map(Termino::categoria).distinct().sorted().toList();
     }
@@ -38,6 +42,14 @@ public class GlosarioShuar {
                 .filter(t -> categoria.isBlank() || t.categoria().equals(categoria))
                 .filter(t -> normalizar(t.espanol()).contains(texto) || normalizar(t.shuar()).contains(texto))
                 .toList();
+    }
+
+    public Termino porNombre(String nombre) {
+        if (nombre == null) {
+            return null;
+        }
+        String texto = normalizar(nombre.strip());
+        return catalogo.stream().filter(t -> normalizar(t.espanol()).equals(texto)).findFirst().orElse(null);
     }
 
     private static Termino leer(String linea) {

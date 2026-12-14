@@ -5,7 +5,7 @@
     <h1 class="h3">Administración técnica</h1>
     <p class="text-muted">Crea las cuentas institucionales MSP y gestiona reasignaciones excepcionales. La asignación automática equilibrada sigue siendo el flujo normal.</p>
     <h2 class="h5 mt-4">Administradores MSP <span class="badge text-bg-success" th:text="${revisores.size()}">0</span></h2>
-    <div class="table-responsive"><table class="table"><thead><tr><th>Nombre</th><th>Usuario</th><th>Correo</th><th>Estado</th><th>Comunidades asignadas</th></tr></thead>
+    <div class="table-responsive"><table class="table"><thead><tr><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Nombre', 'nombre')}">Nombre</span></th><th>Usuario</th><th>Correo</th><th>Estado</th><th>Comunidades asignadas</th></tr></thead>
         <tbody><tr th:each="r : ${revisores}"><td th:text="${r.nombre()}"></td><td th:text="${r.usuario()}"></td><td th:text="${r.correo()}"></td><td th:text="${r.activo()} ? 'Activo' : 'Inactivo'"></td><td th:text="${r.carga()}"></td></tr></tbody>
     </table></div>
     <details class="card card-body mb-4"><summary class="fw-semibold">Crear cuenta MSP</summary>

@@ -48,7 +48,7 @@ class PublicoPaginasTest {
 
         String mapa = mvc.perform(get("/glosario-shuar").param("q", " NUNKA-NAKUMKAMU "))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
-        assertThat(mapa).contains("nunka-nakúmkamu", ">193</td>", "castellano-shuar F–Z", "Fuentes del glosario", "123456789/24367");
+        assertThat(mapa).contains("nunka-nakúmkamu", ">193</td>", "castellano-shuar F–Z", "Fuentes del glosario", "123456789/24367", "Mostrar shuar", "data-mostrar-shuar", "etiqueta-shuar fw-normal");
     }
 
     @Test
@@ -214,7 +214,7 @@ class PublicoPaginasTest {
                         "href=\"/comunidades/2\"",
                         "mapa-filtros");
         assertThat(detalle)
-                .contains("Huerto virtual", "Manzanilla", "Menta", "Jardín de aromáticas")
+                .contains("Huerto virtual", "lang=\"jiv\">aja</span>", "Manzanilla", "Menta", "Jardín de aromáticas")
                 .doesNotContain(
                         "099-PRIVADO",
                         "privado@example.test",
