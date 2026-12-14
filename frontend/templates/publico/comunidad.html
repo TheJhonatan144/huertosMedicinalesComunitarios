@@ -80,7 +80,7 @@
           </div>
           <th:block th:if="${ficha.huertoVirtual() != null}"
             ><section
-              th:replace="~{fragmentos/huerto-virtual :: parcela(${ficha.huertoVirtual()}, true)}"
+              th:replace="~{fragmentos/huerto-virtual :: parcela(${ficha.huertoVirtual()}, ${ficha.integrantesActivos()})}"
             ></section
           ></th:block>
           <div th:if="${ficha.huertoVirtual() == null}" class="pub-info-box">

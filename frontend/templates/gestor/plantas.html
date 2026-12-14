@@ -11,11 +11,12 @@
             <h1 class="h2">Mis plantas</h1>
             <p class="mb-0 text-muted">Consulta qué está sembrado y qué queda por plantar.</p>
         </div>
-        <a class="btn btn-huerto" th:href="@{/gestor/plantas/catalogo}">Seleccionar del catálogo<small th:replace="~{fragmentos/vocabulario-shuar :: palabra('Seleccionar', 'seleccionar')}"></small></a>
+        <a class="btn btn-huerto" th:href="@{/gestor/plantar}">+ <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Plantar', 'plantar')}">Plantar</span></a>
+        <a class="btn btn-outline-success" th:href="@{/gestor/plantas/catalogo}">Seleccionar del catálogo<small th:replace="~{fragmentos/vocabulario-shuar :: palabra('Seleccionar', 'seleccionar')}"></small></a>
     </header>
 
     <p class="plantas-panel" th:if="${plantas.isEmpty()}">
-        Aún no has seleccionado plantas. Explora el catálogo común para comenzar.
+        Aún no tienes plantas. <a th:href="@{/gestor/plantar}">Planta la primera</a> en tres pasos.
     </p>
 
     <div th:unless="${plantas.isEmpty()}">
@@ -53,12 +54,11 @@
                             No aparece en el huerto virtual porque la ficha está inactiva.
                         </p>
                         <div class="d-flex flex-wrap gap-2">
-                            <a class="btn btn-sm btn-outline-success"
-                               th:href="@{/gestor/plantas/{id}/siembra(id=${p.id})}">Editar mi siembra</a>
-                            <form method="post" th:action="@{/gestor/plantas/{id}/plantada(id=${p.id})}" data-una-vez>
-                                <input type="hidden" name="plantada" th:value="${!p.plantada}">
-                                <button class="btn btn-sm btn-outline-success" type="submit"
-                                        th:text="${p.plantada} ? 'Quitar de vista virtual' : 'Marcar plantada'"></button>
+                            <a class="btn btn-sm btn-huerto" th:href="@{/gestor/plantar/{id}(id=${p.especieId})}"
+                               th:text="${p.plantada} ? 'Cambiar cantidad' : 'Sembrar'">Sembrar</a>
+                            <form method="post" th:if="${p.plantada}" th:action="@{/gestor/plantas/{id}/plantada(id=${p.id})}" data-una-vez>
+                                <input type="hidden" name="plantada" value="false">
+                                <button class="btn btn-sm btn-outline-success" type="submit">Quitar del huerto</button>
                             </form>
                             <form method="post" th:action="@{/gestor/plantas/{id}/eliminar(id=${p.id})}" data-una-vez>
                                 <button class="btn btn-sm btn-outline-danger" type="submit"

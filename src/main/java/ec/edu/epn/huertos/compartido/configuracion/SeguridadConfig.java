@@ -20,7 +20,7 @@ public class SeguridadConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/comunidades/*/solicitar-eliminacion").authenticated()
-                        .requestMatchers("/", "/mapa", "/ranking", "/glosario-shuar", "/comunidades/**", "/api/publico/**",
+                        .requestMatchers("/", "/mapa", "/ranking", "/glosario-shuar", "/fases-lunares", "/comunidades/**", "/api/publico/**",
                                 "/login", "/registro", "/error", "/css/**", "/js/**", "/img/**", "/vendor/**", "/favicon.ico",
                                 "/actuator/health/**").permitAll()
                         .requestMatchers("/admin/comunidades/**").hasRole("ADMIN_COMUNIDADES")

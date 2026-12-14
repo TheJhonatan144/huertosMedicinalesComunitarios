@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(titulo='Plantar: cantidad', contenido=~{::#asistente}, avisosPlantas=true)}">
+<body>
+<section id="asistente" class="as-caja as-angosta" th:with="sembrada=${registrada != null and registrada.plantada}">
+    <ol th:replace="~{fragmentos/asistente :: pasos(2)}"></ol>
+    <div class="as-elegida">
+        <img alt="" width="320" height="220"
+             th:src="${especie.fotoClave != null} ? @{/gestor/plantas/catalogo/{id}/foto(id=${especie.id})} : @{/img/planta-referencia.svg}">
+        <div>
+            <h1 class="h2 mb-1" th:text="${especie.nombreComun}">Planta</h1>
+            <p class="fst-italic text-muted mb-1" th:text="${especie.nombreCientifico}"></p>
+            <a th:href="@{/gestor/plantas/catalogo/{id}(id=${especie.id})}">Ver ficha</a>
+        </div>
+    </div>
+
+    <form class="plantas-panel" method="post" th:action="@{/gestor/plantar/{id}(id=${especie.id})}" th:object="${form}" data-una-vez novalidate>
+        <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}" role="alert">
+            <p class="mb-0" th:each="err : ${#fields.allErrors()}" th:text="${err}"></p>
+        </div>
+        <label class="form-label fw-bold" for="cantidad"
+               th:text="${sembrada} ? 'Ya está en tu huerto. ¿Cuántas hay ahora?' : '¿Cuántas plantas vas a sembrar?'">¿Cuántas?</label>
+        <div class="as-contador">
+            <button class="btn btn-outline-success" type="button" data-paso="-1" data-para="cantidad" aria-label="Una menos">−</button>
+            <input class="form-control" type="number" id="cantidad" th:field="*{cantidad}" min="0" max="100000" inputmode="numeric" required>
+            <button class="btn btn-outline-success" type="button" data-paso="1" data-para="cantidad" aria-label="Una más">+</button>
+        </div>
+        <div class="as-acciones">
+            <button class="btn btn-huerto btn-lg" type="submit" name="plantada" value="true"
+                    th:text="${sembrada} ? 'Guardar cantidad' : 'Ya la sembré, ponerla en el huerto'">Plantar</button>
+            <button class="btn btn-outline-success" type="submit" name="plantada" value="false"
+                    th:unless="${sembrada}">Todavía no, guardar en mi lista</button>
+        </div>
+    </form>
+    <a class="btn btn-link" th:href="@{/gestor/plantar}">← Elegir otra planta</a>
+</section>
+</body>
+</html>

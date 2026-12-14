@@ -7,13 +7,39 @@
     <p class="text-muted">Se ordena únicamente por puntos comunitarios, que se generan solo con actividades aprobadas.
         Las comunidades con los mismos puntos comparten posición.</p>
     <p class="text-muted" th:if="${ranking.isEmpty()}">Todavía no hay comunidades registradas.</p>
-    <div class="table-responsive" th:unless="${ranking.isEmpty()}">
+    <div class="e3d-zona" th:unless="${ranking.isEmpty()}">
+        <div class="e3d-marco">
+            <div class="e3d-host" data-e3d="podio"></div>
+            <p class="e3d-pista">Arrastra para girar el podio. Toca una mascota o un tronco.</p>
+            <div class="gp-ficha" id="gp-ficha" aria-live="polite"><p>Toca una figura para ver los detalles.</p></div>
+        </div>
+        <!-- Podio sin WebGL: los tres primeros puestos -->
+        <div class="e3d-respaldo">
+            <div class="jg-podio">
+                <span class="jg-cinta">Podio</span>
+                <div class="jg-puestos">
+                    <div class="jg-puesto" th:each="f, st : ${ranking}" th:if="${st.index < 3}">
+                        <div class="jg-ficha">
+                            <img th:src="@{/img/juego/estrella.svg}" alt="" width="40" height="40">
+                            <a th:href="@{/comunidades/{id}(id=${f.comunidadId()})}" th:text="${f.nombre()}">Comunidad</a>
+                            <small th:text="${f.provincia()}">Provincia</small><br>
+                            <span class="jg-puntos" th:text="${f.puntos()}">0</span>
+                        </div>
+                        <div class="jg-bloque" th:text="${f.posicion()}">1</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive jg-tabla" th:unless="${ranking.isEmpty()}">
         <table class="table align-middle">
             <caption class="visually-hidden">Ranking de comunidades por puntos comunitarios</caption>
             <thead><tr><th scope="col">Posición</th><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Provincia', 'provincia')}">Provincia</span></th><th scope="col" class="text-end">Puntos</th></tr></thead>
             <tbody>
-            <tr th:each="f : ${ranking}">
-                <td th:text="${f.posicion()}">1</td>
+            <tr th:each="f : ${ranking}" data-fila-ranking
+                th:attr="data-posicion=${f.posicion()},data-nombre=${f.nombre()},data-provincia=${f.provincia()},data-puntos=${f.puntos()},data-url=@{/comunidades/{id}(id=${f.comunidadId()})}">
+                <td><span class="jg-medalla" th:text="${f.posicion()}">1</span></td>
                 <td><a th:href="@{/comunidades/{id}(id=${f.comunidadId()})}" th:text="${f.nombre()}">Comunidad</a></td>
                 <td th:text="${f.provincia()}">Provincia</td>
                 <td class="text-end fw-semibold" th:text="${f.puntos()}">0</td>
@@ -21,6 +47,10 @@
             </tbody>
         </table>
     </div>
+    <th:block th:unless="${ranking.isEmpty()}">
+    <script th:src="@{/vendor/three/three.min.js}"></script>
+    <script th:src="@{/js/juego3d.js(v='3')}"></script>
+    </th:block>
 </section>
 </body>
 </html>

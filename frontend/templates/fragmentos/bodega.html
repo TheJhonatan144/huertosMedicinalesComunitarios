@@ -7,7 +7,7 @@
         <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${titulo}, ${titulo == 'Herramientas' ? 'herramienta' : null})}">Herramientas</span>
     </h2>
     <ul class="bd-fila">
-        <li th:each="a : ${lista}" class="bd-objeto" th:classappend="${a.cantidad == 0} ? 'bd-agotado'">
+        <li th:each="a : ${lista}" class="bd-objeto" th:classappend="${a.cantidad == 0} ? 'bd-agotado'" th:attr="data-categoria=${a.categoria.name()}">
             <div class="bd-dibujo">
                 <svg class="bd-icono" aria-hidden="true"><use th:href="@{/img/huerto/escena-objetos.svg} + '#b-' + ${#strings.toLowerCase(a.categoria.name())}"/></svg>
                 <span class="bd-cant" th:attr="aria-label='Cantidad: ' + ${a.cantidad}" th:text="${a.cantidad}">3</span>

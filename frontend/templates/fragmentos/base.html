@@ -13,6 +13,7 @@
     <link rel="stylesheet" th:href="@{/css/huerto-virtual.css(v='20261113c')}">
     <link rel="stylesheet" th:href="@{/css/shuar.css}">
     <script defer th:src="@{/js/shuar.js}"></script>
+    <link rel="stylesheet" th:href="@{/css/juego.css(v='4')}">
 </head>
 <body class="d-flex flex-column min-vh-100">
 <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
@@ -32,18 +33,23 @@
                 <th:block th:if="${usuarioActual == null}">
                     <li class="nav-item"><a class="nav-link" th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/ranking}">Ranking</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/fases-lunares}">Fases lunares</a></li>
                 </th:block>
                 <th:block th:if="${usuarioActual != null and usuarioActual.rol.name() == 'GESTOR_HUERTO'}">
                     <li class="nav-item"><a class="nav-link" th:href="@{/gestor}">Mi comunidad</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/gestor/actividades}">Actividades</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/gestor/plantas}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Plantas', 'planta')}">Plantas</span></a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/gestor/bodega}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Bodega', 'bodega')}">Bodega</span></a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Más</a>
                         <ul class="dropdown-menu al-menu">
+                            <li><a class="dropdown-item" th:href="@{/gestor/misiones}">Misiones</a></li>
                             <li><a class="dropdown-item" th:href="@{/gestor/integrantes}">Integrantes</a></li>
+                            <li><a class="dropdown-item" th:href="@{/gestor/huerto}">Datos del huerto</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a></li>
                             <li><a class="dropdown-item" th:href="@{/ranking}">Ranking</a></li>
+                            <li><a class="dropdown-item" th:href="@{/fases-lunares}">Fases lunares</a></li>
                         </ul>
                     </li>
                 </th:block>
@@ -51,6 +57,7 @@
                     <li class="nav-item"><a class="nav-link" th:href="@{/participante}">Mi progreso</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/ranking}">Ranking</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/fases-lunares}">Fases lunares</a></li>
                 </th:block>
                 <th:block th:if="${usuarioActual != null and usuarioActual.rol.name() == 'SIN_ASIGNAR'}">
                     <li class="nav-item"><a class="nav-link" th:href="@{/cuenta}">Mi cuenta</a></li>
@@ -62,6 +69,7 @@
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a></li>
                             <li><a class="dropdown-item" th:href="@{/ranking}">Ranking</a></li>
+                            <li><a class="dropdown-item" th:href="@{/fases-lunares}">Fases lunares</a></li>
                         </ul>
                     </li>
                 </th:block>
@@ -72,10 +80,12 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Más</a>
                         <ul class="dropdown-menu al-menu">
+                            <li><a class="dropdown-item" th:href="@{/revision/siembras}">Siembras por revisar</a></li>
                             <li><a class="dropdown-item" th:href="@{/revision/historial}">Historial</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a></li>
                             <li><a class="dropdown-item" th:href="@{/ranking}">Ranking</a></li>
+                            <li><a class="dropdown-item" th:href="@{/fases-lunares}">Fases lunares</a></li>
                         </ul>
                     </li>
                 </th:block>
@@ -170,6 +180,7 @@
             <a th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a>
             <a th:href="@{/ranking}">Ranking</a>
             <a th:href="@{/glosario-shuar}">Glosario shuar</a>
+            <a th:href="@{/fases-lunares}">Fases lunares</a>
         </nav>
     </div>
     <div class="container al-pie-legal">
@@ -177,8 +188,9 @@
         Los datos y textos de demostración son ficticios o ilustrativos; no constituyen recomendaciones clínicas.
     </div>
 </footer>
+<link rel="stylesheet" th:href="@{/css/juego.css(v='4')}">
 <script th:src="@{/vendor/bootstrap/bootstrap.bundle.min.js}"></script>
-<script th:src="@{/js/app.js}"></script>
+<script th:src="@{/js/app.js(v='2')}"></script>
 <script th:src="@{/js/interior.js(v='20261111')}"></script>
 </body>
 </html>

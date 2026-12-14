@@ -202,8 +202,8 @@ class PublicoPaginasTest {
         assertThat(inicio)
                 .contains(
                         "Descubrir los huertos",
-                        "amazonia-1920.webp",
-                        "selva amazónica",
+                        "huerto-comunitario.jpg",
+                        "sembrando juntos en un huerto comunitario",
                         "portada.js",
                         "href=\"/mapa\"",
                         "ALLPANA");

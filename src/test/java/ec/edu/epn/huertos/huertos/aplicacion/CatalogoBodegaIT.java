@@ -244,6 +244,44 @@ class CatalogoBodegaIT extends PruebaIntegracion {
     }
 
     @Test
+    void asistenteAgregaYSiembraEnUnSoloRecorrido() throws Exception {
+        var a = fabrica.escenario(1);
+        Long u = a.gestorUsuario().getId();
+        var actor = new UsuarioAutenticado(a.gestorUsuario());
+        Long e = catalogo.guardar(a.revisor().getId(), null, ficha(), null).getId();
+        String ruta = "/gestor/plantar/" + e;
+        for (String paso : new String[] {"/gestor/plantar", ruta})
+            mvc.perform(get(paso).with(user(actor))).andExpect(status().isOk());
+
+        mvc.perform(
+                        post(ruta)
+                                .with(user(actor))
+                                .with(csrf())
+                                .param("cantidad", "0")
+                                .param("plantada", "true"))
+                .andExpect(status().isOk());
+        assertThat(huertos.plantasDeGestor(u)).isEmpty();
+
+        // Primero queda en la lista; repetir el recorrido la siembra sin duplicarla.
+        for (String plantada : new String[] {"false", "true"})
+            mvc.perform(
+                            post(ruta)
+                                    .with(user(actor))
+                                    .with(csrf())
+                                    .param("cantidad", "3")
+                                    .param("plantada", plantada))
+                    .andExpect(status().is3xxRedirection());
+        assertThat(huertos.plantasPlantadasDeGestor(u))
+                .extracting(Planta::getCantidad)
+                .containsExactly(3);
+        mvc.perform(get(ruta + "/listo").with(user(actor))).andExpect(status().isOk());
+        mvc.perform(
+                        get("/gestor/plantar")
+                                .with(user(new UsuarioAutenticado(a.revisor()))))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
     void bodegaCrudNoCambiaLaSiembra() {
         var a = fabrica.escenario(1);
         Long u = a.gestorUsuario().getId();

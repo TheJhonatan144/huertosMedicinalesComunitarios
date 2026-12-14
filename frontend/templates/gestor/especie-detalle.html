@@ -124,24 +124,9 @@
 
     <aside th:unless="${editorCatalogo}" id="mi-comunidad" class="plantas-panel ficha-comunidad" aria-labelledby="titulo-comunidad">
       <h2 id="titulo-comunidad" class="h5">En mi comunidad</h2>
-      <div th:if="${registrada != null}">
-        <p><span class="catalogo-estado">En mi huerto</span></p>
-        <p class="small text-muted">Gestiona la cantidad y el estado de siembra de esta planta en tu huerto.</p>
-        <a class="btn btn-huerto w-100" th:href="@{/gestor/plantas/{id}/siembra(id=${registrada.id})}">Editar mi cantidad y siembra</a>
-      </div>
-      <form th:if="${registrada == null}"
-            th:action="@{/gestor/plantas/catalogo/{id}/seleccionar(id=${especie.id})}" th:object="${form}" method="post" novalidate>
-        <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}" role="alert">
-          <ul class="mb-0"><li th:each="err : ${#fields.allErrors()}" th:text="${err}"></li></ul>
-        </div>
-        <label class="form-label" for="cantidad">Cantidad de plantas en mi huerto</label>
-        <input class="form-control mb-3" type="number" id="cantidad" th:field="*{cantidad}" min="0" max="100000" required>
-        <div class="form-check form-switch mb-3">
-          <input id="plantada" class="form-check-input" type="checkbox" th:field="*{plantada}">
-          <label for="plantada" class="form-check-label">Ya está plantada</label>
-        </div>
-        <button type="submit" class="btn btn-huerto w-100">Agregar a mi comunidad</button>
-      </form>
+      <p th:if="${registrada != null}"><span class="catalogo-estado" th:text="${registrada.plantada} ? 'Sembrada en mi huerto' : 'En mi lista, por sembrar'">En mi huerto</span></p>
+      <a class="btn btn-huerto w-100" th:href="@{/gestor/plantar/{id}(id=${especie.id})}"
+         th:text="${registrada != null and registrada.plantada} ? 'Cambiar cantidad' : 'Plantar en mi huerto'">Plantar en mi huerto</a>
     </aside>
     <aside th:if="${editorCatalogo}" class="plantas-panel" aria-labelledby="titulo-edicion">
       <h2 id="titulo-edicion" class="h5">Catálogo común</h2>
