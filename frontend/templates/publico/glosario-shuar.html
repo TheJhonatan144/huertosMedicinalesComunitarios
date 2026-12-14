@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Glosario shuar', ~{::section})}">
+<body>
+<section>
+    <h1 class="h3">Glosario shuar</h1>
+    <p class="text-muted">Consulta vocabulario del huerto, sus plantas y las actividades de la comunidad.</p>
+    <form class="row g-3 align-items-end mb-4" method="get" th:action="@{/glosario-shuar}" role="search">
+        <div class="col-12 col-md-5">
+            <label for="q" class="form-label">Buscar en español o shuar</label>
+            <input type="search" class="form-control" id="q" name="q" th:value="${consulta}">
+        </div>
+        <div class="col-12 col-md-4">
+            <label for="categoria" class="form-label">Categoría</label>
+            <select class="form-select" id="categoria" name="categoria">
+                <option value="">Todas las categorías</option>
+                <option th:each="opcion : ${categorias}" th:value="${opcion}"
+                        th:selected="${opcion == categoria}" th:text="${opcion}"></option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            <a th:if="${!consulta.isBlank() or !categoria.isBlank()}" class="btn btn-link"
+               th:href="@{/glosario-shuar}">Limpiar filtros</a>
+        </div>
+    </form>
+    <p th:if="${terminos.isEmpty()}" role="status">No hay coincidencias.</p>
+    <div class="table-responsive" th:unless="${terminos.isEmpty()}">
+        <table class="table align-middle">
+            <caption class="visually-hidden">Términos shuar y sus equivalentes en español</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Shuar</th>
+                    <th scope="col">Español</th>
+                    <th scope="col">Categoría</th>
+                    <th scope="col">Fuente</th>
+                    <th scope="col">Página</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="termino : ${terminos}">
+                    <th scope="row" lang="jiv" th:text="${termino.shuar()}"></th>
+                    <td th:text="${termino.espanol()}"></td>
+                    <td th:text="${termino.categoria()}"></td>
+                    <td class="small" th:text="${termino.fuente()}"></td>
+                    <td th:text="${termino.pagina()}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="mt-4">
+        <h2 class="h5">Fuentes del glosario</h2>
+        <ul>
+            <li>
+                <a href="https://educacionbilingue.gob.ec/wp-content/uploads/2025/05/Diccionario-ilustrado-Shuar_compressed.pdf">Diccionario ilustrado Shuar</a>
+                <span class="text-muted"> · Usa el número impreso en el libro.</span>
+            </li>
+            <li>
+                <a href="https://dspace.ups.edu.ec/handle/123456789/24366">Diccionario enciclopédico castellano-shuar A–E</a>
+                <span class="text-muted"> · Usa el número del visor PDF.</span>
+            </li>
+            <li>
+                <a href="https://dspace.ups.edu.ec/handle/123456789/24367">Diccionario enciclopédico castellano-shuar F–Z</a>
+                <span class="text-muted"> · Usa el número del visor PDF.</span>
+            </li>
+        </ul>
+    </div>
+</section>
+</body>
+</html>

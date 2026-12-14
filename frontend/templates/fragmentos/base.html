@@ -82,6 +82,7 @@
                     <li class="nav-item"><a class="nav-link" th:href="@{/mapa}">Mapa</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/ranking}">Ranking</a></li>
                 </th:block>
+                <li class="nav-item" th:if="${usuarioActual == null}"><a class="nav-link" th:href="@{/glosario-shuar}">Glosario shuar</a></li>
             </ul>
 
             <div class="d-flex align-items-center gap-2 al-nav-cuenta">
@@ -107,8 +108,9 @@
                         <th:block th:if="${usuarioActual.rol.name() != 'ADMIN_MINISTERIO_SALUD' and usuarioActual.rol.name() != 'ADMIN_TECNICO'}">
                             <li><a class="dropdown-item" th:href="@{/cuenta/solicitudes-comunidad}">Mis solicitudes</a></li>
                             <li><a class="dropdown-item" th:href="@{/cuenta/invitaciones}">Invitaciones</a></li>
-                            <li><hr class="dropdown-divider"></li>
                         </th:block>
+                        <li><a class="dropdown-item" th:href="@{/glosario-shuar}">Glosario shuar</a></li>
+                        <li><hr class="dropdown-divider"></li>
                         <li>
                             <form th:action="@{/logout}" method="post" class="m-0">
                                 <button class="dropdown-item al-menu-salir" type="submit">Cerrar sesión</button>
@@ -162,6 +164,7 @@
             <a th:href="@{/}">Inicio</a>
             <a th:href="@{/mapa}">Mapa</a>
             <a th:href="@{/ranking}">Ranking</a>
+            <a th:href="@{/glosario-shuar}">Glosario shuar</a>
         </nav>
     </div>
     <div class="container al-pie-legal">
