@@ -197,7 +197,7 @@ class PublicoPaginasTest {
                 .contains("Pachamama Wasi", "Jardín del encuentro")
                 .doesNotContain("Sumak Allpa");
         assertThat(tercera)
-                .contains("Semillas del Austro", "Huerto del río")
+                .contains("Semillas del Austro", "Huerto del río", ">arákmatai</small>", ">chikip</small>")
                 .doesNotContain("Sumak Allpa");
         assertThat(inicio)
                 .contains(
@@ -214,7 +214,7 @@ class PublicoPaginasTest {
                         "href=\"/comunidades/2\"",
                         "mapa-filtros");
         assertThat(detalle)
-                .contains("Huerto virtual", "lang=\"jiv\">aja</span>", "Manzanilla", "Menta", "Jardín de aromáticas")
+                .contains("Huerto virtual</h2>", "Manzanilla", "Menta", "Jardín de aromáticas")
                 .doesNotContain(
                         "099-PRIVADO",
                         "privado@example.test",

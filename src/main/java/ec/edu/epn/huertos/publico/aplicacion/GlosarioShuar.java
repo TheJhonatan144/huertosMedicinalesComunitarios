@@ -15,6 +15,8 @@ public class GlosarioShuar {
 
     private static final Pattern DIACRITICOS = Pattern.compile("\\p{M}+");
 
+    private static final Pattern PALABRA = Pattern.compile("[\\p{L}\\p{M}]+\\.?");
+
     private final List<Termino> catalogo;
 
     public GlosarioShuar() {
@@ -30,6 +32,18 @@ public class GlosarioShuar {
 
     public Termino porClave(String clave) {
         return catalogo.stream().filter(t -> t.clave().equals(clave)).findFirst().orElse(null);
+    }
+
+    public Termino paraEtiqueta(String espanol, String clave) {
+        if (espanol == null) {
+            return null;
+        }
+        if (PALABRA.matcher(espanol.strip()).matches()) {
+            return clave == null ? porNombre(espanol) : porClave(clave);
+        }
+        Termino termino = porClave(clave);
+        return termino != null && normalizar(espanol.strip()).equals(normalizar(termino.espanol()))
+                ? termino : null;
     }
 
     public List<String> categorias() {

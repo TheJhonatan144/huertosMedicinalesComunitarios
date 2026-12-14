@@ -90,7 +90,12 @@
                 <a class="btn btn-outline-huerto lunar-flecha" th:if="${calendario.anterior() != null}"
                    th:href="@{/fases-lunares(mes=${calendario.anterior()})}"
                    th:attr="aria-label='Mes anterior'" rel="prev"><span aria-hidden="true">&#8249;</span></a>
-                <h2 class="lunar-mes h4" id="lunar-mes" th:text="${calendario.titulo()}">Diciembre 2026</h2>
+                <h2 class="lunar-mes h4" id="lunar-mes"
+                    th:with="meses=${ {'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'} },
+                             termino=${@glosarioShuar.porClave(meses[calendario.mes().monthValue - 1])}">
+                    <span th:text="${calendario.titulo()}">Diciembre 2026</span>
+                    <small th:if="${termino != null}" class="etiqueta-shuar fw-normal" lang="jiv" th:text="${termino.shuar()}"></small>
+                </h2>
                 <a class="btn btn-outline-huerto lunar-flecha" th:if="${calendario.siguiente() != null}"
                    th:href="@{/fases-lunares(mes=${calendario.siguiente()})}"
                    th:attr="aria-label='Mes siguiente'" rel="next"><span aria-hidden="true">&#8250;</span></a>
@@ -100,7 +105,11 @@
             <p class="visually-hidden" id="lunar-ayuda">Usa las flechas para moverte entre los días y Enter para abrir el detalle.</p>
             <table class="lunar-calendario" role="grid" aria-labelledby="lunar-mes" aria-describedby="lunar-ayuda">
                 <thead>
-                <tr><th scope="col" th:each="d : ${calendario.diasSemana()}" th:text="${d}">lun</th></tr>
+                <tr th:with="claves=${ {'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'} }">
+                    <th scope="col" th:each="d, dia : ${calendario.diasSemana()}">
+                        <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${d}, ${claves[dia.index]})}">lun</span>
+                    </th>
+                </tr>
                 </thead>
                 <tbody>
                 <tr th:each="semana : ${calendario.semanas()}">

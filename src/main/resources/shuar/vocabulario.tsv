@@ -4,21 +4,33 @@ completar	Completar	ami-k	Acciones	Diccionario enciclopédico castellano-shuar F
 crear	Crear	najá-n-a	Acciones	Diccionario enciclopédico castellano-shuar F–Z	25	PDF
 descubrir	Descubrir	wái-n-kia	Acciones	Diccionario enciclopédico castellano-shuar F–Z	88	PDF
 eliminar	Eliminar	atank’	Acciones	Diccionario enciclopédico castellano-shuar F–Z	465	PDF
+editar	Editar (modificar)	yapáj-ia	Acciones	Diccionario enciclopédico castellano-shuar F–Z	215	PDF
 mostrar	Mostrar	iniákma-s	Acciones	Diccionario enciclopédico castellano-shuar F–Z	192	PDF
 rechazar	Rechazar	íik-ra	Acciones	Diccionario enciclopédico castellano-shuar F–Z	331	PDF
 registrar	Registrar	pée-k	Acciones	Diccionario enciclopédico castellano-shuar F–Z	373	PDF
+guardar	Guardar (almacenar)	ikiú-s	Acciones	Diccionario enciclopédico castellano-shuar F–Z	80	PDF
 revisar	Revisar	íi-s	Acciones	Diccionario enciclopédico castellano-shuar F–Z	389	PDF
 solicitar	Solicitar	seá-	Acciones	Diccionario enciclopédico castellano-shuar F–Z	455	PDF
 cosechar	Cosechar	júu-k	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	365	PDF
+crecer	Crecer	tsaká-r	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	204	PDF
 cuidado	Cuidado	wáinkiamu	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	193	PDF
+desherbar	Desherbar	ipiánt-ra	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	170	PDF
 plantar	Plantar	ara-k	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	320	PDF
+podar	Podar	asá-ar	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	323	PDF
 regar	Regar	uka-r	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	145	PDF
 riego	Riego	Ukarma	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	145	PDF
 sembrar	Sembrar	ara-k	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	445	PDF
 siembra	Siembra	Arakma	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	445	PDF
 trabajo	Trabajo	takat	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	488	PDF
+rotulo	Rótulo	iniákmatai	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	423	PDF
+tarea	Tarea	takat	Actividades del huerto	Diccionario enciclopédico castellano-shuar F–Z	475	PDF
+astro	Astro	payar	Cielo	Diccionario ilustrado Shuar	73	Impresa
+cielo	Cielo	nayaimp	Cielo	Diccionario ilustrado Shuar	71	Impresa
+estrella	Estrella	yaa	Cielo	Diccionario ilustrado Shuar	83	Impresa
+lucero	Lucero	yankuam	Cielo	Diccionario ilustrado Shuar	83	Impresa
 categoria	Categoría	númtak-irùntai	Clasificación	Diccionario enciclopédico castellano-shuar F–Z	356	PDF
 tipo	Tipo	nakumkamu	Clasificación	Diccionario enciclopédico castellano-shuar F–Z	484	PDF
+nube	Nube	yurankim	Clima	Diccionario ilustrado Shuar	83	Impresa
 agua-de-guadua	Agua de guadua	kenkuyumi	Entorno	Diccionario ilustrado Shuar	68	Impresa
 arcilla	Arcilla	nuwe	Entorno	Diccionario ilustrado Shuar	72	Impresa
 arena	Arena	naikim	Entorno	Diccionario ilustrado Shuar	71	Impresa
@@ -32,14 +44,22 @@ jardin	Jardín	kukújrintin-nunka	Entorno	Diccionario enciclopédico castellano-
 lluvia	Lluvia	yumi	Entorno	Diccionario ilustrado Shuar	83	Impresa
 lugar	Lugar	pujútai	Entorno	Diccionario enciclopédico castellano-shuar F–Z	451	PDF
 luna	Luna	nantu	Entorno	Diccionario ilustrado Shuar	71	Impresa
+luz	Luz	tsáapin	Entorno	Diccionario enciclopédico castellano-shuar F–Z	178	PDF
+madera	Madera	numi	Entorno	Diccionario enciclopédico castellano-shuar F–Z	184	PDF
 piedra	Piedra	kaya	Entorno	Diccionario ilustrado Shuar	67	Impresa
 provincia	Provincia	mátsatkamu	Entorno	Diccionario enciclopédico castellano-shuar F–Z	277	PDF
+region	Región	nunka-tesamu	Entorno	Diccionario enciclopédico castellano-shuar F–Z	373	PDF
 rio	Río	entsa	Entorno	Diccionario ilustrado Shuar	64	Impresa
 sol	Sol	etsa	Entorno	Diccionario ilustrado Shuar	64	Impresa
 sombra	Sombra	ejeta	Entorno	Diccionario enciclopédico castellano-shuar F–Z	457	PDF
 tierra	Tierra	nunka	Entorno	Diccionario ilustrado Shuar	72	Impresa
 ubicacion	Ubicación	pujámuri	Entorno	Diccionario enciclopédico castellano-shuar F–Z	501	PDF
 vida	Vida	iwiákma	Entorno	Diccionario enciclopédico castellano-shuar F–Z	516	PDF
+agua-de-lluvia	Agua de lluvia	yumi	Entorno	Diccionario enciclopédico castellano-shuar A–E	79	PDF
+canton	Cantón	mátsatkamu	Entorno	Diccionario enciclopédico castellano-shuar F–Z	277	PDF
+fuente-natural	Fuente (manantial)	yumírmatai	Entorno	Diccionario enciclopédico castellano-shuar F–Z	46	PDF
+lindero	Lindero	tsukint	Entorno	Diccionario enciclopédico castellano-shuar F–Z	170	PDF
+parroquia	Parroquia	mátsatkamu	Entorno	Diccionario enciclopédico castellano-shuar F–Z	277	PDF
 azadon	Azadón	kesak	Herramientas y utensilios	Diccionario ilustrado Shuar	68	Impresa
 barreta	Barreta	taúk	Herramientas y utensilios	Diccionario ilustrado Shuar	77	Impresa
 bodega	Bodega	ikiútai	Herramientas y utensilios	Diccionario enciclopédico castellano-shuar A–E	165	PDF
@@ -51,7 +71,9 @@ maceta	Maceta	muítstaku	Herramientas y utensilios	Diccionario enciclopédico ca
 machete	Machete	tsupik	Herramientas y utensilios	Diccionario ilustrado Shuar	79	Impresa
 pala	Pala	shikit	Herramientas y utensilios	Diccionario ilustrado Shuar	76	Impresa
 rastrillo	Rastrillo	awankek	Herramientas y utensilios	Diccionario ilustrado Shuar	62	Impresa
+regadera	Regadera	ukátai	Herramientas y utensilios	Diccionario enciclopédico castellano-shuar F–Z	372	PDF
 sembradora	Sembradora	arákmatai	Herramientas y utensilios	Diccionario enciclopédico castellano-shuar F–Z	445	PDF
+semilla-de-yuca	Semilla de yuca	tsanimp	Huerto	Diccionario ilustrado Shuar	79	Impresa
 conocimiento	Conocimiento	nekamu	Lengua	Diccionario enciclopédico castellano-shuar F–Z	241	PDF
 diccionario-ilustrado-shuar	Diccionario ilustrado shuar	Chicham nekátai	Lengua	Diccionario ilustrado Shuar	2	Impresa
 mensaje	Mensaje	chícham	Lengua	Diccionario enciclopédico castellano-shuar F–Z	207	PDF
@@ -59,17 +81,26 @@ persona	Persona	aentsu	Lengua	Diccionario enciclopédico castellano-shuar F–Z	
 buscar	Buscar	eá-k	Navegación	Diccionario enciclopédico castellano-shuar F–Z	363	PDF
 catalogo	Catálogo	íimtai	Navegación	Diccionario enciclopédico castellano-shuar F–Z	124	PDF
 comunidad	Comunidad	Irúnramu	Navegación	Diccionario enciclopédico castellano-shuar A–E	178	PDF
+juego	Juego	nakúrutai	Navegación	Diccionario enciclopédico castellano-shuar F–Z	150	PDF
 lista	Lista	anújkamu	Navegación	Diccionario enciclopédico castellano-shuar F–Z	173	PDF
+mis-plantas	Mis plantas	nupa nukap winia	Navegación	Visión funcional de la lengua shuar (estructura)	116	PDF
+mi-comunidad	Mi comunidad	Winia irukamur	Navegación	Malla y descripción microcurricular EIB (UNAE)	45	PDF
+actividades	Actividades	Takatat najantin	Navegación	Malla y descripción microcurricular EIB (UNAE)	45	PDF
+invitacion	Invitación	ipiámu	Navegación	Diccionario enciclopédico castellano-shuar F–Z	143	PDF
 mapa	Mapa	nunka-nakúmkamu	Navegación	Diccionario enciclopédico castellano-shuar F–Z	193	PDF
 nombre	Nombre	naa	Navegación	Diccionario enciclopédico castellano-shuar F–Z	242	PDF
+premio	Premio	pénker	Navegación	Diccionario enciclopédico castellano-shuar F–Z	329	PDF
+respuesta	Respuesta	aíkma	Navegación	Diccionario enciclopédico castellano-shuar F–Z	378	PDF
 pagina	Página	papí-nákari	Navegación	Diccionario enciclopédico castellano-shuar F–Z	268	PDF
 seleccionar	Seleccionar	júu-r	Navegación	Diccionario enciclopédico castellano-shuar F–Z	259	PDF
 ver	Ver	íi-s	Navegación	Diccionario enciclopédico castellano-shuar F–Z	513	PDF
 visitante	Visitante	írar	Navegación	Diccionario enciclopédico castellano-shuar F–Z	106	PDF
 volver	Volver	wakét-ki	Navegación	Diccionario enciclopédico castellano-shuar F–Z	521	PDF
+familia	Familia	shuar	Navegación	Diccionario enciclopédico castellano-shuar F–Z	171	PDF
 aguacate	Aguacate	kai	Plantas y cultivos	Diccionario ilustrado Shuar	67	Impresa
 albahaca	Albahaca	arpaj	Plantas y cultivos	Diccionario ilustrado Shuar	61	Impresa
 algodon	Algodón	uruch	Plantas y cultivos	Diccionario ilustrado Shuar	80	Impresa
+brote	Brote	chikip	Plantas y cultivos	Diccionario enciclopédico castellano-shuar F–Z	272	PDF
 camote	Camote	inchi	Plantas y cultivos	Diccionario ilustrado Shuar	65	Impresa
 ceibo	Ceibo	wampuish	Plantas y cultivos	Diccionario ilustrado Shuar	81	Impresa
 flor	Flor	kukúj’	Plantas y cultivos	Diccionario enciclopédico castellano-shuar F–Z	44	PDF
@@ -88,3 +119,31 @@ plantas-medicinales	Plantas medicinales	Tsuak nupa	Plantas y cultivos	Diccionari
 platano	Plátano	pantam	Plantas y cultivos	Diccionario ilustrado Shuar	73	Impresa
 semilla	Semilla	arákmatai	Plantas y cultivos	Diccionario enciclopédico castellano-shuar F–Z	445	PDF
 zapallo	Zapallo	yuwi	Plantas y cultivos	Diccionario ilustrado Shuar	83	Impresa
+de-dia	De día	tsawai	Tiempo	Diccionario ilustrado Shuar	79	Impresa
+de-manana	De mañana	kashik	Tiempo	Diccionario ilustrado Shuar	67	Impresa
+hoy	Hoy	ju tsawanttin	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	105	PDF
+mes	Mes	nantu	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	208	PDF
+noche	Noche	kashi	Tiempo	Diccionario ilustrado Shuar	67	Impresa
+tarde	Tarde	kiarai	Tiempo	Diccionario ilustrado Shuar	68	Impresa
+lunes	Lunes	achu	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	444	PDF
+martes	Martes	ampakái	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	444	PDF
+miercoles	Miércoles	tintiúk	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	444	PDF
+jueves	Jueves	kúunt	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	444	PDF
+viernes	Viernes	kunkuk’	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	444	PDF
+sabado	Sábado	saké	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	445	PDF
+domingo	Domingo	ayámtai	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	445	PDF
+semana	Semana	atsákkamu	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	444	PDF
+febrero	Febrero	Yurank-nantu	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	32	PDF
+marzo	Marzo	Nase-nantu	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	197	PDF
+mayo	Mayo	Yumi-nantu	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	200	PDF
+junio	Junio	Tsunki-nantu	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	151	PDF
+julio	Julio	Shakáim’-nantu	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	151	PDF
+septiembre	Septiembre	Namur-nantu	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	448	PDF
+octubre	Octubre	Nunkui-nantu	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	253	PDF
+noviembre	Noviembre	Esat-nantu	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	243	PDF
+abril	Abril	Tuntiak	Tiempo	Calendario cultural shuar de Arajuno (UCE)	39	PDF
+agosto	Agosto	Ayumpum	Tiempo	Diccionario enciclopédico castellano-shuar A–E	74	PDF
+diciembre	Diciembre	Yankuam	Tiempo	Calendario cultural shuar de Arajuno (UCE)	39	PDF
+enero	Enero	Etsa	Tiempo	Calendario cultural shuar de Arajuno (UCE)	39	PDF
+luna-llena	Luna llena (plenilunio)	nayantu	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	322	PDF
+manana	Mañana (día siguiente)	kashín	Tiempo	Diccionario enciclopédico castellano-shuar F–Z	193	PDF

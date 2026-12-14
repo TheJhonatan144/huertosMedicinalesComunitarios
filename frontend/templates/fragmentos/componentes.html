@@ -7,7 +7,7 @@
 
 <div th:fragment="progreso(p)">
     <div class="d-flex justify-content-between small">
-        <span>Etapa: <strong th:text="${p.etapa()}">Semilla</strong></span>
+        <span>Etapa: <strong><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${p.etapa()}, null)}"></span></strong></span>
         <span th:text="${p.progreso()} + ' / ' + ${p.meta()}">0 / 100</span>
     </div>
     <div class="progress" role="progressbar" aria-label="Progreso del huerto virtual"

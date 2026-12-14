@@ -7,7 +7,7 @@
     <div th:if="${solicitudes.isEmpty()}" class="alert alert-info">Todavía no tienes solicitudes.</div>
     <div class="table-responsive" th:unless="${solicitudes.isEmpty()}">
         <table class="table align-middle">
-            <thead><tr><th>Tipo</th><th>Comunidad</th><th>Fecha</th><th>Estado</th><th>Respuesta</th></tr></thead>
+            <thead><tr><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Tipo', 'tipo')}">Tipo</span></th><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th>Fecha</th><th>Estado</th><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Respuesta', 'respuesta')}">Respuesta</span></th></tr></thead>
             <tbody><tr th:each="s : ${solicitudes}">
                 <td th:text="${s.tipo().name() == 'CREAR' ? 'Creación' : 'Eliminación'}">Creación</td>
                 <td th:text="${s.nombreComunidad()}">Comunidad</td>

@@ -32,7 +32,7 @@
     <a href="#ciclo">Ciclo y cualidad</a>
     <a href="#usos">Usos y saberes</a>
     <a href="#fuentes">Fuentes</a>
-    <a th:unless="${editorCatalogo}" href="#mi-comunidad">Mi comunidad</a>
+    <a th:unless="${editorCatalogo}" href="#mi-comunidad"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mi comunidad', 'mi-comunidad')}">Mi comunidad</span></a>
   </nav>
 
   <div class="ficha-contenido">

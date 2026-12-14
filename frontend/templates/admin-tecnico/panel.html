@@ -19,7 +19,7 @@
     </details>
     <h2 class="h5">Comunidades y responsables asignados</h2>
     <p class="small text-muted">Solo este perfil puede hacer cambios manuales; cada cambio requiere motivo y queda auditado.</p>
-    <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Comunidad</th><th>Estado</th><th>Ubicación</th><th>Responsable MSP</th><th>Reasignación excepcional</th></tr></thead>
+    <div class="table-responsive"><table class="table align-middle"><thead><tr><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th>Estado</th><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Ubicación', 'ubicacion')}">Ubicación</span></th><th>Responsable MSP</th><th>Reasignación excepcional</th></tr></thead>
         <tbody><tr th:each="c : ${comunidades}"><td th:text="${c.comunidad()}"></td><td th:text="${c.estado()}"></td><td th:text="${c.canton()} + ', ' + ${c.provincia()}"></td><td th:text="${c.revisor() == null} ? 'Sin asignar' : ${c.revisor()}"></td>
             <td><form th:action="@{/admin-tecnico/comunidades/{id}/reasignar(id=${c.comunidadId()})}" method="post" class="d-flex flex-column gap-2">
                 <select class="form-select form-select-sm" name="revisorId" required><option value="">Selecciona MSP activo</option><option th:each="r : ${revisoresActivos}" th:value="${r.id}" th:text="${r.nombreCompleto}"></option></select>

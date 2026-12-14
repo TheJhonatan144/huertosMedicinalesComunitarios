@@ -10,7 +10,7 @@
     <form class="as-buscar" method="get" th:action="@{/gestor/plantar}" role="search">
         <label class="visually-hidden" for="q">Buscar planta</label>
         <input id="q" name="q" class="form-control" th:value="${q}" placeholder="Buscar: manzanilla, menta…">
-        <button class="btn btn-huerto" type="submit">Buscar</button>
+        <button class="btn btn-huerto" type="submit"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Buscar', 'buscar')}">Buscar</span></button>
         <a class="btn btn-outline-success" th:if="${!q.isEmpty()}" th:href="@{/gestor/plantar}">Ver todas</a>
     </form>
 
@@ -21,7 +21,7 @@
                 <a class="as-planta" th:href="@{/gestor/plantar/{id}(id=${p.especieId})}">
                     <img alt="" loading="lazy" width="320" height="220"
                          th:src="${p.especie.fotoClave != null} ? @{/gestor/plantas/catalogo/{id}/foto(id=${p.especieId})} : @{/img/planta-referencia.svg}">
-                    <strong th:text="${p.nombreComun}">Planta</strong>
+                    <strong><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${p.nombreComun}, null)}">Planta</span></strong>
                     <span class="badge text-bg-warning">Por sembrar</span>
                 </a>
             </li>
@@ -37,7 +37,7 @@
             <a class="as-planta" th:href="@{/gestor/plantar/{id}(id=${e.id})}">
                 <img alt="" loading="lazy" width="320" height="220"
                      th:src="${e.fotoClave != null} ? @{/gestor/plantas/catalogo/{id}/foto(id=${e.id})} : @{/img/planta-referencia.svg}">
-                <strong th:text="${e.nombreComun}">Planta</strong>
+                <strong><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${e.nombreComun}, null)}">Planta</span></strong>
                 <span class="badge text-bg-success" th:if="${mia != null and mia.plantada}">Ya sembrada</span>
                 <span class="badge text-bg-warning" th:if="${mia != null and !mia.plantada}">Por sembrar</span>
             </a>

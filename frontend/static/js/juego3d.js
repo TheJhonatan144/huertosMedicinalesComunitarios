@@ -168,7 +168,26 @@ function ficha(el, titulo, lineas, href, rotulo) {
   if (href) { const a = document.createElement('a'); a.href = href; a.textContent = rotulo; el.appendChild(a); }
   el.scrollIntoView({ block: 'nearest', behavior: quieto ? 'auto' : 'smooth' });
 }
-function botones(host, lista) { const b = document.createElement('div'); b.className = 'e3d-botones'; lista.forEach(([t, fn]) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = t; x.addEventListener('click', fn); b.appendChild(x); }); host.appendChild(b); return b; }
+function botones(host, lista) {
+  const contenedor = document.createElement('div');
+  contenedor.className = 'e3d-botones';
+  lista.forEach(([texto, accion, shuar]) => {
+    const boton = document.createElement('button');
+    boton.type = 'button';
+    boton.textContent = texto;
+    if (shuar) {
+      const traduccion = document.createElement('small');
+      traduccion.className = 'etiqueta-shuar';
+      traduccion.lang = 'jiv';
+      traduccion.textContent = shuar;
+      boton.appendChild(traduccion);
+    }
+    boton.addEventListener('click', accion);
+    contenedor.appendChild(boton);
+  });
+  host.appendChild(contenedor);
+  return contenedor;
+}
 
 /* ---------- podio ---------- */
 function podio(host) {
@@ -291,18 +310,18 @@ function huerto(host) {
   const astro = esfera(.55, '#ffd23a', 3.4, 3.7, -4, E, { emissive: '#ffb300', emissiveIntensity: .8 }); astro.castShadow = false;
   const bicho = G(E); [-1, 1].forEach(s => { const a = esfera(.14, '#ff7fbf', s * .12, 0, 0, bicho); a.scale.set(1, .15, .8); }); capsula(.03, .16, '#5a2c08', 0, 0, 0, bicho).rotation.x = PI / 2;
   S.tareas.push(t => { if (quieto) { bicho.position.set(-1, 2.2, 1); return; } nubes[0].position.x = -4.6 + Math.sin(t * .18) * 1.2; nubes[1].position.x = 3.9 + Math.cos(t * .15) * 1; bicho.position.set(Math.sin(t * .7) * 3, 2 + Math.sin(t * 2.1) * .35, Math.cos(t * .5) * 1.8); bicho.rotation.y = t * .7 + PI / 2; bicho.children[0].rotation.z = Math.sin(t * 22) * .8; bicho.children[1].rotation.z = -Math.sin(t * 22) * .8; });
-  const acciones = [['Regar', regar], ['Centrar vista', S.restablecer]];
-  if (urlPlantar) acciones.unshift(['+ Plantar', () => location.assign(urlPlantar)]);
+  const acciones = [['Regar', regar, host.dataset.shuarRegar], ['Centrar vista', S.restablecer]];
+  if (urlPlantar) acciones.unshift(['+ Plantar', () => location.assign(urlPlantar), host.dataset.shuarPlantar]);
   botones(host, acciones);
 }
 
 /* ---------- bodega ---------- */
 const enBodega = () => [...document.querySelectorAll('.bd-objeto[data-categoria]')].map(li => {
-  const nombre = li.querySelector('.bd-nombre').textContent.trim(), c = li.dataset.categoria;
+  const nombre = li.querySelector('.bd-nombre .etiqueta-espanol').textContent.trim(), c = li.dataset.categoria;
   const tipo = c === 'HERRAMIENTA' ? (/regader/i.test(nombre) ? 'regadera' : 'azadon')
     : c === 'SEMILLA' ? 'semillas' : c === 'ESQUEJE' || c === 'ESTACA' ? 'romero' : c === 'PLANTULA' ? 'menta' : c === 'ABONO' ? 'abono' : 'compost';
   const editar = li.querySelector('.bd-acciones a');
-  return { li, nombre, tipo, rotulo: nombre.replace(/^semillas?\s+(de\s+)?/i, ''), cant: li.querySelector('.bd-cant').textContent.trim(), cat: li.querySelector('.bd-cat').textContent.trim(), url: editar && editar.getAttribute('href') };
+  return { li, nombre, tipo, rotulo: nombre.replace(/^semillas?\s+(de\s+)?/i, ''), cant: li.querySelector('.bd-cant').textContent.trim(), cat: li.querySelector('.bd-cat .etiqueta-espanol').textContent.trim(), url: editar && editar.getAttribute('href') };
 });
 function bodega(host) {
   const S = escenario(host, { cam: [0, 4.3, 12.4], mira: [0, 2.15, 0], giro: .8, fov: 33, aspecto: 1.55, etiqueta: 'Bodega 3D con los artículos en estantes. Toca un artículo para ver su cantidad; la lista de abajo tiene los mismos datos.' });

@@ -9,12 +9,12 @@
     <div class="table-responsive" th:unless="${items.isEmpty()}">
         <table class="table align-middle">
             <caption class="visually-hidden">Historial de revisiones</caption>
-            <thead><tr><th scope="col">Fecha</th><th scope="col">Comunidad</th><th scope="col">Actividad</th><th scope="col">Envío</th><th scope="col">Decisión</th><th scope="col">Observaciones</th></tr></thead>
+            <thead><tr><th scope="col">Fecha</th><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th scope="col">Actividad</th><th scope="col">Envío</th><th scope="col">Decisión</th><th scope="col">Observaciones</th></tr></thead>
             <tbody>
             <tr th:each="i : ${items}">
                 <td th:text="${i.revisadaEn()}">fecha</td>
                 <td th:text="${i.comunidad()}">Comunidad</td>
-                <td th:text="${i.tipo()}">Riego manual</td>
+                <td><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${i.tipo()}, null)}"></span></td>
                 <td th:text="${i.numeroEnvio()}">1</td>
                 <td><span th:replace="~{fragmentos/componentes :: estado(${i.decision()})}"></span></td>
                 <td th:text="${i.observaciones()}">—</td>

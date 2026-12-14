@@ -49,7 +49,7 @@
           ><span>puntos comunitarios</span>
         </div>
         <div>
-          <strong th:text="${ficha.progreso().etapa()}">Semilla</strong
+          <strong><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${ficha.progreso().etapa()}, null)}"></span></strong
           ><span>etapa del huerto</span>
         </div>
         <div>
@@ -91,7 +91,7 @@
           </div>
           <div class="pub-info-box" th:if="${!ficha.espacios().isEmpty()}">
             <p class="pub-eyebrow">DISTINTAS FORMAS DE CULTIVAR</p>
-            <h3>Los espacios del huerto<small th:replace="~{fragmentos/vocabulario-shuar :: palabra('Huerto', 'huerto')}"></small></h3>
+            <h3>Los espacios del huerto</h3>
             <ul class="pub-spaces">
               <li th:each="e : ${ficha.espacios()}">
                 <span th:text="${e.nombre}">Espacio</span
@@ -132,7 +132,7 @@
       <div class="pub-plants-section">
         <div class="pub-section-heading">
           <p class="pub-eyebrow">LA VIDA QUE CUIDAMOS</p>
-          <h2>Plantas de esta comunidad<small th:replace="~{fragmentos/vocabulario-shuar :: palabra('Comunidad', 'comunidad')}"></small></h2>
+          <h2>Plantas de esta comunidad</h2>
           <p>Conoce las plantas activas registradas en el huerto.</p>
         </div>
         <div class="pub-plant-grid" th:unless="${ficha.plantas().isEmpty()}">

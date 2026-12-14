@@ -8,7 +8,7 @@
         <img alt="" width="320" height="220"
              th:src="${especie.fotoClave != null} ? @{/gestor/plantas/catalogo/{id}/foto(id=${especie.id})} : @{/img/planta-referencia.svg}">
         <div>
-            <h1 class="h2 mb-1" th:text="${especie.nombreComun}">Planta</h1>
+            <h1 class="h2 mb-1"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${especie.nombreComun}, null)}"></span></h1>
             <p class="fst-italic text-muted mb-1" th:text="${especie.nombreCientifico}"></p>
             <a th:href="@{/gestor/plantas/catalogo/{id}(id=${especie.id})}">Ver ficha</a>
         </div>

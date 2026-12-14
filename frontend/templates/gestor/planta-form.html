@@ -28,8 +28,8 @@
             <input type="number" id="cantidad" class="form-control" th:field="*{cantidad}" th:errorclass="is-invalid" min="0" max="100000" required>
             <div class="invalid-feedback" th:errors="*{cantidad}"></div>
         </div>
-        <button class="btn btn-huerto" type="submit">Guardar</button>
-        <a class="btn btn-link" th:href="@{/gestor/plantas}">Cancelar</a>
+        <button class="btn btn-huerto" type="submit"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Guardar', 'guardar')}">Guardar</span></button>
+        <a class="btn btn-link" th:href="@{/gestor/plantas}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Volver', 'volver')}">Volver</span></a>
     </form>
 </section>
 </body>

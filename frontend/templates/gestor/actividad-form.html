@@ -20,7 +20,9 @@
                 <label for="tipo" class="form-label">Tipo de actividad</label>
                 <select id="tipo" class="form-select" th:field="*{tipo}" th:errorclass="is-invalid" th:disabled="${misionHuertoId != null or misionVinculada == true}" required>
                     <option value="">Selecciona…</option>
-                    <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta()}">Riego manual</option>
+                    <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta()}"
+                            th:with="termino=${@glosarioShuar.paraEtiqueta(t.etiqueta(), null)}"
+                            th:attr="data-traduccion-shuar=${termino?.shuar()}">Riego manual</option>
                 </select>
                 <input type="hidden" th:if="${misionHuertoId != null or misionVinculada == true}" name="tipo" th:value="*{tipo}">
                 <div class="invalid-feedback" th:errors="*{tipo}"></div>
@@ -67,8 +69,8 @@
             </div>
         </div>
         <div class="mt-4">
-            <button class="btn btn-huerto" type="submit" th:text="${existente == null} ? 'Registrar y enviar a revisión' : 'Guardar cambios'">Guardar</button>
-            <a class="btn btn-link" th:href="${existente == null} ? @{/gestor/actividades} : @{/gestor/actividades/{id}(id=${existente.id()})}">Cancelar</a>
+            <button class="btn btn-huerto" type="submit"><span th:if="${existente == null}">Registrar y enviar a revisión</span><th:block th:unless="${existente == null}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Guardar', 'guardar')}">Guardar</span></th:block></button>
+            <a class="btn btn-link" th:href="${existente == null} ? @{/gestor/actividades} : @{/gestor/actividades/{id}(id=${existente.id()})}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Volver', 'volver')}">Volver</span></a>
         </div>
     </form>
 </section>

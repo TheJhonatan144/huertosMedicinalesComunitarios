@@ -230,8 +230,8 @@ body:not(:has(.al-portada)) .app-main .pub-community-hero h1::before,body:not(:h
 .jg-ruta ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;margin:0 0 .8rem;padding:0;position:relative}
 .jg-ruta ol::before{content:"";position:absolute;left:12%;right:12%;top:28px;height:12px;background:#8a4a1a;border:3px solid var(--j-sombra);border-radius:9px}
 .jg-ruta li{position:relative;text-align:center;font:400 1rem var(--j-titulo);color:var(--j-tinta)}
-.jg-ruta li span{display:grid;place-items:center;width:64px;height:64px;margin:0 auto .5rem;border-radius:18px;border:4px solid var(--j-sombra);background:var(--j-candado) center/32px no-repeat,linear-gradient(#e5dccb,#a89c85);box-shadow:0 5px 0 var(--j-sombra)}
-.jg-ruta li.actual span{background:var(--j-star) center/44px no-repeat,linear-gradient(#a4e444,#3f9a22);box-shadow:0 5px 0 var(--j-sombra),0 0 20px 6px rgb(255 214 40/.8)}
+.jg-ruta-icono{display:grid;place-items:center;width:64px;height:64px;margin:0 auto .5rem;border-radius:18px;border:4px solid var(--j-sombra);background:var(--j-candado) center/32px no-repeat,linear-gradient(#e5dccb,#a89c85);box-shadow:0 5px 0 var(--j-sombra)}
+.jg-ruta li.actual .jg-ruta-icono{background:var(--j-star) center/44px no-repeat,linear-gradient(#a4e444,#3f9a22);box-shadow:0 5px 0 var(--j-sombra),0 0 20px 6px rgb(255 214 40/.8)}
 .jg-ruta p{margin:.4rem 0 0;font-weight:800;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .hv-camino{background:linear-gradient(var(--j-perg),var(--j-perg2))!important;border:4px solid var(--j-sombra)!important;box-shadow:inset 0 0 0 3px #e3b468,0 5px 0 var(--j-sombra)!important;margin-top:1.2rem}
 .hv-camino-puesto{border:5px solid var(--j-sombra)}

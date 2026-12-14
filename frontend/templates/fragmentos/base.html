@@ -34,10 +34,11 @@
                     <li class="nav-item"><a class="nav-link" th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/ranking}">Ranking</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/fases-lunares}">Fases lunares</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/glosario-shuar}">Glosario shuar</a></li>
                 </th:block>
                 <th:block th:if="${usuarioActual != null and usuarioActual.rol.name() == 'GESTOR_HUERTO'}">
-                    <li class="nav-item"><a class="nav-link" th:href="@{/gestor}">Mi comunidad</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/gestor/actividades}">Actividades</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/gestor}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mi comunidad', 'mi-comunidad')}">Mi comunidad</span></a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/gestor/actividades}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Actividades', 'actividades')}">Actividades</span></a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/gestor/plantas}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Plantas', 'planta')}">Plantas</span></a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/gestor/bodega}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Bodega', 'bodega')}">Bodega</span></a></li>
                     <li class="nav-item dropdown">
@@ -50,6 +51,7 @@
                             <li><a class="dropdown-item" th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a></li>
                             <li><a class="dropdown-item" th:href="@{/ranking}">Ranking</a></li>
                             <li><a class="dropdown-item" th:href="@{/fases-lunares}">Fases lunares</a></li>
+                            <li><a class="dropdown-item" th:href="@{/glosario-shuar}">Glosario shuar</a></li>
                         </ul>
                     </li>
                 </th:block>
@@ -58,10 +60,11 @@
                     <li class="nav-item"><a class="nav-link" th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/ranking}">Ranking</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/fases-lunares}">Fases lunares</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/glosario-shuar}">Glosario shuar</a></li>
                 </th:block>
                 <th:block th:if="${usuarioActual != null and usuarioActual.rol.name() == 'SIN_ASIGNAR'}">
                     <li class="nav-item"><a class="nav-link" th:href="@{/cuenta}">Mi cuenta</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/cuenta/comunidad/nueva}">Crear huerta<small th:replace="~{fragmentos/vocabulario-shuar :: palabra('Huerta', 'huerto')}"></small></a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/cuenta/comunidad/nueva}">Crear huerta</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Más</a>
                         <ul class="dropdown-menu al-menu">
@@ -70,6 +73,7 @@
                             <li><a class="dropdown-item" th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a></li>
                             <li><a class="dropdown-item" th:href="@{/ranking}">Ranking</a></li>
                             <li><a class="dropdown-item" th:href="@{/fases-lunares}">Fases lunares</a></li>
+                            <li><a class="dropdown-item" th:href="@{/glosario-shuar}">Glosario shuar</a></li>
                         </ul>
                     </li>
                 </th:block>
@@ -86,6 +90,7 @@
                             <li><a class="dropdown-item" th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a></li>
                             <li><a class="dropdown-item" th:href="@{/ranking}">Ranking</a></li>
                             <li><a class="dropdown-item" th:href="@{/fases-lunares}">Fases lunares</a></li>
+                            <li><a class="dropdown-item" th:href="@{/glosario-shuar}">Glosario shuar</a></li>
                         </ul>
                     </li>
                 </th:block>
@@ -93,8 +98,9 @@
                     <li class="nav-item"><a class="nav-link" th:href="@{/admin-tecnico}">Administración técnica</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/ranking}">Ranking</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/glosario-shuar}">Glosario shuar</a></li>
                 </th:block>
-                <li class="nav-item" th:if="${usuarioActual == null}"><a class="nav-link" th:href="@{/glosario-shuar}">Glosario shuar</a></li>
+
             </ul>
 
             <div class="d-flex align-items-center gap-2 al-nav-cuenta">
@@ -119,9 +125,8 @@
                         </li>
                         <th:block th:if="${usuarioActual.rol.name() != 'ADMIN_MINISTERIO_SALUD' and usuarioActual.rol.name() != 'ADMIN_TECNICO'}">
                             <li><a class="dropdown-item" th:href="@{/cuenta/solicitudes-comunidad}">Mis solicitudes</a></li>
-                            <li><a class="dropdown-item" th:href="@{/cuenta/invitaciones}">Invitaciones</a></li>
+                            <li><a class="dropdown-item" th:href="@{/cuenta/invitaciones}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Invitaciones', 'invitacion')}">Invitaciones</span></a></li>
                         </th:block>
-                        <li><a class="dropdown-item" th:href="@{/glosario-shuar}">Glosario shuar</a></li>
                         <li class="px-3 py-2">
                             <div th:replace="~{fragmentos/vocabulario-shuar :: preferencia('shuar-cuenta')}"></div>
                         </li>

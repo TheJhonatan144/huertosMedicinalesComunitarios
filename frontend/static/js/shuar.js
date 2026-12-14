@@ -1,6 +1,8 @@
 (() => {
     const clave = 'allpana.mostrarShuar';
     const controles = document.querySelectorAll('[data-mostrar-shuar]');
+    const opciones = Array.from(document.querySelectorAll('option[data-traduccion-shuar]'),
+        opcion => ({ opcion, espanol: opcion.textContent, shuar: opcion.dataset.traduccionShuar }));
 
     function aplicar(activo) {
         if (activo) {
@@ -8,6 +10,9 @@
         } else {
             document.documentElement.dataset.shuar = 'oculto';
         }
+        opciones.forEach(({ opcion, espanol, shuar }) => {
+            opcion.textContent = activo ? `${espanol} · ${shuar}` : espanol;
+        });
         controles.forEach(control => {
             control.checked = activo;
         });

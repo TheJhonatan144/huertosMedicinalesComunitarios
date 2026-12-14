@@ -27,7 +27,7 @@
                 <form th:action="@{/revision/solicitudes-comunidad/{id}/rechazar(id=${s.id()})}" method="post" class="d-flex flex-grow-1 gap-2" style="max-width: 48rem">
                     <label class="visually-hidden" th:for="|motivo-${s.id()}|">Motivo del rechazo</label>
                     <input class="form-control" th:id="|motivo-${s.id()}|" name="motivo" maxlength="2000" required placeholder="Motivo del rechazo">
-                    <button class="btn btn-outline-danger" type="submit">Rechazar</button>
+                    <button class="btn btn-outline-danger" type="submit"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Rechazar', 'rechazar')}">Rechazar</span></button>
                 </form>
             </div>
         </div>

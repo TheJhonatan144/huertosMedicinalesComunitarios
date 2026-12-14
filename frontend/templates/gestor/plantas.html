@@ -8,11 +8,11 @@
         <header class="plantas-heroe mb-3">
         <div>
             <p class="plantas-ceja">El huerto de mi comunidad</p>
-            <h1 class="h2">Mis plantas</h1>
+            <h1 class="h2"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mis plantas', 'mis-plantas')}">Mis plantas</span></h1>
             <p class="mb-0 text-muted">Consulta qué está sembrado y qué queda por plantar.</p>
         </div>
         <a class="btn btn-huerto" th:href="@{/gestor/plantar}">+ <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Plantar', 'plantar')}">Plantar</span></a>
-        <a class="btn btn-outline-success" th:href="@{/gestor/plantas/catalogo}">Seleccionar del catálogo<small th:replace="~{fragmentos/vocabulario-shuar :: palabra('Seleccionar', 'seleccionar')}"></small></a>
+        <a class="btn btn-outline-success" th:href="@{/gestor/plantas/catalogo}">Seleccionar del catálogo</a>
     </header>
 
     <p class="plantas-panel" th:if="${plantas.isEmpty()}">
@@ -37,8 +37,7 @@
                             <img width="56" height="56" alt="" loading="lazy"
                                  th:src="${p.especie.fotoClave != null} ? @{/gestor/plantas/catalogo/{id}/foto(id=${p.especie.id})} : @{/img/planta-referencia.svg}">
                             <div>
-                                <a class="fw-semibold" th:href="@{/gestor/plantas/catalogo/{id}(id=${p.especie.id})}"
-                                   th:text="${p.nombreComun}"></a>
+                                <a class="fw-semibold" th:href="@{/gestor/plantas/catalogo/{id}(id=${p.especie.id})}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${p.nombreComun}, null)}"></span></a>
                                 <div class="small text-muted fst-italic" th:text="${p.nombreCientifico}"></div>
                                 <div class="small mt-1">
                                     <span th:text="|${p.cantidad} ${p.cantidad == 1 ? 'planta' : 'plantas'}|"></span>
@@ -63,7 +62,7 @@
                             <form method="post" th:action="@{/gestor/plantas/{id}/eliminar(id=${p.id})}" data-una-vez>
                                 <button class="btn btn-sm btn-outline-danger" type="submit"
                                         th:attr="aria-label=|Eliminar ${p.nombreComun} de mi huerto|"
-                                        th:data-confirmar="|¿Eliminar ${p.nombreComun} de tu huerto? Se quitará su registro de siembra y la especie seguirá disponible en el catálogo común.|">Eliminar</button>
+                                        th:data-confirmar="|¿Eliminar ${p.nombreComun} de tu huerto? Se quitará su registro de siembra y la especie seguirá disponible en el catálogo común.|"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Eliminar', 'eliminar')}">Eliminar</span></button>
                             </form>
                         </div>
                     </li>
