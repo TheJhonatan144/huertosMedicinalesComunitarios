@@ -390,3 +390,14 @@ body:has(.al-portada) .al-pie{margin-top:0!important}
 .as-angosta form .as-acciones{flex-direction:column;align-items:stretch;margin-bottom:0}
 .as-estrella{margin-bottom:.75rem}
 @media(max-width:575px){.as-pasos li span{display:none}.as-pasos li.actual span{display:inline}}
+
+/* ===== Fases lunares (HU-043, HU-044): el mismo marco de juego que el resto ===== */
+body .lunar .lunar-calendario-caja,body .lunar .lunar-vocabulario{border:4px solid #b9772f;border-radius:20px;background:#fff8e3;box-shadow:0 8px 0 #3b1d07}
+body .lunar .lunar-panel{border:4px solid #b9772f;border-radius:20px;box-shadow:0 8px 0 #3b1d07}
+body .lunar .lunar-heroe{border:4px solid #b9772f;box-shadow:0 8px 0 #3b1d07}
+body .lunar .lunar-rango{accent-color:#4f9e27}
+body .lunar .lunar-rango::-webkit-slider-thumb{background:#4f9e27;border:3px solid #3b1d07}
+body .lunar .lunar-rango::-moz-range-thumb{background:#4f9e27;border:3px solid #3b1d07}
+/* La frase de «Hoy» se lee seguida, sin huecos entre sus partes. */
+body .lunar .lunar-hoy-chip{display:inline-block}
+body .lunar .lunar-hoy-punto{display:inline-block;margin-right:.45rem;vertical-align:middle}
