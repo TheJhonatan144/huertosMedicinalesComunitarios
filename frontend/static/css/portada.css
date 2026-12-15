@@ -58,7 +58,7 @@ body.al-nav-solida .app-navbar {
     width: 108%;
     height: 108%;
     object-fit: cover;
-    object-position: 50% 32%;
+    object-position: 68% 40%; /* deja a la vista a la mujer shuar y los frutos del aja */
     transform: translate3d(calc(var(--al-px, 0) * 14px), calc(var(--al-py, 0) * 10px + var(--al-scroll, 0) * 90px), 0) scale(var(--al-zoom, 1));
     transition: transform .8s cubic-bezier(.2, .7, .2, 1);
     animation: al-llega 1.6s ease-out both, al-zoom 28s ease-in-out 1.6s infinite alternate;
@@ -68,16 +68,32 @@ body.al-nav-solida .app-navbar {
 @property --al-zoom { syntax: "<number>"; inherits: false; initial-value: 1; }
 @keyframes al-zoom { from { --al-zoom: 1; } to { --al-zoom: 1.09; } }
 
-/* Resplandor del sol sobre el horizonte (la posición coincide con el sol de la foto) */
-.al-resplandor {
+/* Crédito de la fotografía (autor y licencia), sobre la esquina inferior izquierda de la foto */
+.al-credito {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(circle at 49.6% 15%, rgb(255 214 120 / 55%) 0, rgb(255 170 60 / 25%) 9%, rgb(255 150 40 / 0%) 26%);
-    mix-blend-mode: screen;
-    animation: al-pulso 6s ease-in-out infinite;
+    left: .6rem;
+    bottom: .6rem;
+    z-index: 3;
+    max-width: calc(100% - 1.2rem);
+    margin: 0;
+    padding: .25rem .55rem;
+    border-radius: 8px;
+    background: rgb(20 12 4 / 68%);
+    font-size: .68rem;
+    line-height: 1.35;
+    color: #fff;
 }
-@keyframes al-pulso { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.al-portada .al-credito a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* Con el tema de juego la foto va enmarcada: el crédito pasa debajo del marco, como pie de foto */
+body .al-portada .al-escena .al-credito {
+    top: calc(100% + 18px);
+    bottom: auto;
+    left: 0;
+    max-width: 100%;
+    padding: 0;
+    background: none;
+    color: #5a3a1c;
+}
 
 /* ---- Índice lateral (como una revista) ---- */
 .al-indice {

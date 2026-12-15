@@ -7,20 +7,31 @@
   <body>
     <section class="pub-page al-inicio">
       <link rel="stylesheet" th:href="@{/css/publico.css}" />
-      <link rel="stylesheet" th:href="@{/css/portada.css(v='20261111')}" />
+      <link rel="stylesheet" th:href="@{/css/portada.css(v='20261215')}" />
 
-      <!-- ===== Portada a pantalla completa: fotografía enmarcada de un huerto comunitario ===== -->
+      <!-- ===== Portada a pantalla completa: huerto amazónico (aja shuar) en Morona Santiago ===== -->
       <header class="al-portada" id="portada" data-seccion="Inicio">
         <div class="al-escena">
-          <img
-            class="al-foto"
-            th:src="@{/img/portada/huerto-comunitario.jpg}"
-            alt="Niños y voluntarios sembrando juntos en un huerto comunitario"
-            width="1536"
-            height="1074"
-            fetchpriority="high"
-            decoding="async"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              th:srcset="|@{/img/portada/huerto-amazonico-800.webp} 800w, @{/img/portada/huerto-amazonico-1280.webp} 1280w, @{/img/portada/huerto-amazonico-1920.webp} 1920w, @{/img/portada/huerto-amazonico-2880.webp} 2880w|"
+              sizes="(max-width: 991px) 100vw, 50vw"
+            />
+            <img
+              class="al-foto"
+              th:src="@{/img/portada/huerto-amazonico-1920.jpg}"
+              alt="Mujer shuar con vestido tradicional azul cosecha frutos rojos con un machete en un aja, huerto amazónico de Morona Santiago"
+              width="1920"
+              height="1304"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <p class="al-credito">
+            Foto: <a href="https://www.flickr.com/photos/124770313@N04/14350789883" rel="noopener">«Morona Santiago - Aja Shuar 10»</a>,
+            © FAO Ecuador, <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/deed.es" rel="license noopener">CC BY-NC-SA 2.0</a>. Recortada.
+          </p>
         </div>
         <div class="al-velo" aria-hidden="true"></div>
 
