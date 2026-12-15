@@ -1,0 +1,34 @@
+.etiqueta-shuar {
+    display: block;
+}
+
+html[data-shuar="oculto"] .etiqueta-shuar {
+    display: none;
+}
+
+.pagina-glosario {
+    max-width: 66rem;
+    margin-inline: auto;
+}
+
+.glosario-resultados {
+    max-height: clamp(17rem, 76vh, 40rem);
+    overflow: auto;
+    scrollbar-width: thin;
+}
+
+.glosario-resultados .table {
+    margin-bottom: 0;
+}
+
+.glosario-resultados thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: var(--bs-body-bg, #fff);
+}
+
+.glosario-resultados:focus-visible {
+    outline: 2px solid var(--huerto);
+    outline-offset: 2px;
+}

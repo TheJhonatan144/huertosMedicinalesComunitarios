@@ -3,11 +3,11 @@
 <body>
 <nav class="plantas-pestanas" aria-label="Secciones de Plantas" th:fragment="pestanas(activa)">
     <a th:href="@{/gestor/plantas}"
-       th:attr="aria-current=${activa == 'mis-plantas' ? 'page' : null}">Mis plantas</a>
+       th:attr="aria-current=${activa == 'mis-plantas' ? 'page' : null}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mis plantas', 'mis-plantas')}">Mis plantas</span></a>
     <a th:href="@{/gestor/plantas/catalogo}"
-       th:attr="aria-current=${activa == 'catalogo' ? 'page' : null}">Catálogo común</a>
+       th:attr="aria-current=${activa == 'catalogo' ? 'page' : null}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Catálogo', 'catalogo')}">Catálogo</span></a>
     <a th:href="@{/gestor/bodega}"
-       th:attr="aria-current=${activa == 'bodega' ? 'page' : null}">Bodega</a>
+       th:attr="aria-current=${activa == 'bodega' ? 'page' : null}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Bodega', 'bodega')}">Bodega</span></a>
 </nav>
 
 <div class="toast-container plantas-avisos position-fixed bottom-0 end-0 p-3"

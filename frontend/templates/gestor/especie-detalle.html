@@ -21,7 +21,7 @@
     </div>
     <div class="ficha-portada-texto">
       <p class="plantas-ceja">Ficha botánica</p>
-      <h1 th:text="${especie.nombreComun}"></h1>
+      <h1><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${especie.nombreComun}, null)}"></span></h1>
       <p class="fst-italic mb-0" th:text="${especie.nombreCientifico ?: 'Nombre científico pendiente'}"></p>
     </div>
   </header>
@@ -32,7 +32,7 @@
     <a href="#ciclo">Ciclo y cualidad</a>
     <a href="#usos">Usos y saberes</a>
     <a href="#fuentes">Fuentes</a>
-    <a th:unless="${editorCatalogo}" href="#mi-comunidad">Mi comunidad</a>
+    <a th:unless="${editorCatalogo}" href="#mi-comunidad"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mi comunidad', 'mi-comunidad')}">Mi comunidad</span></a>
   </nav>
 
   <div class="ficha-contenido">

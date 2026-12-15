@@ -10,8 +10,8 @@
                 <p th:if="${i.tipo().name() == 'PARTICIPANTE'}">Invitación de <strong th:text="${i.invitador()}">Gestor</strong> para participar como integrante.</p>
                 <p th:if="${i.tipo().name() == 'TRASPASO_GESTOR'}">El gestor <strong th:text="${i.invitador()}">Gestor</strong> te propone asumir la gestión de esta comunidad.</p>
                 <div class="d-flex gap-2">
-                    <form th:action="@{/cuenta/invitaciones/{id}/aceptar(id=${i.id()})}" method="post"><button class="btn btn-huerto" type="submit">Aceptar</button></form>
-                    <form th:action="@{/cuenta/invitaciones/{id}/rechazar(id=${i.id()})}" method="post"><button class="btn btn-outline-secondary" type="submit">Rechazar</button></form>
+                    <form th:action="@{/cuenta/invitaciones/{id}/aceptar(id=${i.id()})}" method="post"><button class="btn btn-huerto" type="submit"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Aceptar', 'aceptar')}">Aceptar</span></button></form>
+                    <form th:action="@{/cuenta/invitaciones/{id}/rechazar(id=${i.id()})}" method="post"><button class="btn btn-outline-secondary" type="submit"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Rechazar', 'rechazar')}">Rechazar</span></button></form>
                 </div>
             </div>
         </article></div>

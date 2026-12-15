@@ -8,7 +8,7 @@
             <h1 class="h3 mb-1">Misiones del huerto</h1>
             <p class="text-muted mb-0">Los retos vuelven cada día, semana y mes. La ruta de inicio se hace una sola vez y en orden.</p>
         </div>
-        <a class="btn btn-outline-secondary" th:href="@{/gestor/actividades}">Volver a actividades</a>
+        <a class="btn btn-outline-secondary" th:href="@{/gestor/actividades}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Volver', 'volver')}">Volver</span></a>
     </div>
 
     <div th:replace="~{fragmentos/componentes :: racha(${racha})}"></div>

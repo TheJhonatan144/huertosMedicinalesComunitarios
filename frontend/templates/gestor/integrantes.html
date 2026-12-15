@@ -18,7 +18,7 @@
     <div class="table-responsive" th:if="${!integrantesActivos.isEmpty()}">
         <table class="table align-middle">
             <caption class="visually-hidden">Integrantes activos de la comunidad</caption>
-            <thead><tr><th scope="col">Nombre</th><th scope="col">Usuario</th><th scope="col">Rol en la comunidad</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead>
+            <thead><tr><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Nombre', 'nombre')}">Nombre</span></th><th scope="col">Usuario</th><th scope="col">Rol en la comunidad</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead>
             <tbody>
             <tr th:each="i : ${integrantesActivos}">
                 <td th:text="${i.nombre()}">Nombre</td>
@@ -42,7 +42,7 @@
     <div class="table-responsive" th:if="${!integrantesHistorial.isEmpty()}">
         <table class="table align-middle">
             <caption class="visually-hidden">Historial de integrantes dados de baja</caption>
-            <thead><tr><th scope="col">Nombre</th><th scope="col">Usuario</th><th scope="col">Rol en la comunidad</th><th scope="col">Estado</th></tr></thead>
+            <thead><tr><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Nombre', 'nombre')}">Nombre</span></th><th scope="col">Usuario</th><th scope="col">Rol en la comunidad</th><th scope="col">Estado</th></tr></thead>
             <tbody>
             <tr th:each="i : ${integrantesHistorial}">
                 <td th:text="${i.nombre()}">Nombre</td>
@@ -59,7 +59,7 @@
         <div class="col-md-6"><label class="form-label" for="usuarioInvitado">Nombre de usuario</label><input class="form-control" id="usuarioInvitado" th:field="*{nombreUsuario}" maxlength="50" required></div>
         <div class="col-md-6 align-self-end"><button class="btn btn-huerto" type="submit">Enviar invitación</button></div>
     </form>
-    <h3 class="h6 mt-4" th:if="${!invitaciones.isEmpty()}">Invitaciones pendientes</h3>
+    <h3 class="h6 mt-4" th:if="${!invitaciones.isEmpty()}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Invitaciones', 'invitacion')}">Invitaciones</span></h3>
     <ul class="list-group" th:if="${!invitaciones.isEmpty()}">
         <li class="list-group-item d-flex justify-content-between align-items-center" th:each="i : ${invitaciones}">
             <span th:text="${i.invitador()} + ' · ' + ${i.tipo()}">Cuenta · PARTICIPANTE</span>

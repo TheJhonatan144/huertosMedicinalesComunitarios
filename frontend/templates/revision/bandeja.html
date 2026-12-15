@@ -11,7 +11,7 @@
     <h2 class="h5 mt-4">Mis comunidades asignadas <span class="badge text-bg-success" th:text="${cantidadComunidades}">0</span></h2>
     <div class="table-responsive" th:if="${!comunidadesAsignadas.isEmpty()}">
         <table class="table table-sm align-middle"><caption class="visually-hidden">Comunidades asignadas a este administrador</caption>
-            <thead><tr><th>Comunidad</th><th>Huerto</th><th>Tipo</th><th>Ubicación</th><th>Estado</th></tr></thead>
+            <thead><tr><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Huerto', 'huerto')}">Huerto</span></th><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Tipo', 'tipo')}">Tipo</span></th><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Ubicación', 'ubicacion')}">Ubicación</span></th><th>Estado</th></tr></thead>
             <tbody><tr th:each="c : ${comunidadesAsignadas}"><td th:text="${c.nombre()}">Comunidad</td><td th:text="${c.huerto()}">Huerto</td><td th:text="${c.tipo()}">Barrio</td><td th:text="${c.canton()} + ', ' + ${c.provincia()}">Cantón, Provincia</td><td><span class="badge" th:classappend="${c.estado() == 'Activa'} ? 'text-bg-success' : 'text-bg-secondary'" th:text="${c.estado()}">Activa</span></td></tr></tbody>
         </table>
     </div>
@@ -19,16 +19,16 @@
     <div class="table-responsive" th:unless="${items.isEmpty()}">
         <table class="table align-middle">
             <caption class="visually-hidden">Evidencias pendientes</caption>
-            <thead><tr><th scope="col">Enviado</th><th scope="col">Comunidad</th><th scope="col">Actividad</th><th scope="col">Registró</th><th scope="col">Envío</th><th scope="col">Participantes</th><th scope="col"><span class="visually-hidden">Revisar</span></th></tr></thead>
+            <thead><tr><th scope="col">Enviado</th><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th scope="col">Actividad</th><th scope="col">Registró</th><th scope="col">Envío</th><th scope="col">Participantes</th><th scope="col"><span class="visually-hidden">Revisar</span></th></tr></thead>
             <tbody>
             <tr th:each="i : ${items}">
                 <td th:text="${i.enviadoEn()}">fecha</td>
                 <td th:text="${i.comunidad()}">Comunidad</td>
-                <td th:text="${i.tipo()}">Riego manual</td>
+                <td><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${i.tipo()}, null)}"></span></td>
                 <td th:text="${i.registradaPor()}">Gestor</td>
                 <td><span th:text="${i.numeroEnvio()}">1</span> <span class="badge text-bg-warning" th:if="${i.numeroEnvio() > 1}">Reenvío</span></td>
                 <td th:text="${i.participantes()}">1</td>
-                <td class="text-end"><a class="btn btn-sm btn-huerto" th:href="@{/revision/envios/{id}(id=${i.envioId()})}">Revisar</a></td>
+                <td class="text-end"><a class="btn btn-sm btn-huerto" th:href="@{/revision/envios/{id}(id=${i.envioId()})}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Revisar', 'revisar')}">Revisar</span></a></td>
             </tr>
             </tbody>
         </table>

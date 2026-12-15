@@ -49,7 +49,7 @@
           ><span>puntos comunitarios</span>
         </div>
         <div>
-          <strong th:text="${ficha.progreso().etapa()}">Semilla</strong
+          <strong><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${ficha.progreso().etapa()}, null)}"></span></strong
           ><span>etapa del huerto</span>
         </div>
         <div>
@@ -139,7 +139,7 @@
           <article class="pub-plant" th:each="p : ${ficha.plantas()}">
             <span class="pub-plant-icon" aria-hidden="true">✳</span>
             <div>
-              <h3 th:text="${p.nombreComun}">Planta</h3>
+              <h3><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${p.nombreComun}, null)}">Planta</span></h3>
               <p
                 class="pub-scientific"
                 th:if="${p.nombreCientifico != null}"

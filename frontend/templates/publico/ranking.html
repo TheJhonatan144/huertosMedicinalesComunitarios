@@ -47,7 +47,7 @@
     <div class="table-responsive jg-tabla" th:unless="${ranking.isEmpty()}">
         <table class="table align-middle">
             <caption class="visually-hidden">Ranking de comunidades por puntos comunitarios</caption>
-            <thead><tr><th scope="col">Posición</th><th scope="col">Comunidad</th><th scope="col">Provincia</th><th scope="col" class="text-end">Puntos</th></tr></thead>
+            <thead><tr><th scope="col">Posición</th><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Provincia', 'provincia')}">Provincia</span></th><th scope="col" class="text-end">Puntos</th></tr></thead>
             <tbody>
             <tr th:each="f : ${ranking}" data-fila-ranking
                 th:attr="data-posicion=${f.posicion()},data-nombre=${f.nombre()},data-provincia=${f.provincia()},data-puntos=${f.puntos()},data-url=@{/comunidades/{id}(id=${f.comunidadId()})}">

@@ -2,7 +2,7 @@
 <link rel="stylesheet" th:href="@{/css/plantas.css}">
 <link rel="stylesheet" th:href="@{/css/bodega.css(v='20261113b')}">
 <nav th:replace="~{fragmentos/plantas :: pestanas('bodega')}"></nav>
-<header class="plantas-heroe mb-4"><div><p class="plantas-ceja">Recursos de mi comunidad</p><h1 class="h2">Bodega del huerto</h1><p class="mb-0 text-muted">Un registro sencillo de herramientas, material de siembra y abonos.</p></div><a class="btn btn-huerto" th:href="@{/gestor/bodega/nuevo}">+ Registrar artículo</a></header>
+<header class="plantas-heroe mb-4"><div><p class="plantas-ceja">Recursos de mi comunidad</p><h1 class="h2">Bodega del huerto</h1><p class="mb-0 text-muted">Un registro sencillo de herramientas, material de siembra y abonos.</p></div><a class="btn btn-huerto" th:href="@{/gestor/bodega/nuevo}">+ <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Registrar', 'registrar')}">Registrar</span></a></header>
 <p class="small text-muted">Las existencias son independientes de las plantas sembradas.</p>
 <p class="plantas-panel" th:if="${articulos.isEmpty()}">Tu bodega está vacía. Registra el primer artículo.</p>
 

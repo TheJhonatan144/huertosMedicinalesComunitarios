@@ -4,12 +4,12 @@
 <body>
 <section>
     <nav aria-label="breadcrumb"><ol class="breadcrumb">
-        <li class="breadcrumb-item"><a th:href="@{/gestor/actividades}">Actividades</a></li>
+        <li class="breadcrumb-item"><a th:href="@{/gestor/actividades}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Actividades', 'actividades')}">Actividades</span></a></li>
         <li class="breadcrumb-item active" aria-current="page" th:text="'Actividad #' + ${detalle.id()}">Actividad</li>
     </ol></nav>
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <h1 class="h3 mb-0"><span th:text="${detalle.tipo().etiqueta()}">Riego</span> · <span th:text="${detalle.fecha()}">01/01/2026</span></h1>
+        <h1 class="h3 mb-0"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${detalle.tipo().etiqueta()}, null)}">Riego</span> · <span th:text="${detalle.fecha()}">01/01/2026</span></h1>
         <span th:replace="~{fragmentos/componentes :: estado(${detalle.estado()})}"></span>
     </div>
     <p class="mt-2" th:text="${detalle.descripcion()}">Descripción</p>
@@ -63,7 +63,9 @@
                     <div class="col-md-6">
                         <label for="tipo" class="form-label">Tipo de actividad</label>
                         <select id="tipo" class="form-select" th:field="*{tipo}" th:disabled="${misionVinculada}" required>
-                            <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta()}">Riego manual</option>
+                            <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta()}"
+                            th:with="termino=${@glosarioShuar.paraEtiqueta(t.etiqueta(), null)}"
+                            th:attr="data-traduccion-shuar=${termino?.shuar()}">Riego manual</option>
                         </select>
                         <input type="hidden" th:if="${misionVinculada}" name="tipo" th:value="*{tipo}">
                     </div>
