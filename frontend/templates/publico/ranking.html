@@ -6,8 +6,20 @@
     <h1 class="h3">Ranking comunitario</h1>
     <p class="text-muted">Se ordena únicamente por puntos comunitarios, que se generan solo con actividades aprobadas.
         Las comunidades con los mismos puntos comparten posición.</p>
-    <p class="text-muted" th:if="${ranking.isEmpty()}">Todavía no hay comunidades registradas.</p>
-    <div class="e3d-zona" th:unless="${ranking.isEmpty()}">
+    <form method="get" th:action="@{/ranking}" class="row g-2 align-items-end mb-4" aria-label="Filtrar ranking comunitario">
+        <div class="col-md-4"><label for="provincia" class="form-label">Provincia</label>
+            <select id="provincia" name="provincia" class="form-select">
+                <option value="">Todas las provincias</option>
+                <option th:each="p : ${provincias}" th:value="${p}" th:text="${p}" th:selected="${p == provincia}"></option>
+            </select></div>
+        <div class="col-md-4"><label for="nombre" class="form-label">Buscar comunidad</label>
+            <input id="nombre" name="nombre" type="search" class="form-control" th:value="${nombre}" placeholder="Nombre de la comunidad"></div>
+        <div class="col-auto"><button class="btn btn-primary" type="submit">Filtrar</button></div>
+        <div class="col-auto"><a th:href="@{/ranking}" class="btn btn-outline-secondary">Limpiar</a></div>
+    </form>
+    <p class="text-muted" th:if="${!hayComunidades}">Todavía no hay comunidades registradas.</p>
+    <p class="text-muted" th:if="${hayComunidades and ranking.isEmpty()}">No hay coincidencias para estos filtros.</p>
+    <div class="e3d-zona" th:if="${hayComunidades}">
         <div class="e3d-marco">
             <div class="e3d-host" data-e3d="podio"></div>
             <p class="e3d-pista">Arrastra para girar el podio. Toca una mascota o un tronco.</p>
@@ -18,7 +30,7 @@
             <div class="jg-podio">
                 <span class="jg-cinta">Podio</span>
                 <div class="jg-puestos">
-                    <div class="jg-puesto" th:each="f, st : ${ranking}" th:if="${st.index < 3}">
+                    <div class="jg-puesto" th:each="f : ${podio}">
                         <div class="jg-ficha">
                             <img th:src="@{/img/juego/estrella.svg}" alt="" width="40" height="40">
                             <a th:href="@{/comunidades/{id}(id=${f.comunidadId()})}" th:text="${f.nombre()}">Comunidad</a>
@@ -47,7 +59,7 @@
             </tbody>
         </table>
     </div>
-    <th:block th:unless="${ranking.isEmpty()}">
+    <th:block th:if="${hayComunidades}">
     <script th:src="@{/vendor/three/three.min.js}"></script>
     <script th:src="@{/js/juego3d.js(v='3')}"></script>
     </th:block>

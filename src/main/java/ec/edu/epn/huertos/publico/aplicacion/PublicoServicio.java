@@ -90,4 +90,12 @@ public class PublicoServicio {
     public List<FilaRanking> ranking() {
         return gamificacion.ranking();
     }
+
+    /** Filtra el ranking ya posicionado: los puestos siguen siendo los generales. */
+    public List<FilaRanking> filtrarRanking(List<FilaRanking> general, String provincia, String nombre) {
+        String buscado = nombre == null ? "" : nombre.strip().toLowerCase(java.util.Locale.ROOT);
+        String zona = provincia == null ? "" : provincia.strip();
+        return general.stream().filter(f -> zona.isEmpty() || f.provincia().equalsIgnoreCase(zona))
+                .filter(f -> f.nombre().toLowerCase(java.util.Locale.ROOT).contains(buscado)).toList();
+    }
 }
