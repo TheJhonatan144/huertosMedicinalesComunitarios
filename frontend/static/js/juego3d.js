@@ -260,12 +260,12 @@ const CULTIVOS = {
       const z = (r - (filas * 2 - 1) / 2) * paso / 2, lomo = cil(.34, .34, 6.5, r % 2 ? '#5c3718' : '#80522a', 0, .34, z, p);
       lomo.rotation.z = PI / 2; lomo.scale.set(1, 1, .8);
     }
-    return enRejilla(n, paso, (x, r, f, z) => ({ x, y: .66, z: z - paso / 4, s: f > 2 ? .72 : .95, base: monticulo }));
+    return enRejilla(n, paso, (x, r, f, z) => ({ x, y: .66, z: z - paso / 4, s: f > 2 ? .72 : .95, base: monticulo, cartel: [.3, .74] }));
   },
   TIERRA_CAMADAS(p, n) {
     piso(p, '#d9b77e');
     [-2.15, 0, 2.15].forEach(x => { caja(1.75, .5, 4.4, '#5c3718', x, .32, 0, p, .1); caja(1.55, .06, 4.2, '#7a5030', x, .57, 0, p, .02); });
-    return enRejilla(n, Math.ceil(n / 3) > 2 ? 1.45 : 2.1, (x, r, f, z) => ({ x, y: .62, z, s: f > 2 ? .72 : .95, base: monticulo }));
+    return enRejilla(n, Math.ceil(n / 3) > 2 ? 1.45 : 2.1, (x, r, f, z) => ({ x, y: .62, z, s: f > 2 ? .72 : .95, base: monticulo, cartel: [.3, .74] }));
   },
   TIERRA_CAMELLONES(p, n) {
     const filas = Math.ceil(n / 3), paso = filas > 2 ? 1.6 : 2.3;
@@ -275,7 +275,7 @@ const CULTIVOS = {
       lomo.rotation.z = PI / 2;
     }
     for (let r = 0; r <= filas; r++) caja(6.6, .06, .34, vidrio('#3fb6f0'), 0, .2, (r - filas / 2) * paso, p, .02);
-    return enRejilla(n, paso, (x, r, f, z) => ({ x, y: .86, z, s: f > 2 ? .72 : .95, base: monticulo }));
+    return enRejilla(n, paso, (x, r, f, z) => ({ x, y: .86, z, s: f > 2 ? .72 : .95, base: monticulo, cartel: [.3, .74] }));
   },
   TIERRA_TERRAZAS(p, n) {
     const filas = Math.ceil(n / 3), paso = filas > 2 ? 1.5 : 2.2, alto = r => .4 + (filas - 1 - r) * .6;
@@ -284,7 +284,7 @@ const CULTIVOS = {
       caja(6.7, h, paso * .94, '#6b4322', 0, h / 2, z, p, .05);
       for (let i = 0; i < 12; i++) { const q = esfera(.24, i % 2 ? '#b9b2a4' : '#9d968a', -3.05 + i * .555, h * .5, z + paso * .47, p); q.scale.set(1.15, Math.min(1.6, h * 1.7), .55); }
     }
-    return enRejilla(n, paso, (x, r, f, z) => ({ x, y: alto(r) + .06, z, s: f > 2 ? .66 : .9, base: monticulo }));
+    return enRejilla(n, paso, (x, r, f, z) => ({ x, y: alto(r) + .06, z, s: f > 2 ? .66 : .9, base: monticulo, cartel: [.3, .74] }));
   },
   VERTICAL_PAREDES(p, n) {
     const filas = Math.ceil(n / 3), alto = filas * 1.15 + .9;
@@ -322,7 +322,7 @@ const CULTIVOS = {
     piso(p, '#c9bfae');
     const colores = ['#e8452c', '#ffc52b', '#2e9bea', '#5cb52f'];
     let i = 0;
-    return enRejilla(n, Math.ceil(n / 3) > 2 ? 1.6 : 2.2, (x, r, f, z) => { const color = colores[i++ % 4]; return { x, y: .55, z, s: f > 2 ? .76 : 1, base: g => {
+    return enRejilla(n, Math.ceil(n / 3) > 2 ? 1.6 : 2.2, (x, r, f, z) => { const color = colores[i++ % 4]; return { x, y: .55, z, s: f > 2 ? .76 : 1, cartel: [0, .92], base: g => {
       [-.3, -.02].forEach((yy, k) => { const t = M(new T.TorusGeometry(.55, .19, 12, 30), mat(k ? color : '#2b2b2e'), 0, yy, 0, g); t.rotation.x = PI / 2; });
       cil(.5, .5, .1, tierraOsc, 0, .02, 0, g);
     } }; });
@@ -436,7 +436,7 @@ function huerto(host) {
       if (p) {
         const revision = p.estado === 'PENDIENTE' ? 'En revisión' : p.estado === 'APROBADA' ? 'Aprobada' : '';
         const pl = planta(especie(p.sprite), g); pl.position.y = .08; pl.scale.setScalar(1.1);
-        if (p.nombre) tablilla(g, 1.5, .46, revision ? [[p.nombre, .2, '#5a2c08'], [revision, .13, '#a35c00']] : [[p.nombre, .22, '#5a2c08']], 0, -.12, .74).rotation.x = -.35;
+        if (p.nombre) tablilla(g, 1.5, .46, revision ? [[p.nombre, .2, '#5a2c08'], [revision, .13, '#a35c00']] : [[p.nombre, .22, '#5a2c08']], 0, ...(sitio.cartel || [-.12, .74])).rotation.x = -.35;
         tocar(g, () => { salto(S, pl, .45); confeti(S, ...mundo, 30); ficha(info, p.nombre, [p.nombre + ' está sembrada en el huerto.'].concat(revision ? ['Ficha: ' + revision.toLowerCase() + '.'] : []), urlPlantas, 'Ver plantas'); });
         animar(t => { if (!pl.userData.saltando) pl.rotation.z = Math.sin(t * 1.4 + i * 2) * .04; });
         if (p.nombre && recien === p.nombre) setTimeout(() => { salto(S, pl, .9); confeti(S, ...mundo, 90); }, 400);
