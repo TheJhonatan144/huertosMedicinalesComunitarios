@@ -53,8 +53,13 @@
 
         <div class="e3d-zona">
         <div class="e3d-marco">
+            <div class="th-pestanas" role="group" aria-label="Espacios del huerto" th:if="${hv.tipos().size() > 1}">
+                <button type="button" th:each="t, i : ${hv.tipos()}" th:attr="data-ver-tipo=${t},aria-pressed=${i.first}" th:text="${hv.nombreTipo(t)}">Surcos</button>
+            </div>
             <div class="e3d-host" data-e3d="huerto"
-                 th:attr="data-url-plantas=${hv.puedeRegistrar()} ? @{/gestor/plantas} : null,
+                 th:attr="data-disenos=${#strings.listJoin(hv.tipos(), ',')},
+                          data-cercas=${#strings.listJoin(hv.cercas(), ',')},
+                          data-url-plantas=${hv.puedeRegistrar()} ? @{/gestor/plantas} : null,
                           data-url-plantar=${hv.puedeRegistrar()} ? @{/gestor/plantar} : null,
                           data-url-actividad=${hv.puedeRegistrar()} ? @{/gestor/actividades/nueva} : null"></div>
             <p class="e3d-pista" th:text="${hv.puedeRegistrar()} ? 'Toca un + para plantar. Arrastra para girar el huerto.' : 'Arrastra para girar el huerto. Toca las plantas para ver más.'">Toca un + para plantar.</p>
@@ -215,6 +220,7 @@
                 <span th:text="${hv.etiquetaSuelo()}">Suelo limoso</span>
             </span>
             <span th:text="'Diseño: ' + ${hv.etiquetaDiseno()}">Diseño: En tierra · surcos</span>
+            <a class="btn btn-sm btn-huerto" th:if="${hv.puedeRegistrar()}" th:href="@{/gestor/huerto/tipo}">Cambiar tipo de huerto</a>
         </div>
 
         <div class="hv-aviso small mt-3" th:unless="${hv.sueloRegistrado()}" role="note">
@@ -223,7 +229,7 @@
         </div>
     </div>
     <script th:src="@{/vendor/three/three.min.js}"></script>
-    <script th:src="@{/js/juego3d.js(v='3')}"></script>
+    <script th:src="@{/js/juego3d.js(v='5')}"></script>
 </section>
 
 <!-- ===== Sprite genérico incrustado: solo para especies sin archivo propio (.hv-hoja y .hv-flor se animan con CSS) ===== -->

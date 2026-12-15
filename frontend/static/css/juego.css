@@ -401,3 +401,21 @@ body .lunar .lunar-rango::-moz-range-thumb{background:#4f9e27;border:3px solid #
 /* La frase de «Hoy» se lee seguida, sin huecos entre sus partes. */
 body .lunar .lunar-hoy-chip{display:inline-block}
 body .lunar .lunar-hoy-punto{display:inline-block;margin-right:.45rem;vertical-align:middle}
+
+/* ===== Tipo de huerto: pestañas de espacios y selector ===== */
+.th-pestanas{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:.6rem}
+.th-pestanas button{padding:.35rem 1rem;border:3px solid #3b1d07;border-radius:999px;background:#fff0c9;color:#3b1d07;font-weight:800}
+.th-pestanas button[aria-pressed="true"]{background:#5cb52f;color:#fff}
+.th-previa{max-width:760px;margin:0 auto 1.5rem}
+.th-previa:not(.e3d-activa) .e3d-marco{display:none}
+.th-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem}
+.th-opcion{position:relative;cursor:pointer}
+.th-opcion input{position:absolute;opacity:0;width:1px;height:1px}
+.th-tarjeta{display:flex;flex-direction:column;gap:.25rem;height:100%;padding:.55rem .55rem .7rem;border:4px solid #d9c394;border-radius:18px;background:#fff8e3;box-shadow:0 5px 0 #b9a06a;text-align:center;color:#3b1d07}
+.th-tarjeta img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;border-radius:10px}
+.th-tarjeta small{color:#7a5a36;line-height:1.2}
+.th-opcion input:checked+.th-tarjeta{border-color:#3b1d07;background:#e4f7c9;box-shadow:0 5px 0 #3b1d07}
+.th-opcion input:checked+.th-tarjeta::after{content:"✓";position:absolute;top:-8px;right:-6px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:3px solid #3b1d07;background:#5cb52f;color:#fff;font-weight:800}
+.th-opcion input:focus-visible+.th-tarjeta{outline:3px solid #2e9bea;outline-offset:3px}
+.th-guardar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;padding:.9rem;border-radius:18px 18px 0 0;background:rgba(255,240,201,.96);border:4px solid #b9772f;border-bottom:0}
+@media (max-width:480px){.e3d-botones{gap:6px;padding:0 6px}.e3d-botones button{padding:.35rem .6rem;font-size:.95rem;white-space:nowrap}}

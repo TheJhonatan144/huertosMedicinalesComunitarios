@@ -11,7 +11,7 @@
     <link rel="stylesheet" th:href="@{/css/app.css(v='20261111')}">
     <link rel="stylesheet" th:href="@{/css/interior.css(v='20261112c')}">
     <link rel="stylesheet" th:href="@{/css/huerto-virtual.css(v='20261113c')}">
-    <link rel="stylesheet" th:href="@{/css/juego.css(v='4')}">
+    <link rel="stylesheet" th:href="@{/css/juego.css(v='5')}">
 </head>
 <body class="d-flex flex-column min-vh-100">
 <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
@@ -43,6 +43,7 @@
                         <ul class="dropdown-menu al-menu">
                             <li><a class="dropdown-item" th:href="@{/gestor/misiones}">Misiones</a></li>
                             <li><a class="dropdown-item" th:href="@{/gestor/integrantes}">Integrantes</a></li>
+                            <li><a class="dropdown-item" th:href="@{/gestor/huerto/tipo}">Tipo de huerto</a></li>
                             <li><a class="dropdown-item" th:href="@{/gestor/huerto}">Datos del huerto</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" th:href="@{/mapa}">Mapa</a></li>
@@ -180,7 +181,7 @@
         Los datos y textos de demostración son ficticios o ilustrativos; no constituyen recomendaciones clínicas.
     </div>
 </footer>
-<link rel="stylesheet" th:href="@{/css/juego.css(v='4')}">
+<link rel="stylesheet" th:href="@{/css/juego.css(v='5')}">
 <script th:src="@{/vendor/bootstrap/bootstrap.bundle.min.js}"></script>
 <script th:src="@{/js/app.js(v='2')}"></script>
 <script th:src="@{/js/interior.js(v='20261111')}"></script>
