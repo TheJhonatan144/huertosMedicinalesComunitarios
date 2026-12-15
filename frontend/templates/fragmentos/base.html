@@ -139,7 +139,8 @@
 <main class="app-main container py-4 flex-grow-1" id="contenido">
     <th:block th:unless="${avisosPlantas}">
         <div th:if="${mensaje}" class="alert alert-success" role="status" th:text="${mensaje}"></div>
-        <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+        <!--/* En las páginas 403/404/500 Spring añade su propio "error" en inglés junto a "status": ese no se muestra. */-->
+        <div th:if="${error != null and status == null}" class="alert alert-danger" role="alert" th:text="${error}"></div>
     </th:block>
     <th:block th:replace="${contenido}"/>
 </main>
