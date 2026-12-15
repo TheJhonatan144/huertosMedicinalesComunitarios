@@ -1,0 +1,30 @@
+/* ALLPANA · retos periódicos, racha de riego e insignias. Usa la paleta de juego.css. */
+.rc-racha{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;background:linear-gradient(var(--j-perg),var(--j-perg2));border:4px solid var(--j-sombra);border-radius:22px;padding:.8rem 1.1rem;box-shadow:inset 0 0 0 3px #e3b468,0 5px 0 var(--j-sombra);margin-bottom:1.2rem}
+.rc-racha img{width:56px;height:56px;flex:none;filter:drop-shadow(0 3px 0 rgb(60 25 0/.4))}
+.rc-racha.apagada img{filter:grayscale(1) opacity(.55)}
+.rc-racha-cuerpo{flex:1 1 220px;min-width:0}
+.rc-racha-cifra{font:400 2rem/1 var(--j-titulo);color:var(--j-tinta)}
+.rc-racha-cifra small{font:800 .95rem var(--j-texto);color:#6d4a2a}
+.rc-racha .progress{height:14px;border:3px solid var(--j-sombra);border-radius:9px;background:#e8d7ad;margin-top:.45rem}
+.rc-racha .progress-bar{background:linear-gradient(#ffb02e,#ff7a1f)}
+.rc-racha-nota{font-weight:800;font-size:.9rem;margin:.35rem 0 0;color:#6d4a2a}
+
+.rc-vitrina{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:.9rem;list-style:none;margin:0 0 1.2rem;padding:0}
+.rc-insignia{position:relative;text-align:center;background:linear-gradient(var(--j-perg),var(--j-perg2));border:4px solid var(--j-sombra);border-radius:18px;padding:.8rem .6rem .7rem;box-shadow:inset 0 0 0 3px #e3b468,0 5px 0 var(--j-sombra)}
+.rc-insignia img{width:72px;height:72px;filter:drop-shadow(0 3px 0 rgb(60 25 0/.35))}
+.rc-insignia strong{display:block;font:400 1.1rem var(--j-titulo);color:var(--j-tinta);margin-top:.2rem}
+.rc-insignia small{display:block;font-weight:800;color:#6d4a2a;line-height:1.25}
+.rc-estado{display:inline-block;margin-top:.35rem;padding:.1rem .6rem;border-radius:999px;border:2px solid var(--j-sombra);font-weight:900;font-size:.78rem;background:#d9d2c0;color:var(--j-tinta)}
+.rc-insignia.obtenida .rc-estado{background:linear-gradient(#a4e444,#3f9a22);color:#fff;text-shadow:0 1px 0 var(--j-sombra)}
+.rc-insignia.bloqueada img{filter:grayscale(1) opacity(.5)}
+.rc-insignia.bloqueada{background:linear-gradient(#efe9d8,#d9d2c0)}
+.rc-nueva{position:absolute;right:-8px;top:-10px;background:var(--j-oro);color:var(--j-tinta);border:3px solid var(--j-sombra);border-radius:999px;font:400 .85rem var(--j-titulo);padding:.05rem .6rem;transform:rotate(8deg)}
+.rc-aviso{display:flex;align-items:center;gap:.9rem;background:linear-gradient(#fff3b0,#ffd95a);border:4px solid var(--j-sombra);border-radius:20px;padding:.6rem 1.1rem;margin-bottom:1rem;box-shadow:0 5px 0 var(--j-sombra);font-weight:800;color:var(--j-tinta)}
+.rc-aviso img{width:52px;height:52px;flex:none}
+@media (prefers-reduced-motion:no-preference){.rc-aviso{animation:rc-aparece .5s ease-out}@keyframes rc-aparece{from{transform:translateY(-10px);opacity:0}}}
+
+.rc-seccion{margin:1.2rem 0 .6rem}
+.rc-reto{position:relative}
+.rc-reto .rc-estado{margin:0}
+.rc-reto.en-espera,.rc-reto.completada{opacity:.92}
+.rc-periodo{font-weight:900;color:#2f7d1f;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}

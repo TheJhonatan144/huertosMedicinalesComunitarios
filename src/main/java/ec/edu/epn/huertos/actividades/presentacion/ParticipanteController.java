@@ -2,6 +2,7 @@ package ec.edu.epn.huertos.actividades.presentacion;
 import ec.edu.epn.huertos.actividades.aplicacion.ParticipanteServicio;
 import ec.edu.epn.huertos.autenticacion.aplicacion.UsuarioAutenticado;
 import ec.edu.epn.huertos.comunidades.aplicacion.ComunidadServicio;
+import ec.edu.epn.huertos.gamificacion.aplicacion.InsigniaServicio;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.Authentication;
@@ -17,15 +18,20 @@ public class ParticipanteController {
 
     private final ParticipanteServicio participantes;
     private final ComunidadServicio comunidades;
+    private final InsigniaServicio insignias;
 
-    public ParticipanteController(ParticipanteServicio participantes, ComunidadServicio comunidades) {
+    public ParticipanteController(ParticipanteServicio participantes, ComunidadServicio comunidades,
+                                  InsigniaServicio insignias) {
         this.participantes = participantes;
         this.comunidades = comunidades;
+        this.insignias = insignias;
     }
 
     @GetMapping("/participante")
     String panel(@AuthenticationPrincipal UsuarioAutenticado usuario, Model model) {
-        model.addAttribute("panel", participantes.panel(usuario.getId()));
+        var panel = participantes.panel(usuario.getId());
+        model.addAttribute("panel", panel);
+        insignias.marcarVistasDeIntegrante(panel.integranteId()); // El aviso de insignias nuevas se muestra una vez.
         return "participante/panel";
     }
 
