@@ -182,8 +182,11 @@ class PublicoPaginasTest {
         assertThat(inicio)
                 .contains(
                         "Descubrir los huertos",
-                        "amazonia-1920.webp",
-                        "selva amazónica",
+                        "huerto-amazonico-1920.jpg",
+                        "huerto-amazonico-2880.webp 2880w",
+                        "huerto amazónico de Morona Santiago",
+                        "FAO Ecuador",
+                        "CC BY-NC-SA 2.0",
                         "portada.js",
                         "href=\"/mapa\"",
                         "ALLPANA");

@@ -7,28 +7,27 @@
   <body>
     <section class="pub-page al-inicio">
       <link rel="stylesheet" th:href="@{/css/publico.css}" />
-      <link rel="stylesheet" th:href="@{/css/portada.css(v='20261111')}" />
+      <link rel="stylesheet" th:href="@{/css/portada.css(v='20261215')}" />
 
-      <!-- ===== Portada a pantalla completa: fotografía de la Amazonía ecuatoriana al atardecer ===== -->
+      <!-- ===== Portada a pantalla completa: huerto amazónico (aja shuar) en Morona Santiago ===== -->
       <header class="al-portada" id="portada" data-seccion="Inicio">
         <div class="al-escena">
           <picture>
             <source
               type="image/webp"
-              th:srcset="|@{/img/portada/amazonia-800.webp} 800w, @{/img/portada/amazonia-1280.webp} 1280w, @{/img/portada/amazonia-1920.webp} 1920w, @{/img/portada/amazonia-2880.webp} 2880w|"
+              th:srcset="|@{/img/portada/huerto-amazonico-800.webp} 800w, @{/img/portada/huerto-amazonico-1280.webp} 1280w, @{/img/portada/huerto-amazonico-1920.webp} 1920w, @{/img/portada/huerto-amazonico-2880.webp} 2880w|"
               sizes="100vw"
             />
             <img
               class="al-foto"
-              th:src="@{/img/portada/amazonia-1920.jpg}"
-              alt="Vista aérea de un río que serpentea entre la selva amazónica al atardecer, con el sol sobre el horizonte"
+              th:src="@{/img/portada/huerto-amazonico-1920.jpg}"
+              alt="Mujer shuar con vestido tradicional azul cosecha frutos rojos con un machete en un aja, huerto amazónico de Morona Santiago"
               width="1920"
-              height="1076"
+              height="1304"
               fetchpriority="high"
               decoding="async"
             />
           </picture>
-          <div class="al-resplandor" aria-hidden="true"></div>
         </div>
         <div class="al-velo" aria-hidden="true"></div>
 
@@ -73,6 +72,10 @@
           <path class="al-ola-fondo" d="M0 52 C 180 20 360 20 540 44 C 720 68 900 78 1080 54 C 1260 30 1350 30 1440 40 L1440 90 L0 90 Z" />
           <path d="M0 62 C 200 34 380 40 560 60 C 740 80 920 84 1100 64 C 1260 46 1360 44 1440 54 L1440 90 L0 90 Z" />
         </svg>
+        <p class="al-credito">
+          Foto: <a href="https://www.flickr.com/photos/124770313@N04/14350789883" rel="noopener">«Morona Santiago - Aja Shuar 10»</a>,
+          © FAO Ecuador, <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/deed.es" rel="license noopener">CC BY-NC-SA 2.0</a>. Recortada.
+        </p>
         <a class="al-desliza" href="#valores" aria-label="Ir a la siguiente sección">
           <span>Desliza</span><span class="al-desliza-raya" aria-hidden="true"></span>
         </a>
