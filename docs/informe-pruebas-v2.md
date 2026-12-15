@@ -13,7 +13,7 @@
 | Suite rápida de la rama de Eliana | **133 pruebas, cero fallos, errores u omisiones**, con Maven 3.9.11, Java 21 y Spring Boot 4.1.2. Surefire genera los reportes en `target/surefire-reports`. |
 | Integración y regresión de la rama de Eliana | **122 pruebas, cero fallos, errores u omisiones** con PostgreSQL temporal 17.11. Incluye el recorrido principal de V1, `RecorridoPrincipalIT`. Maven `verify` terminó con `BUILD SUCCESS` y 255 pruebas en total. Failsafe genera el resumen en `target/failsafe-reports/failsafe-summary.xml`. |
 | Interfaz de gamificación V2 | Pendiente de ejecución de los criterios GAM-03 a GAM-07. La revisión del código indica qué partes del alcance siguen sin estar disponibles. |
-| Foro y respuesta de IA | **Bloqueado.** La rama `origin/Dylan_Casa` en `13dc38f` carece del módulo base. FOR-01 a FOR-10 y las 15 preguntas de IA quedan pendientes de esa entrega. |
+| Foro y respuesta de IA | El foro no estaba disponible en la revisión de Eliana. La verificación del módulo implementado en la rama de Ariel se registra abajo. |
 | Resto de la V2 | Pendiente de recibir evidencias de los responsables y verificar la revisión integrada. |
 
 ## Hallazgos en la rama de Eliana
@@ -30,11 +30,20 @@ Evidencia de GAM-V2-01 en la revisión evaluada: [migración de misiones por hue
 
 Se revisaron localmente las entradas y los datos comprimidos del volcado PostgreSQL. Se confirmaron patrones de correo electrónico y hashes bcrypt. Se retiraron del seguimiento los 158 archivos de `bin/` y `tmp/huertos-antes-catalogo.dump` en la rama de trabajo y se añadieron al archivo de exclusión. Las copias de trabajo se conservaron. El volcado sigue accesible en commits previos. La eventual remediación del historial y de credenciales requiere coordinación con el propietario del repositorio.
 
+## Implementación del foro en la rama de Ariel
+
+La publicación mínima de temas permite probar respuestas humanas, búsqueda, reportes, moderación y cupo sin un proveedor externo. La migración, las pantallas y los servicios forman parte de la rama de Ariel. [Contrato de integración con Dylan](integracion-foro-v2.md).
+
+La verificación automatizada usa `ForoIT` sobre PostgreSQL real y MockMvc. Cubre lectura pública, búsqueda en título y cuerpo, paginación, validación y orden de respuestas, permisos y CSRF, reportes, visibilidad del hilo y de sus respuestas, persistencia del historial, revocación del rol de revisor y el límite de cinco temas por cuenta y día, incluso con publicaciones simultáneas.
+
+El 15 de diciembre se verificó el commit `ac6a797` en una copia limpia, con Java 21 y PostgreSQL temporal 17.11. **Pasaron 8 pruebas del foro, 1 recorrido principal de V1 y 11 verificaciones de arquitectura y organización**, sin fallos, errores ni omisiones.
+
 ## Registro para las siguientes ejecuciones
 
 | ID de caso | Fecha y ejecutor | SHA y entorno | Resultado observado | Estado | Evidencia o defecto |
 | --- | --- | --- | --- | --- | --- |
 | GAM-03 a GAM-07 | | | | Bloqueado | GAM-V2-01 a GAM-V2-03 |
-| FOR-01 a FOR-10 | | | | Bloqueado | Módulo base del foro |
+| FOR-01 a FOR-08 | 15/12/2026 | `ac6a797`, Java 21 y PostgreSQL 17.11 | Flujos principales verificados | Aprobado en el alcance automatizado | `ForoIT`, 8 casos |
+| FOR-09 y FOR-10 | | | | Bloqueado | Generador de Dylan, tratamiento de datos y manejo del fallo |
 | IA-01 a IA-15 | | | | Bloqueado | [Registro individual](pruebas-ia-foro-v2.md#registro-por-ejecución) |
 | Resto de casos V2 | | | | Pendiente de consolidación | |
