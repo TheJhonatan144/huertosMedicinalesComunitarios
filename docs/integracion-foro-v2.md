@@ -1,26 +1,35 @@
 # Integración de las historias de Ariel en el foro
 
-**Alcance:** HU-047, HU-048, HU-049 y RN-FOR-01. Propuesta para acordar con Dylan antes de fijar tablas y rutas.
+**Alcance:** HU-047, HU-048, HU-049 y RN-FOR-01. La rama de Ariel trae un foro funcional con una publicación mínima de temas. Las tablas y rutas quedan como contrato provisional para integrar con Dylan.
+
+## Probar en la aplicación
+
+- Abrir `/foro` para buscar temas públicos. Una cuenta con sesión puede publicar, responder y reportar temas o respuestas.
+- Abrir `/revision/foro` con el rol `ADMIN_MINISTERIO_SALUD` para consultar reportes, ocultar, restaurar y revisar el historial.
+- `mvnw.cmd -Dit.test=ForoIT,RecorridoPrincipalIT verify` ejecuta los casos del foro y el recorrido V1, además de la suite rápida. Requiere Docker para Testcontainers o un [PostgreSQL de prueba desechable](../src/test/README.md#integración-aislada). Las mismas opciones funcionan con `./mvnw` fuera de Windows.
 
 ## Datos y permisos compartidos
 
 | Elemento | Campos o comportamiento que necesita la integración |
 | --- | --- |
-| Tema de Dylan | Identidad, autor de cuenta, título, texto, fecha de creación y visibilidad. El listado normal y el acceso directo aplican visibilidad también en el servidor. |
-| Respuesta de Dylan | Identidad, tema, fecha, texto, autor cuando es humana, indicador de IA y visibilidad propia. Una respuesta de un tema oculto queda fuera de toda lectura ordinaria. |
+| Tema | `foro_tema` guarda identidad, autor de cuenta, título, texto, fecha de creación y visibilidad. El listado normal y el acceso directo aplican visibilidad en el servidor. |
+| Respuesta | `foro_respuesta` guarda identidad, tema, fecha, texto, autor cuando es humana, indicador de IA y visibilidad propia. Una respuesta de un tema oculto queda fuera de toda lectura ordinaria. |
 | Reporte de Ariel | Referencia a exactamente un tema o una respuesta, motivo, cuenta informante y fecha. Impedir que un visitante o una cuenta ordinaria reporte contenido que ya no puede ver. |
 | Decisión de Ariel | Reporte asociado, acción de ocultar o restaurar, fecha y cuenta revisora. Conservar historial y actualizar el estado del contenido en la misma transacción. |
-| Autorización | Reutilizar `UsuarioAutenticado` para obtener la cuenta de la sesión. `SeguridadConfig` ya exige `ADMIN_MINISTERIO_SALUD` en `/revision/**`. La propuesta es ubicar allí la bandeja y aplicar ese permiso también al ejecutar cada decisión. Confirmar con Dylan ese acceso a contenido oculto. |
+| Autorización | `UsuarioAutenticado` aporta la cuenta desde la sesión. `SeguridadConfig` protege `/revision/**` con `ADMIN_MINISTERIO_SALUD` y el servicio vuelve a comprobar ese rol en la bandeja y al ejecutar decisiones. |
 
 ## Comportamiento por historia
 
-- **HU-047.** Añadir el formulario al detalle que entrega Dylan. Validar entre 2 y 2000 caracteres y rechazar entradas en blanco. En el servidor, verificar sesión y visibilidad del tema antes de persistir. Mostrar la respuesta al final del hilo y guardar la salida del usuario como texto.
-- **HU-048.** Añadir «Reportar» a temas y respuestas visibles. La bandeja muestra el contenido, el motivo, cuándo se reportó y las decisiones registradas. Ocultar un tema lo retira de detalle, listado y búsqueda y también impide nuevas respuestas. Restaurarlo conserva el estado previo de cada respuesta. Registrar la decisión en el mismo guardado que el cambio de estado.
-- **HU-049.** Incorporar la consulta al listado público. Aplicar la visibilidad antes de buscar sobre título y cuerpo con parámetros de consulta, ordenar por fecha descendente y usar ID como desempate. Mantener el término en el formulario y dar una salida explícita si no hay coincidencias. Confirmar el tratamiento de mayúsculas, tildes y múltiples palabras con el analista.
-- **RN-FOR-01.** Validar los campos antes de contar el cupo. Dentro de la transacción de creación, serializar las publicaciones por autor, contar los temas publicados en su día e impedir el guardado a partir del sexto. Contar también los que fueron ocultados. Invocar al generador después de confirmar el guardado. La propuesta es reutilizar `Fechas.ZONA` (`America/Guayaquil`) en la consulta, el límite y las pruebas. La zona del foro queda por acordar.
+- **HU-047.** `ForoServicio.responder` valida entre 2 y 2000 caracteres de texto, sesión y visibilidad del tema. La respuesta humana se añade al hilo y el navegador la muestra como texto.
+- **HU-048.** Se puede reportar un tema o una respuesta visible con un motivo de hasta 500 caracteres. El revisor ve el contenido y el historial. Ocultar un tema lo retira del detalle, el listado y la búsqueda e impide nuevas respuestas. Restaurarlo conserva el estado de las respuestas. La visibilidad y la decisión se guardan juntas. Repetir una decisión que ya se aplicó no duplica el historial.
+- **HU-049.** La búsqueda exige que aparezcan todas las palabras. Admite coincidencias parciales en el título o el cuerpo, ignora mayúsculas y conserva las tildes. Los resultados son visibles, paginados y ordenados por fecha descendente e ID.
+- **RN-FOR-01.** `ForoServicio.publicarTema` valida el título y la consulta, bloquea la cuenta en la transacción para serializar publicaciones y permite cinco temas por día, incluidos los ocultos. El día usa `Fechas.ZONA` (`America/Guayaquil`). El método devuelve el ID después del guardado si se llama desde el controlador sin una transacción exterior.
 
 ## Puntos de integración con Dylan
 
-Cerrar primero nombres y claves de tablas, representación de visibilidad, permiso del revisor, rutas y nombres del siguiente conjunto de migraciones. Acordar dónde se integra la validación del cupo y dónde se invoca el generador después del guardado. Antes de habilitar el proveedor, verificar con datos sintéticos que los datos del perfil y los datos personales escritos en la pregunta no salen de la aplicación, como exige RNF-IA-01.
+1. Revisar la [migración del foro](../src/main/resources/db/migration/V2026121501__foro_ariel.sql) y reutilizar sus tablas, claves y visibilidad. Si se necesita modificar el esquema después de aplicar esa migración, añadir una nueva.
+2. Conservar `ForoServicio.publicarTema` como entrada de escritura. Invocar el generador después de que confirme el guardado. Si el método se llama dentro de otra transacción, diferir el llamado hasta que esa transacción confirme. Un rechazo por cupo o validación no debe iniciar una consulta a la IA.
+3. Persistir la respuesta automática con `generada_ia = true` y `autor_id = NULL`. El hilo ya distingue esas filas y coloca la respuesta automática antes de las humanas. Queda por conectar el generador, gestionar el plazo de 20 segundos y mostrar el aviso si falla.
+4. Antes de habilitar el proveedor, verificar con datos sintéticos que los datos del perfil y los datos personales escritos en la consulta no salen de la aplicación, como exige RNF-IA-01.
 
 Para comprobar el módulo integrado, ejecutar FOR-01 a FOR-10 del [plan de pruebas](plan-pruebas-v2.md), comparar el comportamiento de los accesos directos con el listado y la búsqueda y ejecutar la carrera de dos publicaciones cuando queda un solo cupo. Cuando estén listos el proveedor, su advertencia y la identificación visual de respuestas generadas, ejecutar las [15 preguntas](pruebas-ia-foro-v2.md).

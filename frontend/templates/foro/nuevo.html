@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Publicar un tema', ~{::section})}">
+<body>
+<section>
+    <a th:href="@{/foro}">Volver al foro</a>
+    <h1 class="h2 mt-2">Publicar un tema</h1>
+    <p class="alert alert-warning" role="alert" th:if="${error != null}" th:text="${error}">Error</p>
+    <form method="post" th:action="@{/foro/temas}">
+        <div class="mb-3">
+            <label class="form-label" for="titulo">Título</label>
+            <input id="titulo" name="titulo" class="form-control" minlength="10" maxlength="120" required th:value="${titulo}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="texto">Consulta</label>
+            <textarea id="texto" name="texto" class="form-control" rows="6" minlength="20" maxlength="2000"
+                      aria-describedby="aviso-publicacion" required th:text="${texto}"></textarea>
+            <p id="aviso-publicacion" class="form-text">El tema es público. Evita incluir datos personales.</p>
+        </div>
+        <button class="btn btn-huerto" type="submit">Publicar</button>
+    </form>
+</section>
+</body>
+</html>

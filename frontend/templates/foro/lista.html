@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Foro', ~{::section})}">
+<body>
+<section>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <h1 class="h2 mb-0">Foro</h1>
+        <a th:if="${usuarioActual != null}" th:href="@{/foro/nuevo}" class="btn btn-huerto">Publicar un tema</a>
+        <a th:if="${usuarioActual == null}" th:href="@{/login}">Inicia sesión para publicar</a>
+    </div>
+    <form method="get" th:action="@{/foro}" class="mb-4">
+        <label class="form-label" for="q">Buscar en títulos y consultas</label>
+        <div class="d-flex gap-2">
+            <input id="q" name="q" type="search" maxlength="200" class="form-control" th:value="${q}">
+            <button class="btn btn-huerto" type="submit">Buscar</button>
+            <a th:if="${!q.isBlank()}" class="btn btn-outline-secondary" th:href="@{/foro}">Limpiar</a>
+        </div>
+    </form>
+    <p th:if="${pagina.elementos().isEmpty()}" th:text="${q.isBlank() ? 'No hay temas en esta página.' : 'No hay coincidencias en esta página.'}"></p>
+    <ul class="list-group mb-3" th:unless="${pagina.elementos().isEmpty()}">
+        <li class="list-group-item" th:each="tema : ${pagina.elementos()}">
+            <h2 class="h5 text-break"><a th:href="@{/foro/temas/{id}(id=${tema.id()})}" th:text="${tema.titulo()}">Tema</a></h2>
+            <small class="text-muted">
+                <span th:text="${tema.autor()}">Autor</span> ·
+                <time th:datetime="${tema.creadoEn()}" th:text="${tema.fecha()}">Fecha</time>
+            </small>
+        </li>
+    </ul>
+    <nav th:if="${pagina.numero() > 0 or pagina.siguiente()}" aria-label="Páginas del foro" class="d-flex gap-3">
+        <a th:if="${pagina.numero() > 0}" th:href="@{/foro(q=${q},pagina=${pagina.numero() - 1})}">Anterior</a>
+        <a th:if="${pagina.siguiente()}" th:href="@{/foro(q=${q},pagina=${pagina.numero() + 1})}">Siguiente</a>
+    </nav>
+</section>
+</body>
+</html>
