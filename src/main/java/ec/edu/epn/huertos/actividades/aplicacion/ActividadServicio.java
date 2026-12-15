@@ -78,7 +78,8 @@ public class ActividadServicio {
         Huerto huerto = huertos.findByComunidadId(gestor.getComunidadId())
                 .orElseThrow(() -> new ReglaNegocioException("Tu comunidad aún no tiene un huerto registrado."));
         validarFecha(form.getFecha());
-        if (misionHuertoId != null) misiones.exigirDisponible(misionHuertoId, huerto.getId(), form.getTipo());
+        if (misionHuertoId != null)
+            misiones.exigirDisponible(misionHuertoId, huerto.getId(), form.getTipo(), form.getFecha(), Fechas.hoy());
         List<Integrante> seleccion = validarParticipantes(gestor, form.getParticipanteIds());
         Object evidencia = validarArchivo(foto);
         try {
@@ -107,6 +108,7 @@ public class ActividadServicio {
         validarFecha(form.getFecha());
         if (actividad.getMisionHuertoId() != null && form.getTipo() != actividad.getTipo())
             throw new ReglaNegocioException("No puedes cambiar el tipo de una actividad vinculada a una misión.");
+        if (actividad.getMisionHuertoId() != null) misiones.exigirFechaEnPeriodo(actividad.getMisionHuertoId(), form.getFecha());
         actividad.editar(form.getTipo(), form.getDescripcion().trim(), form.getFecha());
     }
 
@@ -127,6 +129,7 @@ public class ActividadServicio {
         validarFecha(form.getFecha());
         if (actividad.getMisionHuertoId() != null && form.getTipo() != actividad.getTipo())
             throw new ReglaNegocioException("El tipo de actividad debe conservar el de la misión.");
+        if (actividad.getMisionHuertoId() != null) misiones.exigirFechaEnPeriodo(actividad.getMisionHuertoId(), form.getFecha());
         Object evidencia = validarArchivo(foto);
         try {
         int numero = envios.ultimoNumero(actividadId) + 1;

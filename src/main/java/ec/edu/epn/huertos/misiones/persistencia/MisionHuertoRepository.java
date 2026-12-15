@@ -9,7 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 public interface MisionHuertoRepository extends JpaRepository<MisionHuerto, Long> {
-    boolean existsByHuertoId(Long huertoId);
+    boolean existsByHuertoIdAndPeriodo(Long huertoId, java.time.LocalDate periodo);
     List<MisionHuerto> findByHuertoIdOrderByIdAsc(Long huertoId);
     Optional<MisionHuerto> findByActividadId(Long actividadId);
     Optional<MisionHuerto> findByIdAndHuertoId(Long id, Long huertoId);
