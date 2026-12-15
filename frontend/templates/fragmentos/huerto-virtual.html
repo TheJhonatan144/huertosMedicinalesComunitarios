@@ -3,10 +3,9 @@
 <body>
 <!--
   Huerto virtual 2D "en tierra" (primera versión: una sola escena para todos los diseños).
-  Uso: <section th:replace="~{fragmentos/huerto-virtual :: parcela(${huertoVirtual}, ${integrantesActivos})}"></section>
-  Segundo parámetro: integrantes activos de la comunidad (marcador). Solo ILUSTRACIONES, nunca fotos reales.
-  Datos: HuertoVirtualServicio. Con WebGL se ve la vista 3D (js/juego3d.js), que lee los nombres de las parcelas 2D;
-  sin WebGL queda la escena 2D. Estilos del juego: css/juego.css.
+  Uso: <section th:replace="~{fragmentos/huerto-virtual :: parcela(${huertoVirtual}, true)}"></section>
+  Segundo parámetro: true = incluye la barra de progreso (leída de GamificacionServicio); false = la omite
+  (el panel del gestor ya la muestra arriba). Solo ILUSTRACIONES SVG, nunca fotos reales. Datos: HuertoVirtualServicio.
 
   Gamificación: la escena "crece" con la etapa del huerto (hv-etapa-0..3: semilla, brote, planta joven, huerto
   floreciente) y la medalla muestra el puesto en el ranking comunitario; debajo, el «camino» dice cuánto falta para subir.
@@ -17,50 +16,15 @@
   Objetos de la escena: /img/huerto/escena-objetos.svg. Fondo: /img/huerto/escena-tierra.svg (ver huerto-virtual.css).
   Clases con prefijo hv- para no chocar con .huerto-virtual / .suelo-* de app.css.
 -->
-<section th:fragment="parcela(hv, integrantes)" id="mi-huerto" class="hv-huerto card tarjeta-huerto"
+<section th:fragment="parcela(hv, conProgreso)" class="hv-huerto card tarjeta-huerto"
          th:classappend="'hv-suelo-' + ${hv.claveSuelo()} + ' hv-composicion-' + ${hv.composicion()} + ' hv-etapa-' + ${hv.etapaEscena()}">
-    <span class="jg-rama jg-rama-1" aria-hidden="true"></span><span class="jg-rama jg-rama-2" aria-hidden="true"></span>
-    <span class="jg-rama jg-rama-3" aria-hidden="true"></span><span class="jg-rama jg-rama-4" aria-hidden="true"></span>
     <div class="card-body">
-        <div class="jg-cartel">
-            <h2>Huerto virtual</h2>
-            <small th:text="${hv.nombreHuerto()}">Huerto</small>
-        </div>
-        <div class="jg-estrellas" role="img" th:attr="aria-label='Etapa ' + ${hv.etapaEscena() + 1} + ' de 4'">
-            <i th:each="n : ${ {0, 1, 2, 3} }" th:classappend="${n <= hv.etapaEscena()} ? 'on'"></i>
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-3">
+            <h2 class="h5 mb-0">Huerto virtual</h2>
+            <span class="small text-muted" th:text="${hv.nombreHuerto()}">Huerto</span>
         </div>
 
         <p class="visually-hidden" th:text="${hv.descripcionTextual()}">Descripción del huerto virtual</p>
-
-        <div class="jg-marcadores">
-            <div class="jg-marcador">
-                <span class="jg-icono jg-icono-planta" aria-hidden="true"></span>
-                <div><b th:text="${hv.totalPlantas()}">0</b><small th:text="${hv.totalPlantas() == 1} ? 'planta' : 'plantas'">plantas</small></div>
-            </div>
-            <div class="jg-marcador" th:if="${hv.ranking() != null}">
-                <span class="jg-icono jg-icono-moneda" aria-hidden="true"></span>
-                <div><b th:text="${hv.ranking().puntos()}">0</b><small>puntos comunitarios</small></div>
-            </div>
-            <div class="jg-marcador" th:if="${hv.ranking() != null}">
-                <span class="jg-icono jg-icono-copa" aria-hidden="true"></span>
-                <div><b th:text="'#' + ${hv.ranking().posicion()}">#1</b><small th:text="'de ' + ${hv.ranking().total()} + (${hv.ranking().total() == 1} ? ' comunidad' : ' comunidades')">de 2 comunidades</small></div>
-            </div>
-            <div class="jg-marcador">
-                <span class="jg-icono jg-icono-gente" aria-hidden="true"></span>
-                <div><b th:text="${integrantes}">1</b><small th:text="${integrantes == 1} ? 'integrante' : 'integrantes'">integrantes</small></div>
-            </div>
-        </div>
-
-        <div class="e3d-zona">
-        <div class="e3d-marco">
-            <div class="e3d-host" data-e3d="huerto"
-                 th:attr="data-url-plantas=${hv.puedeRegistrar()} ? @{/gestor/plantas} : null,
-                          data-url-plantar=${hv.puedeRegistrar()} ? @{/gestor/plantar} : null,
-                          data-url-actividad=${hv.puedeRegistrar()} ? @{/gestor/actividades/nueva} : null"></div>
-            <p class="e3d-pista" th:text="${hv.puedeRegistrar()} ? 'Toca un + para plantar. Arrastra para girar el huerto.' : 'Arrastra para girar el huerto. Toca las plantas para ver más.'">Toca un + para plantar.</p>
-            <div class="e3d-ficha" aria-live="polite"><p>Toca una figura para ver los detalles.</p></div>
-        </div>
-        <div class="e3d-respaldo">
 
         <div class="hv-escena" aria-hidden="true">
             <!-- Marcadores del juego: etapa del huerto y puesto en el ranking -->
@@ -99,8 +63,7 @@
                 <div class="hv-area hv-textura">
                     <div class="hv-slots" th:classappend="'hv-cols-' + ${hv.columnas()} + ' hv-esc-' + ${hv.columnasEscena()}"
                          th:unless="${hv.plantas().isEmpty()}">
-                        <figure class="hv-slot" th:each="p, estado : ${hv.plantas()}" th:style="'--i:' + ${estado.index}"
-                                th:attr="data-nombre=${p.nombre()},data-sprite=${p.sprite()},data-estado=${p.estadoRevision()}">
+                        <figure class="hv-slot" th:each="p, estado : ${hv.plantas()}" th:style="'--i:' + ${estado.index}">
                             <div class="hv-cuerpo">
                                 <div class="hv-sprite-caja">
                                     <img th:if="${p.tieneArchivo()}" class="hv-sprite"
@@ -117,12 +80,6 @@
                                 <span class="badge text-bg-success ms-1" th:if="${p.estadoRevision() == 'APROBADA'}">Aprobada</span>
                             </figcaption>
                         </figure>
-                        <th:block th:if="${hv.plantas().size() < 6}">
-                            <figure class="hv-slot jg-libre" th:each="n : ${#numbers.sequence(hv.plantas().size() + 1, 6)}">
-                                <div class="jg-hueco">+</div>
-                                <figcaption class="hv-etiqueta-madera jg-etiqueta-libre">Parcela libre</figcaption>
-                            </figure>
-                        </th:block>
                     </div>
                     <div class="hv-brotes" th:if="${hv.plantas().isEmpty()}">
                         <svg><use th:href="@{/img/huerto/escena-objetos.svg#brote}"/></svg>
@@ -142,33 +99,12 @@
             </div>
         </div>
 
-        </div>
-        </div>
-
-        <div class="jg-ruta" th:if="${hv.progreso() != null}"
-             th:with="p=${hv.progreso()},actual=${hv.etapaEscena()},nombres=${ {'Semilla', 'Brote', 'Planta joven', 'Huerto floreciente'} }">
-            <ol aria-label="Ruta de crecimiento del huerto">
-                <li th:each="n : ${ {0, 1, 2, 3} }" th:classappend="${n == actual} ? 'actual'"
-                    th:attr="aria-current=${n == actual} ? 'step' : null">
-                    <span></span><th:block th:text="${n < actual} ? ${nombres[n]} : (${n == actual} ? ${p.etapa()} : (${n == actual + 1 and p.siguienteEtapa() != null} ? ${p.siguienteEtapa()} : '???'))">Semilla</th:block>
-                </li>
-            </ol>
-            <div class="progress" role="progressbar" aria-label="Progreso del huerto virtual" aria-valuemin="0" aria-valuemax="100"
-                 th:attr="aria-valuenow=${p.porcentaje()}">
-                <div class="progress-bar bg-huerto" th:style="'width:' + ${p.porcentaje()} + '%'"></div>
-            </div>
-            <p>
-                <span th:text="'Etapa: ' + ${p.etapa()} + ' · ' + ${p.progreso()} + ' / ' + ${p.meta()}">Etapa: Semilla · 0 / 100</span>
-                <span th:if="${p.siguienteEtapa() != null}" th:text="'Faltan ' + ${p.faltanParaSiguiente()} + ' de progreso para «' + ${p.siguienteEtapa()} + '»'">Faltan 10</span>
-            </p>
-        </div>
-
         <div class="hv-vacia" th:if="${hv.plantas().isEmpty()}">
             <div class="fs-2" aria-hidden="true">🌱</div>
             <p class="mb-1 fw-semibold">Tu parcela está lista y esperando plantas.</p>
             <p class="mb-0 small" th:if="${hv.puedeRegistrar()}">
                 Marca tus plantas como plantadas para verlas crecer aquí.
-                <a th:href="@{/gestor/plantar}">Plantar la primera</a>
+                <a th:href="@{/gestor/plantas}">Ir a mis plantas</a>
             </p>
             <p class="mb-0 small" th:unless="${hv.puedeRegistrar()}">Esta comunidad aún no tiene plantas plantadas.</p>
         </div>
@@ -209,12 +145,17 @@
             </div>
         </div>
 
-        <div class="jg-pie">
+        <div class="mt-3 d-flex flex-wrap align-items-center gap-2">
             <span class="hv-etiqueta-suelo">
                 <span class="hv-muestra hv-textura" aria-hidden="true"></span>
                 <span th:text="${hv.etiquetaSuelo()}">Suelo limoso</span>
             </span>
-            <span th:text="'Diseño: ' + ${hv.etiquetaDiseno()}">Diseño: En tierra · surcos</span>
+            <span class="small text-muted" th:text="'Diseño: ' + ${hv.etiquetaDiseno()}">Diseño: En tierra · surcos</span>
+        </div>
+
+        <div class="mt-3" th:if="${conProgreso}">
+            <div class="small fw-semibold mb-1">Progreso del huerto (solo actividades aprobadas)</div>
+            <div th:replace="~{fragmentos/componentes :: progreso(${hv.progreso()})}"></div>
         </div>
 
         <div class="hv-aviso small mt-3" th:unless="${hv.sueloRegistrado()}" role="note">
@@ -222,8 +163,6 @@
             <a th:if="${hv.puedeRegistrar()}" th:href="@{/gestor/huerto}">Completar datos del huerto</a>
         </div>
     </div>
-    <script th:src="@{/vendor/three/three.min.js}"></script>
-    <script th:src="@{/js/juego3d.js(v='3')}"></script>
 </section>
 
 <!-- ===== Sprite genérico incrustado: solo para especies sin archivo propio (.hv-hoja y .hv-flor se animan con CSS) ===== -->

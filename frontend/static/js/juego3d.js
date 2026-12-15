@@ -230,68 +230,259 @@ function podio(host) {
 }
 
 /* ---------- huerto ---------- */
+// Cada tipo de cultivo dibuja su estructura y dice dónde va cada planta; cada tipo de cerca, su tramo.
+const barro = '#c4683a', tierraOsc = '#4a2a12';
+const vidrio = c => mat(c, { transparent: true, opacity: .55, roughness: .15 });
+function maceta(g, color = barro) {
+  cil(.5, .34, .48, color, 0, -.24, 0, g);
+  const borde = M(new T.TorusGeometry(.5, .07, 8, 30), mat(color), 0, 0, 0, g); borde.rotation.x = PI / 2;
+  cil(.45, .45, .06, tierraOsc, 0, -.01, 0, g);
+}
+function monticulo(g) {
+  const m = esfera(.72, tierraOsc, 0, -.04, 0, g, { roughness: 1 }); m.scale.set(1, .2, 1);
+  for (let k = 0; k < 14; k++) esfera(rnd(.03, .07), '#7a5030', rnd(-.55, .55), .08, rnd(-.55, .55), g);
+}
+const piso = (p, color, h = .12) => caja(7.1, h, 4.9, color, 0, h / 2, 0, p, .03);
+function muro(p, color, alto, z) {
+  caja(7.2, alto, .3, color, 0, alto / 2, z, p, .04);
+  caja(7.5, .22, .55, '#a84f2c', 0, alto + .08, z, p, .05);
+}
+const enRejilla = (n, paso, fn) => {
+  const filas = Math.ceil(n / 3);
+  return Array.from({ length: n }, (_, i) => fn(-2.15 + (i % 3) * 2.15, Math.floor(i / 3), filas, (Math.floor(i / 3) - (filas - 1) / 2) * paso));
+};
+
+const CULTIVOS = {
+  TIERRA_SURCOS(p, n) {
+    const filas = Math.ceil(n / 3), paso = filas > 2 ? 1.5 : 2.2;
+    caja(6.8, .34, 4.7, '#6b4322', 0, .17, 0, p, .06);
+    for (let r = 0; r < filas * 2; r++) {
+      const z = (r - (filas * 2 - 1) / 2) * paso / 2, lomo = cil(.34, .34, 6.5, r % 2 ? '#5c3718' : '#80522a', 0, .34, z, p);
+      lomo.rotation.z = PI / 2; lomo.scale.set(1, 1, .8);
+    }
+    return enRejilla(n, paso, (x, r, f, z) => ({ x, y: .66, z: z - paso / 4, s: f > 2 ? .72 : .95, base: monticulo, cartel: [.3, .74] }));
+  },
+  TIERRA_CAMADAS(p, n) {
+    piso(p, '#d9b77e');
+    [-2.15, 0, 2.15].forEach(x => { caja(1.75, .5, 4.4, '#5c3718', x, .32, 0, p, .1); caja(1.55, .06, 4.2, '#7a5030', x, .57, 0, p, .02); });
+    return enRejilla(n, Math.ceil(n / 3) > 2 ? 1.45 : 2.1, (x, r, f, z) => ({ x, y: .62, z, s: f > 2 ? .72 : .95, base: monticulo, cartel: [.3, .74] }));
+  },
+  TIERRA_CAMELLONES(p, n) {
+    const filas = Math.ceil(n / 3), paso = filas > 2 ? 1.6 : 2.3;
+    caja(7, .16, 4.9, '#4d8f2e', 0, .08, 0, p, .03);
+    for (let r = 0; r < filas; r++) {
+      const z = (r - (filas - 1) / 2) * paso, lomo = cil(.68, .68, 6.4, '#6b4322', 0, .16, z, p);
+      lomo.rotation.z = PI / 2;
+    }
+    for (let r = 0; r <= filas; r++) caja(6.6, .06, .34, vidrio('#3fb6f0'), 0, .2, (r - filas / 2) * paso, p, .02);
+    return enRejilla(n, paso, (x, r, f, z) => ({ x, y: .86, z, s: f > 2 ? .72 : .95, base: monticulo, cartel: [.3, .74] }));
+  },
+  TIERRA_TERRAZAS(p, n) {
+    const filas = Math.ceil(n / 3), paso = filas > 2 ? 1.5 : 2.2, alto = r => .4 + (filas - 1 - r) * .6;
+    for (let r = 0; r < filas; r++) {
+      const h = alto(r), z = (r - (filas - 1) / 2) * paso;
+      caja(6.7, h, paso * .94, '#6b4322', 0, h / 2, z, p, .05);
+      for (let i = 0; i < 12; i++) { const q = esfera(.24, i % 2 ? '#b9b2a4' : '#9d968a', -3.05 + i * .555, h * .5, z + paso * .47, p); q.scale.set(1.15, Math.min(1.6, h * 1.7), .55); }
+    }
+    return enRejilla(n, paso, (x, r, f, z) => ({ x, y: alto(r) + .06, z, s: f > 2 ? .66 : .9, base: monticulo, cartel: [.3, .74] }));
+  },
+  VERTICAL_PAREDES(p, n) {
+    const filas = Math.ceil(n / 3), alto = filas * 1.15 + .9;
+    caja(7, alto, .22, '#a5672c', 0, alto / 2, -.9, p, .04);
+    for (let i = 0; i < 9; i++) caja(.05, alto - .2, .04, '#7d4316', -3.1 + i * .775, alto / 2, -.76, p, .01);
+    [-3.6, 3.6].forEach(x => caja(.3, alto + .4, .34, '#6b3f1b', x, (alto + .4) / 2, -.9, p, .06));
+    const y = r => .7 + (filas - 1 - r) * 1.15;
+    for (let r = 0; r < filas; r++) caja(6.9, .12, .85, '#7d4316', 0, y(r) - .38, -.4, p, .03);
+    return enRejilla(n, 1, (x, r) => ({ x, y: y(r) + .03, z: -.35, s: .7, base: g => maceta(g) }));
+  },
+  COLGANTE_TECHOS(p, n) {
+    const filas = Math.ceil(n / 3), z = r => -.9 + r * .85, y = r => filas > 2 ? 2.6 - r * .85 : 2.3 - r * 1.05;
+    [-3.55, 3.55].forEach(x => [-1.2, 1.1].forEach(zz => caja(.24, 3.9, .24, '#7d4316', x, 1.95, zz, p, .05)));
+    [-3.55, 3.55].forEach(x => caja(.22, .2, 2.7, '#a5672c', x, 3.95, -.05, p, .04));
+    for (let r = 0; r < filas; r++) caja(7.4, .14, .18, '#a5672c', 0, 3.95, z(r), p, .03);
+    return enRejilla(n, 1, (x, r) => {
+      const desfase = r % 2 ? .45 : -.25;
+      [-.34, .34].forEach(dx => { const largo = 3.9 - y(r), c = cil(.015, .015, largo, '#e8d3a0', x + desfase + dx / 2, y(r) + largo / 2, z(r), p, 6); c.rotation.z = -dx / largo; });
+      return { x: x + desfase, y: y(r), z: z(r), s: .68, base: g => maceta(g) };
+    });
+  },
+  PISO_MACETAS(p, n) {
+    piso(p, '#cdb58f');
+    return enRejilla(n, Math.ceil(n / 3) > 2 ? 1.55 : 2.2, (x, r, f, z) => ({ x, y: .6, z, s: f > 2 ? .8 : 1.05, base: g => maceta(g) }));
+  },
+  PISO_BOTELLAS_PATIO(p, n) {
+    piso(p, '#c9bfae');
+    return enRejilla(n, Math.ceil(n / 3) > 2 ? 1.5 : 2.1, (x, r, f, z) => ({ x, y: .56, z, s: f > 2 ? .8 : 1, base: g => {
+      const cuerpo = capsula(.4, .95, vidrio('#7fd6c2'), 0, -.1, 0, g); cuerpo.rotation.z = PI / 2;
+      const tapa = cil(.14, .14, .18, '#e8452c', .93, -.1, 0, g); tapa.rotation.z = PI / 2;
+      caja(1.25, .12, .55, tierraOsc, -.05, .03, 0, g, .04);
+    } }));
+  },
+  PISO_LLANTAS_PATIO(p, n) {
+    piso(p, '#c9bfae');
+    const colores = ['#e8452c', '#ffc52b', '#2e9bea', '#5cb52f'];
+    let i = 0;
+    return enRejilla(n, Math.ceil(n / 3) > 2 ? 1.6 : 2.2, (x, r, f, z) => { const color = colores[i++ % 4]; return { x, y: .55, z, s: f > 2 ? .76 : 1, cartel: [0, .92], base: g => {
+      [-.3, -.02].forEach((yy, k) => { const t = M(new T.TorusGeometry(.55, .19, 12, 30), mat(k ? color : '#2b2b2e'), 0, yy, 0, g); t.rotation.x = PI / 2; });
+      cil(.5, .5, .1, tierraOsc, 0, .02, 0, g);
+    } }; });
+  },
+  PISO_TERRAZA(p, n) {
+    caja(7.2, .4, 5, '#b5654a', 0, .2, 0, p, .04);
+    for (let i = 0; i < 9; i++) caja(.04, .02, 4.9, '#8f4a34', -3.2 + i * .8, .41, 0, p, .005);
+    caja(7.4, .75, .25, '#f2d9a6', 0, .7, -2.55, p, .04);
+    [-3.62, 3.62].forEach(x => caja(.25, .55, 5.2, '#f2d9a6', x, .6, 0, p, .04));
+    return enRejilla(n, Math.ceil(n / 3) > 2 ? 1.5 : 2.1, (x, r, f, z) => ({ x, y: .88, z, s: f > 2 ? .74 : .95, base: g => {
+      caja(1.45, .46, .95, '#a5672c', 0, -.23, 0, g, .08); caja(1.25, .08, .75, tierraOsc, 0, 0, 0, g, .02);
+    } }));
+  },
+  PISO_GRADAS(p, n) {
+    const filas = Math.ceil(n / 3), paso = filas > 2 ? 1.45 : 2, alto = r => .35 + (filas - 1 - r) * .7;
+    for (let r = 0; r < filas; r++) {
+      const h = alto(r), z = (r - (filas - 1) / 2) * paso;
+      caja(6.8, h, paso, '#c2bbae', 0, h / 2, z, p, .03); caja(6.9, .1, .16, '#8f887c', 0, h, z + paso / 2 - .06, p, .02);
+    }
+    [-3.6, 3.6].forEach(x => { const h = alto(0) + .5; caja(.22, h, paso * filas, '#a84f2c', x, h / 2, 0, p, .05); });
+    return enRejilla(n, paso, (x, r, f, z) => ({ x, y: alto(r) + .42, z, s: f > 2 ? .68 : .85, base: g => maceta(g) }));
+  },
+  PISO_BALCONES(p, n) {
+    const filas = Math.ceil(n / 3), y = r => .85 + (filas - 1 - r) * 1.35, alto = filas * 1.35 + 1;
+    muro(p, '#f2d9a6', alto, -1.3);
+    for (let r = 0; r < filas; r++) {
+      const base = y(r) - .42;
+      [-1.08, 1.08].forEach(x => caja(.75, .9, .1, '#6b4322', x, base + .5, -1.12, p, .04));
+      caja(6.9, .15, 1.15, '#a89f90', 0, base, -.6, p, .04);
+      for (let i = 0; i < 23; i++) caja(.05, .3, .05, '#3f4a52', -3.3 + i * .3, base + .22, -.06, p, .01);
+      caja(6.8, .07, .09, '#3f4a52', 0, base + .39, -.06, p, .02);
+    }
+    return enRejilla(n, 1, (x, r) => ({ x, y: y(r) + .05, z: -.55, s: .7, base: g => maceta(g) }));
+  },
+  PISO_FILOS_VENTANA(p, n) {
+    const filas = Math.ceil(n / 3), y = r => .75 + (filas - 1 - r) * 1.45, alto = filas * 1.45 + .8;
+    muro(p, '#e9c98f', alto, -1.1);
+    return enRejilla(n, 1, (x, r) => {
+      caja(1.55, 1.05, .12, '#6b4322', x, y(r) + .42, -.92, p, .04);
+      caja(1.35, .86, .06, '#8fd4ff', x, y(r) + .42, -.84, p, .02);
+      caja(.07, .86, .05, '#6b4322', x, y(r) + .42, -.8, p, .01);
+      caja(1.75, .13, .68, '#b9b2a4', x, y(r) - .34, -.66, p, .03);
+      return { x, y: y(r) + .03, z: -.6, s: .62, base: g => { caja(1.4, .42, .7, barro, 0, -.22, 0, g, .08); caja(1.2, .08, .5, tierraOsc, 0, 0, 0, g, .02); } };
+    });
+  }
+};
+
+const CERCAS = {
+  VIVA(g, n) { for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) * .62; arbusto(g, u, 0, rnd(-.08, .08), rnd(.78, 1)); if (i % 2) flor(g, u, .62, .3, .14); } },
+  NATURAL(g, n) {
+    for (let i = 0; i < n * 3; i++) {
+      const u = (i - (n * 3 - 1) / 2) * .207, h = 1.25 + (i % 3) * .09;
+      cil(.085, .095, h, i % 2 ? '#c9a94e' : '#b8953c', u, h / 2, 0, g, 10);
+      [.35, .8].forEach(k => cil(.1, .1, .04, '#7d6420', u, h * k, 0, g, 10));
+    }
+    [.38, .95].forEach(y => caja(n * .62, .08, .06, '#6b4322', 0, y, .1, g, .02));
+  },
+  RECICLADO(g, n) {
+    const colores = ['#4fc3f7', '#7ddb6a', '#ffd23a', '#ff7f6e'];
+    for (let i = 0; i < n * 2; i++) {
+      const u = (i - (n * 2 - 1) / 2) * .31;
+      capsula(.12, .42, vidrio(colores[i % 4]), u, .42, 0, g); capsula(.12, .42, vidrio(colores[(i + 2) % 4]), u, 1.0, 0, g);
+      cil(.06, .06, .1, '#e8452c', u, 1.38, 0, g, 10);
+    }
+    [.2, .72, 1.28].forEach(y => caja(n * .62, .07, .05, '#8a5426', 0, y, -.14, g, .01));
+  },
+  METALICO(g, n) {
+    for (let i = 0; i <= n / 2; i++) cil(.07, .07, 1.35, '#8c979e', (i - n / 4) * 1.24, .68, 0, g, 10);
+    [.35, .72, 1.1].forEach(y => {
+      caja(n * .62, .035, .035, '#c3ccd1', 0, y, 0, g, .005);
+      for (let i = 0; i < n * 2; i++) { const q = caja(.03, .16, .03, '#dfe6ea', (i - (n * 2 - 1) / 2) * .31, y, 0, g, .005); q.rotation.z = PI / 4; }
+    });
+  },
+  CONVENCIONAL(g, n) {
+    const ancho = n * .62, cols = Math.round(ancho / .62);
+    for (let f = 0; f < 4; f++) for (let i = 0; i < cols; i++) {
+      const u = (i - (cols - 1) / 2) * .62 + (f % 2 ? .12 : -.12);
+      caja(.58, .24, .28, (i + f) % 3 ? '#b5563b' : '#a0472f', u, .13 + f * .27, 0, g, .03);
+    }
+    caja(ancho + .2, .1, .4, '#d9c394', 0, 1.14, 0, g, .02);
+  }
+};
+
 function huerto(host) {
   const zona = host.closest('.e3d-zona');
-  const plantas = [...zona.querySelectorAll('.hv-slot[data-nombre]')].map(f => ({ ...f.dataset }));
-  const parcelas = Math.max(6, plantas.length), filas = Math.ceil(parcelas / 3);
-  const libres = parcelas - plantas.length;
+  const previa = host.dataset.vista === 'previa';
+  const plantas = previa
+    ? ['manzanilla', 'menta', 'romero', 'hierba-luisa'].map(s => ({ sprite: s, nombre: '' }))
+    : [...zona.querySelectorAll('.hv-slot[data-nombre]')].map(f => ({ ...f.dataset }));
+  const parcelas = Math.max(6, plantas.length);
   const { urlPlantas, urlPlantar, urlActividad } = host.dataset;
   const recien = new URLSearchParams(location.search).get('nueva');
-  const S = escenario(host, { cam: [3.6, 6.4, 10.4], mira: [0, .7, 0], giro: 1.6, fov: 34, aspecto: 1.55,
-    etiqueta: 'Huerto 3D con ' + (plantas.length ? plantas.map(p => p.nombre).join(', ') : 'ninguna planta') + ' y ' + libres + ' parcelas libres. Arrastra para girar.' });
+  const lista = v => (v || '').split(',').filter(Boolean);
+  let tipo = lista(host.dataset.disenos)[0] || 'TIERRA_SURCOS', cercas = lista(host.dataset.cercas);
+  const S = escenario(host, { cam: [3.6, 6.4, 10.4], mira: [0, .9, 0], giro: 1.3, fov: 35, aspecto: 1.45,
+    etiqueta: 'Huerto 3D con ' + (plantas.length ? plantas.length + ' plantas' : 'ninguna planta') + '. Arrastra para girar.' });
   const E = S.escena, info = host.parentElement.querySelector('.e3d-ficha');
   const isla = G(E); cil(5.6, 5.6, .5, '#6fbf3a', 0, -.26, 0, isla, 64); cil(5.55, 4.4, 1.1, '#8a5426', 0, -1.05, 0, isla, 64); cil(4.4, 3.2, .6, '#6b3f1b', 0, -1.88, 0, isla, 40);
-  caja(6.6, .5, 4.6, '#6b4322', 0, .22, 0, E, .1);
-  [[0, 2.36, 6.9, .26], [0, -2.36, 6.9, .26]].forEach(q => caja(q[2], .62, q[3], '#b5762f', q[0], .34, q[1], E, .08));
-  [-3.36, 3.36].forEach(x => caja(.26, .62, 4.5, '#a86a28', x, .34, 0, E, .08));
-  [-3.36, 3.36].forEach(x => [-2.36, 2.36].forEach(z => { caja(.4, .86, .4, '#7d4316', x, .43, z, E, .08); esfera(.17, '#ffc52b', x, .95, z, E); }));
   const especie = c => c === 'hierba-luisa' ? 'hierba' : c === 'manzanilla' ? 'manzanilla' : ['romero', 'tomillo', 'ruda'].includes(c) ? 'romero' : 'hojas';
-  const paso = filas > 2 ? 3.6 / (filas - 1) : 2.25;
-  for (let i = 0; i < parcelas; i++) {
-    const x = -2.15 + (i % 3) * 2.15, z = (Math.floor(i / 3) - (filas - 1) / 2) * paso, g = G(E, x, .48, z);
-    if (filas > 2) g.scale.setScalar(.78);
-    const mon = esfera(.72, '#4a2a12', 0, -.04, 0, g, { roughness: 1 }); mon.scale.set(1, .2, 1);
-    for (let k = 0; k < 14; k++) esfera(rnd(.03, .07), '#7a5030', rnd(-.55, .55), .08, rnd(-.55, .55), g);
-    const p = plantas[i];
-    if (p) {
-      const revision = p.estado === 'PENDIENTE' ? 'En revisión' : p.estado === 'APROBADA' ? 'Aprobada' : '';
-      const pl = planta(especie(p.sprite), g); pl.position.y = .08; pl.scale.setScalar(1.15);
-      tablilla(g, 1.5, .48, revision ? [[p.nombre, .2, '#5a2c08'], [revision, .14, '#a35c00']] : [[p.nombre, .22, '#5a2c08']], 0, .3, .82).rotation.x = -.45;
-      S.tocable(g, () => { salto(S, pl, .45); confeti(S, x, 2, z, 30); ficha(info, p.nombre, [p.nombre + ' está sembrada en el huerto.'].concat(revision ? ['Ficha: ' + revision.toLowerCase() + '.'] : []), urlPlantas, 'Ver plantas'); });
-      S.tareas.push(t => { if (!quieto && !pl.userData.saltando) pl.rotation.z = Math.sin(t * 1.4 + i * 2) * .04; });
-      if (recien === p.nombre) setTimeout(() => { salto(S, pl, .9); confeti(S, x, 2, z, 90); }, 400);
-    } else {
-      const aro = M(new T.TorusGeometry(.55, .045, 8, 40), mat('#ffe27a', { emissive: '#a87600', emissiveIntensity: .5 }), 0, .12, 0, g); aro.rotation.x = PI / 2;
-      const mas = G(g, 0, .55, 0); caja(.42, .12, .12, oro(), 0, 0, 0, mas, .04); caja(.12, .42, .12, oro(), 0, 0, 0, mas, .04);
-      S.tareas.push(t => { if (!quieto) { mas.position.y = .55 + Math.sin(t * 2 + i) * .09; mas.rotation.y = t * 1.1 + i; } });
-      S.tocable(g, () => { salto(S, mas, .6); if (urlPlantar) location.assign(urlPlantar); else ficha(info, 'Parcela libre', ['Aquí cabe una nueva planta.']); });
-    }
-  }
-  const valla = (x, z, giro, n) => { const g = G(E, x, 0, z); g.rotation.y = giro; for (let i = 0; i < n; i++) { const u = (i - (n - 1) / 2) * .62; caja(.2, .95, .09, '#d99a4c', u, .48, 0, g, .03); const p = M(new T.ConeGeometry(.145, .2, 4), mat('#d99a4c'), u, 1.05, 0, g); p.rotation.y = PI / 4; } [.32, .74].forEach(y => caja(n * .62, .11, .07, '#b9772f', 0, y, -.08, g, .02)); };
-  valla(0, -3.7, 0, 11); valla(-4.55, -.7, PI / 2, 7); valla(4.55, -.7, PI / 2, 7);
+  let capa = null, tocables = [];
+  const dibujar = () => {
+    if (capa) { E.remove(capa); tocables.forEach(S.quitar); capa.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+    const actual = capa = G(E); tocables = [];
+    const tocar = (g, fn) => { if (previa) return; S.tocable(g, fn); tocables.push(g); };
+    const animar = fn => S.tareas.push(t => { if (!actual.parent) return false; if (!quieto) fn(t); });
+    const lados = [[0, -3.9, 0, 11], [-4.6, -.7, PI / 2, 7], [4.6, -.7, PI / 2, 7]];
+    if (cercas.length) lados.forEach(([x, z, giro, n], i) => { const g = G(actual, x, 0, z); g.rotation.y = giro; (CERCAS[cercas[i % cercas.length]] || CERCAS.NATURAL)(g, n); });
+    (CULTIVOS[tipo] || CULTIVOS.TIERRA_SURCOS)(actual, parcelas).forEach((sitio, i) => {
+      const g = G(actual, sitio.x, sitio.y, sitio.z); g.scale.setScalar(sitio.s); sitio.base(g);
+      const p = plantas[i], mundo = [sitio.x, sitio.y + 1.3, sitio.z];
+      if (p) {
+        const revision = p.estado === 'PENDIENTE' ? 'En revisión' : p.estado === 'APROBADA' ? 'Aprobada' : '';
+        const pl = planta(especie(p.sprite), g); pl.position.y = .08; pl.scale.setScalar(1.1);
+        if (p.nombre) tablilla(g, 1.5, .46, revision ? [[p.nombre, .2, '#5a2c08'], [revision, .13, '#a35c00']] : [[p.nombre, .22, '#5a2c08']], 0, ...(sitio.cartel || [-.12, .74])).rotation.x = -.35;
+        tocar(g, () => { salto(S, pl, .45); confeti(S, ...mundo, 30); ficha(info, p.nombre, [p.nombre + ' está sembrada en el huerto.'].concat(revision ? ['Ficha: ' + revision.toLowerCase() + '.'] : []), urlPlantas, 'Ver plantas'); });
+        animar(t => { if (!pl.userData.saltando) pl.rotation.z = Math.sin(t * 1.4 + i * 2) * .04; });
+        if (p.nombre && recien === p.nombre) setTimeout(() => { salto(S, pl, .9); confeti(S, ...mundo, 90); }, 400);
+      } else if (!previa) {
+        const mas = G(g, 0, .55, 0); caja(.42, .12, .12, oro(), 0, 0, 0, mas, .04); caja(.12, .42, .12, oro(), 0, 0, 0, mas, .04);
+        animar(t => { mas.position.y = .55 + Math.sin(t * 2 + i) * .09; mas.rotation.y = t * 1.1 + i; });
+        tocar(g, () => { salto(S, mas, .6); if (urlPlantar) location.assign(urlPlantar); else ficha(info, 'Parcela libre', ['Aquí cabe una nueva planta.']); });
+      }
+    });
+  };
+  dibujar();
   const reg = regadera(G(E, -4.35, 0, 2.5)); reg.scale.setScalar(1.25);
   let regando = false;
   const regar = () => {
     if (regando) return; regando = true; let q = 0; const gotas = [];
     ficha(info, '¡Riego de práctica!', ['Este riego es solo un efecto del juego. Para sumar puntos hay que registrar la actividad de riego y que sea aprobada.'], urlActividad, 'Registrar actividad');
-    const nube1 = nube(E, -1.1, 3.6, 0, 1.3);
+    const nube1 = nube(E, -1.1, 4.3, 0, 1.3);
     S.tareas.push((t, dt) => {
       q += dt; nube1.position.x = -2.15 + Math.min(q / 2.6, 1) * 2.15;
-      if (q < 2.6) for (let i = 0; i < 4; i++) { const m = esfera(.05, '#59c3ff', nube1.position.x + rnd(-.8, .8), 3.2, rnd(-1.4, 1.4), E, { emissive: '#1d7fd0', emissiveIntensity: .5 }); m.scale.y = 2; gotas.push(m); }
+      if (q < 2.6) for (let i = 0; i < 4; i++) { const m = esfera(.05, '#59c3ff', nube1.position.x + rnd(-.8, .8), 3.9, rnd(-1.4, 1.4), E, { emissive: '#1d7fd0', emissiveIntensity: .5 }); m.scale.y = 2; gotas.push(m); }
       for (let i = gotas.length - 1; i >= 0; i--) { gotas[i].position.y -= 6 * dt; if (gotas[i].position.y < .55) { E.remove(gotas[i]); gotas[i].geometry.dispose(); gotas.splice(i, 1); } }
       if (q > 2.6 && !gotas.length) { E.remove(nube1); regando = false; return false; }
     });
   };
-  S.tocable(reg, regar);
+  if (!previa) S.tocable(reg, regar);
   const bomba = G(E, 4.15, 0, 2.2); cil(.3, .36, .14, '#00695c', 0, .07, 0, bomba); cil(.17, .2, 1.05, '#12998a', 0, .64, 0, bomba); cil(.23, .23, .16, '#35c4b2', 0, 1.22, 0, bomba); const pico = cil(.07, .07, .5, '#12998a', -.34, .9, 0, bomba); pico.rotation.z = PI / 2; const palanca = caja(.82, .1, .1, '#35c4b2', .3, 1.45, 0, bomba, .03); palanca.rotation.z = .5;
-  S.tocable(bomba, () => { salto(S, bomba, .25); regar(); });
-  [[-3.6, -2.9, 1.3], [3.7, -2.9, 1.1], [-4.9, .9, .9], [4.9, .6, 1], [1.6, -4.5, 1.2], [-1.9, -4.5, .9]].forEach(q => arbusto(E, q[0], 0, q[1], q[2]));
-  for (let i = 0; i < 26; i++) { const a = rnd(0, PI * 2), d = rnd(4, 5.2), x = Math.cos(a) * d, z = Math.sin(a) * d; if (Math.abs(x) < 3.7 && Math.abs(z) < 2.8) continue; flor(E, x, .09, z, rnd(.13, .2)); }
-  const nubes = [nube(E, -4.6, 4.1, -3, 1), nube(E, 3.9, 4.5, -3.5, .8)];
-  const astro = esfera(.55, '#ffd23a', 3.4, 3.7, -4, E, { emissive: '#ffb300', emissiveIntensity: .8 }); astro.castShadow = false;
+  if (!previa) S.tocable(bomba, () => { salto(S, bomba, .25); regar(); });
+  for (let i = 0; i < 26; i++) { const a = rnd(0, PI * 2), d = rnd(4, 5.2), x = Math.cos(a) * d, z = Math.sin(a) * d; if (Math.abs(x) < 3.8 && Math.abs(z) < 2.8) continue; flor(E, x, .09, z, rnd(.13, .2)); }
+  const nubes = [nube(E, -4.6, 4.6, -3, 1), nube(E, 3.9, 5, -3.5, .8)];
+  const astro = esfera(.55, '#ffd23a', 3.8, 4.6, -4.5, E, { emissive: '#ffb300', emissiveIntensity: .8 }); astro.castShadow = false;
   const bicho = G(E); [-1, 1].forEach(s => { const a = esfera(.14, '#ff7fbf', s * .12, 0, 0, bicho); a.scale.set(1, .15, .8); }); capsula(.03, .16, '#5a2c08', 0, 0, 0, bicho).rotation.x = PI / 2;
-  S.tareas.push(t => { if (quieto) { bicho.position.set(-1, 2.2, 1); return; } nubes[0].position.x = -4.6 + Math.sin(t * .18) * 1.2; nubes[1].position.x = 3.9 + Math.cos(t * .15) * 1; bicho.position.set(Math.sin(t * .7) * 3, 2 + Math.sin(t * 2.1) * .35, Math.cos(t * .5) * 1.8); bicho.rotation.y = t * .7 + PI / 2; bicho.children[0].rotation.z = Math.sin(t * 22) * .8; bicho.children[1].rotation.z = -Math.sin(t * 22) * .8; });
-  const acciones = [['Regar', regar], ['Centrar vista', S.restablecer]];
+  S.tareas.push(t => { if (quieto) { bicho.position.set(-1, 2.2, 1); return; } nubes[0].position.x = -4.6 + Math.sin(t * .18) * 1.2; nubes[1].position.x = 3.9 + Math.cos(t * .15) * 1; bicho.position.set(Math.sin(t * .7) * 3, 2.4 + Math.sin(t * 2.1) * .35, Math.cos(t * .5) * 1.8); bicho.rotation.y = t * .7 + PI / 2; bicho.children[0].rotation.z = Math.sin(t * 22) * .8; bicho.children[1].rotation.z = -Math.sin(t * 22) * .8; });
+
+  // Cambiar de espacio (pestañas sobre la escena) o previsualizar lo elegido en el formulario
+  const pestanas = [...zona.querySelectorAll('[data-ver-tipo]')];
+  pestanas.forEach(b => b.addEventListener('click', () => {
+    tipo = b.dataset.verTipo; pestanas.forEach(o => o.setAttribute('aria-pressed', String(o === b))); dibujar();
+  }));
+  const form = previa && document.querySelector('[data-tipo-form]');
+  if (form) form.addEventListener('change', e => {
+    const marcados = n => [...form.querySelectorAll('input[name="' + n + '"]:checked')].map(c => c.value);
+    cercas = marcados('cercas');
+    tipo = marcados('diseno')[0] || tipo;
+    dibujar();
+  });
+  const acciones = previa ? [['Centrar vista', S.restablecer]] : [['Regar', regar], ['Centrar vista', S.restablecer]];
   if (urlPlantar) acciones.unshift(['+ Plantar', () => location.assign(urlPlantar)]);
   botones(host, acciones);
 }
@@ -348,12 +539,12 @@ function fichaArticulo(info, art) {
 /* ---------- montaje ---------- */
 const hay = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
 async function montar() {
-  if (!hay) return;
+  if (!hay) { document.querySelectorAll('.e3d-zona').forEach(z => z.classList.add('e3d-fallo')); return; }
   try { await Promise.race([Promise.all([document.fonts.load('40px "Lilita One"'), document.fonts.load('800 30px Nunito')]), new Promise(k => setTimeout(k, 1500))]); } catch (e) {}
   document.querySelectorAll('[data-e3d]').forEach(h => {
     if (h.dataset.listo) return; h.dataset.listo = '1';
     try { ({ podio, huerto, bodega })[h.dataset.e3d](h); h.closest('.e3d-zona').classList.add('e3d-activa'); }
-    catch (e) { console.error(e); }
+    catch (e) { console.error(e); h.closest('.e3d-zona').classList.add('e3d-fallo'); }
   });
 }
 window.E3D = { montar };

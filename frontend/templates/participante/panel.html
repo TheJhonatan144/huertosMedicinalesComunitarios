@@ -31,6 +31,11 @@
         </div></div></div>
     </div>
 
+    <div th:replace="~{fragmentos/componentes :: avisoInsignias(${panel.insignias()})}"></div>
+    <div th:replace="~{fragmentos/componentes :: racha(${panel.racha()})}"></div>
+    <div th:replace="~{fragmentos/componentes :: vitrina('Mis insignias', ${panel.insignias()})}"></div>
+    <div th:replace="~{fragmentos/componentes :: vitrina('Insignias de mi comunidad', ${panel.insigniasComunidad()})}"></div>
+
     <h2 class="h5">Actividades en las que participé</h2>
     <p class="text-muted" th:if="${panel.participaciones().isEmpty()}">Todavía no te han seleccionado en ninguna actividad.</p>
     <div class="table-responsive" th:unless="${panel.participaciones().isEmpty()}">

@@ -34,5 +34,48 @@
         Faltan <span th:text="${p.faltan()}">0</span> puntos.
     </div>
 </div>
+
+<!-- Racha de riego: estado = RachaServicio.EstadoRacha -->
+<div th:fragment="racha(estado)" class="rc-racha" th:classappend="${estado.racha().actual() == 0} ? 'apagada'">
+    <img th:src="@{/img/juego/insignias/llama.svg}" width="56" height="56" alt="">
+    <div class="rc-racha-cuerpo">
+        <div class="rc-racha-cifra"><span th:text="${estado.racha().actual()}">0</span>
+            <small th:text="${estado.racha().actual() == 1} ? 'día de riego seguido' : 'días de riego seguidos'">días de riego seguidos</small></div>
+        <div class="progress" role="progressbar" aria-label="Avance hacia el bono de racha"
+             th:attr="aria-valuenow=${estado.racha().actual() > 7 ? 7 : estado.racha().actual()},aria-valuemin=0,aria-valuemax=7,aria-valuetext=${estado.racha().actual() > 7 ? 7 : estado.racha().actual()} + ' de 7 días'">
+            <div class="progress-bar" th:style="'width:' + ${(estado.racha().actual() > 7 ? 7 : estado.racha().actual()) * 100 / 7} + '%'"></div>
+        </div>
+        <p class="rc-racha-nota">
+            <span th:if="${estado.bonoObtenido()}">Bono de 15 puntos comunitarios obtenido. </span>
+            <span th:unless="${estado.bonoObtenido()}"
+                  th:text="${estado.racha().faltanParaBono() == 0} ? 'Siete días seguidos: el bono se otorga al aprobar el riego.' : 'Faltan ' + ${estado.racha().faltanParaBono()} + ' días seguidos para el bono de 15 puntos comunitarios. '">Faltan 7 días.</span>
+            Mejor racha: <strong th:text="${estado.racha().mejor()}">0</strong>
+            <span th:text="${estado.racha().mejor() == 1} ? 'día' : 'días'">días</span>.
+        </p>
+    </div>
+</div>
+
+<!-- Vitrina de insignias: titulo y lista de InsigniaVista -->
+<th:block th:fragment="vitrina(titulo, lista)">
+    <h3 class="h5 rc-seccion" th:text="${titulo}">Insignias</h3>
+    <ul class="rc-vitrina">
+        <li class="rc-insignia" th:each="i : ${lista}" th:classappend="${i.obtenida()} ? 'obtenida' : 'bloqueada'">
+            <span class="rc-nueva" th:if="${i.nueva()}">¡Nueva!</span>
+            <img th:src="@{/img/juego/insignias/{n}.svg(n=${i.icono()})}" width="72" height="72" alt="">
+            <strong th:text="${i.titulo()}">Primera siembra</strong>
+            <small th:text="${i.condicion()}">Condición</small>
+            <span class="rc-estado" th:text="${i.obtenida()} ? 'Obtenida el ' + ${i.fecha()} : 'Bloqueada'">Bloqueada</span>
+            <small th:if="${!i.obtenida() and i.avance() != null and !i.avance().isEmpty()}" th:text="${i.avance()}">0 de 10</small>
+        </li>
+    </ul>
+</th:block>
+
+<!-- Aviso al ganar una insignia: se muestra una vez por cada insignia nueva -->
+<th:block th:fragment="avisoInsignias(lista)">
+    <div class="rc-aviso" role="status" th:each="i : ${lista}" th:if="${i.nueva()}">
+        <img th:src="@{/img/juego/insignias/{n}.svg(n=${i.icono()})}" width="52" height="52" alt="">
+        <span>¡Ganaste la insignia «<strong th:text="${i.titulo()}">Primera siembra</strong>»!</span>
+    </div>
+</th:block>
 </body>
 </html>

@@ -469,4 +469,58 @@ class FormularioHuertoTarjetasIT extends PruebaIntegracion {
                 .containsExactlyInAnyOrder("VERTICAL_PAREDES", "TIERRA_CAMADAS");
         assertThat(gruposGuardados(a)).containsExactly("METALICO");
     }
+
+    @Test
+    void cambiarSoloElTipoNoTocaLosDemasDatosDelHuerto() throws Exception {
+        Escenario e = fabrica.escenario(1);
+        fijar(e, List.of("PISO_MACETAS"), "ARENOSO", "HOJA", List.of("NATURAL"));
+        var gestor = como(e.gestorUsuario());
+        mvc.perform(get("/gestor/huerto/tipo").with(user(gestor))).andExpect(status().isOk());
+
+        mvc.perform(
+                        post("/gestor/huerto/tipo")
+                                .with(user(gestor))
+                                .with(csrf())
+                                .param("diseno", "PISO_GRADAS")
+                                .param("cercas", "VIVA"))
+                .andExpect(redirectedUrl("/gestor#mi-huerto"));
+
+        Huerto h = huertos.findById(e.huerto().getId()).orElseThrow();
+        assertThat(List.of(h.getNombre(), h.getDiseno(), h.getTipoSuelo(), h.getAbonoNatural()))
+                .containsExactly(e.huerto().getNombre(), "PISO_GRADAS", "ARENOSO", "HOJA");
+        assertThat(disenosGuardados(e)).containsExactly("PISO_GRADAS");
+        assertThat(gruposGuardados(e)).containsExactly("VIVA");
+
+        // Cambiar solo el tipo conservando la cerca, y sumar otra a la que ya había.
+        for (String[] cercas : new String[][] {{"VIVA"}, {"VIVA", "NATURAL"}}) {
+            mvc.perform(
+                            post("/gestor/huerto/tipo")
+                                    .with(user(gestor))
+                                    .with(csrf())
+                                    .param("diseno", "PISO_GRADAS")
+                                    .param("cercas", cercas))
+                    .andExpect(redirectedUrl("/gestor#mi-huerto"));
+            assertThat(gruposGuardados(e)).containsExactlyInAnyOrder(cercas);
+        }
+        mvc.perform(
+                        post("/gestor/huerto/tipo")
+                                .with(user(gestor))
+                                .with(csrf())
+                                .param("diseno", "PISO_GRADAS")
+                                .param("cercas", "VIVA"))
+                .andExpect(redirectedUrl("/gestor#mi-huerto"));
+
+        // Sin ningún espacio no se guarda nada; tampoco se quitan las cercas.
+        mvc.perform(post("/gestor/huerto/tipo").with(user(gestor)).with(csrf()))
+                .andExpect(redirectedUrl("/gestor/huerto/tipo"));
+        assertThat(disenosGuardados(e)).containsExactly("PISO_GRADAS");
+        assertThat(gruposGuardados(e)).containsExactly("VIVA");
+
+        mvc.perform(
+                        post("/gestor/huerto/tipo")
+                                .with(user(como(e.participanteUsuarios().get(0))))
+                                .with(csrf())
+                                .param("diseno", "PISO_MACETAS"))
+                .andExpect(status().isForbidden());
+    }
 }
