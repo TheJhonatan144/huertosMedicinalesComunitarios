@@ -6,6 +6,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class PublicoController {
@@ -36,8 +37,15 @@ public class PublicoController {
     }
 
     @GetMapping("/ranking")
-    String ranking(Model model) {
-        model.addAttribute("ranking", publico.ranking());
+    String ranking(@RequestParam(required = false) String provincia,
+                   @RequestParam(required = false) String nombre, Model model) {
+        var general = publico.ranking();
+        model.addAttribute("ranking", publico.filtrarRanking(general, provincia, nombre));
+        model.addAttribute("podio", general.stream().limit(3).toList());
+        model.addAttribute("provincias", general.stream().map(f -> f.provincia()).distinct().sorted().toList());
+        model.addAttribute("provincia", provincia == null ? "" : provincia);
+        model.addAttribute("nombre", nombre == null ? "" : nombre);
+        model.addAttribute("hayComunidades", !general.isEmpty());
         return "publico/ranking";
     }
 

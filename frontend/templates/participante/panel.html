@@ -22,7 +22,8 @@
         <div class="col-md-4"><div class="card tarjeta-huerto h-100"><img class="jg-emblema" width="52" height="52" th:src="@{/img/juego/estrella.svg}" alt=""><div class="card-body">
             <div class="small text-muted">Puntos comunitarios (aparte de los individuales)</div>
             <div class="display-6" th:text="${panel.puntosComunitarios()}">0</div>
-            <a th:href="@{/ranking}">Ver ranking</a>
+            <a th:href="@{/ranking}">Ver ranking comunitario</a> ·
+            <a th:if="${panel.activo()}" th:href="@{/participante/ranking}">Ver ranking de mi comunidad</a>
         </div></div></div>
         <div class="col-md-4"><div class="card tarjeta-huerto h-100"><img class="jg-emblema" width="52" height="52" th:src="@{/img/juego/estrella.svg}" alt=""><div class="card-body">
             <div class="small text-muted mb-1">Huerto virtual de mi comunidad</div>

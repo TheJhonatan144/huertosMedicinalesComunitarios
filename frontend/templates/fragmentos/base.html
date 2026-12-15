@@ -43,6 +43,7 @@
                         <ul class="dropdown-menu al-menu">
                             <li><a class="dropdown-item" th:href="@{/gestor/misiones}">Misiones</a></li>
                             <li><a class="dropdown-item" th:href="@{/gestor/integrantes}">Integrantes</a></li>
+                            <li><a class="dropdown-item" th:href="@{/gestor/ranking}">Ranking de mi comunidad</a></li>
                             <li><a class="dropdown-item" th:href="@{/gestor/huerto}">Datos del huerto</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" th:href="@{/mapa}">Mapa</a></li>
@@ -55,6 +56,7 @@
                     <li class="nav-item"><a class="nav-link" th:href="@{/participante}">Mi progreso</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/mapa}">Mapa</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/ranking}">Ranking</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/participante/ranking}">Ranking de mi comunidad</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/fases-lunares}">Fases lunares</a></li>
                 </th:block>
                 <th:block th:if="${usuarioActual != null and usuarioActual.rol.name() == 'SIN_ASIGNAR'}">
