@@ -1,6 +1,0 @@
-spring:
-  thymeleaf:
-    cache: false
-app:
-  almacenamiento:
-    directorio: ${java.io.tmpdir}/huertos-pruebas-evidencias
