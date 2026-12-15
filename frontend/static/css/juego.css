@@ -309,6 +309,22 @@ body.al-nav-solida:has(.al-portada) .app-navbar.bg-huerto{background:var(--j-mad
 .e3d-marco{display:none}
 .e3d-activa .e3d-marco{display:block}
 .e3d-activa .e3d-respaldo{display:none!important}
+/* Mientras carga el 3D no se enseña la escena 2D de respaldo (si no, aparece un instante y salta).
+   Se muestra solo si el 3D no se puede montar (.e3d-fallo) o si tarda más de 6 s (por ejemplo sin JavaScript). */
+.e3d-zona:not(.e3d-activa):not(.e3d-fallo) .e3d-respaldo{visibility:hidden;animation:e3d-respaldo 0s 6s forwards}
+@keyframes e3d-respaldo{to{visibility:visible}}
+.e3d-fallo .e3d-respaldo{visibility:visible;animation:none}
+/* Esqueleto de carga: un marco con brillo suave ocupa el lugar del 3D hasta que está listo. */
+.e3d-zona:not(.e3d-activa):not(.e3d-fallo)::before{content:"";display:block;height:620px;max-width:100%;border-radius:24px;border:6px solid #3b1d07;
+ box-shadow:inset 0 0 0 4px #e0a055,0 10px 0 #3b1d07;background:linear-gradient(100deg,#d9c79a 30%,#f3e6bd 50%,#d9c79a 70%) 0 0/300% 100%;
+ animation:e3d-brillo 1.4s linear infinite,e3d-sin-esqueleto 0s 6s forwards}
+.e3d-zona:not(.e3d-activa):not(.e3d-fallo):has([data-e3d=podio])::before{height:760px}
+.e3d-zona:not(.e3d-activa):not(.e3d-fallo):has([data-e3d=huerto])::before{height:640px}
+.e3d-zona:not(.e3d-activa):not(.e3d-fallo):has([data-e3d=bodega])::before{height:620px}
+.th-previa:not(.e3d-activa):not(.e3d-fallo)::before{height:380px}
+@keyframes e3d-brillo{to{background-position:-150% 0}}
+@keyframes e3d-sin-esqueleto{to{height:0;border-width:0;box-shadow:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.e3d-zona:not(.e3d-activa):not(.e3d-fallo)::before{animation:e3d-sin-esqueleto 0s 6s forwards}}
 .e3d-host{position:relative;width:100%;border-radius:24px;border:6px solid #3b1d07;box-shadow:inset 0 0 0 4px #e0a055,0 10px 0 #3b1d07;overflow:hidden;background:radial-gradient(circle at 50% 18%,#fffbd0 0,#bfe6f7 28%,#6cc4ee 100%)}
 .e3d-host[data-e3d=podio]{height:760px;background:radial-gradient(circle at 50% 20%,#fffbd0 0,#b9dc72 35%,#2f6b3a 100%)}
 .e3d-host[data-e3d=huerto]{height:640px}
@@ -401,3 +417,21 @@ body .lunar .lunar-rango::-moz-range-thumb{background:#4f9e27;border:3px solid #
 /* La frase de «Hoy» se lee seguida, sin huecos entre sus partes. */
 body .lunar .lunar-hoy-chip{display:inline-block}
 body .lunar .lunar-hoy-punto{display:inline-block;margin-right:.45rem;vertical-align:middle}
+
+/* ===== Tipo de huerto: pestañas de espacios y selector ===== */
+.th-pestanas{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:.6rem}
+.th-pestanas button{padding:.35rem 1rem;border:3px solid #3b1d07;border-radius:999px;background:#fff0c9;color:#3b1d07;font-weight:800}
+.th-pestanas button[aria-pressed="true"]{background:#5cb52f;color:#fff}
+.th-previa{max-width:760px;margin:0 auto 1.5rem}
+.th-previa:not(.e3d-activa) .e3d-marco{display:none}
+.th-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem}
+.th-opcion{position:relative;cursor:pointer}
+.th-opcion input{position:absolute;opacity:0;width:1px;height:1px}
+.th-tarjeta{display:flex;flex-direction:column;gap:.25rem;height:100%;padding:.55rem .55rem .7rem;border:4px solid #d9c394;border-radius:18px;background:#fff8e3;box-shadow:0 5px 0 #b9a06a;text-align:center;color:#3b1d07}
+.th-tarjeta img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;border-radius:10px}
+.th-tarjeta small{color:#7a5a36;line-height:1.2}
+.th-opcion input:checked+.th-tarjeta{border-color:#3b1d07;background:#e4f7c9;box-shadow:0 5px 0 #3b1d07}
+.th-opcion input:checked+.th-tarjeta::after{content:"✓";position:absolute;top:-8px;right:-6px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:3px solid #3b1d07;background:#5cb52f;color:#fff;font-weight:800}
+.th-opcion input:focus-visible+.th-tarjeta{outline:3px solid #2e9bea;outline-offset:3px}
+.th-guardar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;padding:.9rem;border-radius:18px 18px 0 0;background:rgba(255,240,201,.96);border:4px solid #b9772f;border-bottom:0}
+@media (max-width:480px){.e3d-botones{gap:6px;padding:0 6px}.e3d-botones button{padding:.35rem .6rem;font-size:.95rem;white-space:nowrap}}
