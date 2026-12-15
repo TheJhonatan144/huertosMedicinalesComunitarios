@@ -309,6 +309,22 @@ body.al-nav-solida:has(.al-portada) .app-navbar.bg-huerto{background:var(--j-mad
 .e3d-marco{display:none}
 .e3d-activa .e3d-marco{display:block}
 .e3d-activa .e3d-respaldo{display:none!important}
+/* Mientras carga el 3D no se enseña la escena 2D de respaldo (si no, aparece un instante y salta).
+   Se muestra solo si el 3D no se puede montar (.e3d-fallo) o si tarda más de 6 s (por ejemplo sin JavaScript). */
+.e3d-zona:not(.e3d-activa):not(.e3d-fallo) .e3d-respaldo{visibility:hidden;animation:e3d-respaldo 0s 6s forwards}
+@keyframes e3d-respaldo{to{visibility:visible}}
+.e3d-fallo .e3d-respaldo{visibility:visible;animation:none}
+/* Esqueleto de carga: un marco con brillo suave ocupa el lugar del 3D hasta que está listo. */
+.e3d-zona:not(.e3d-activa):not(.e3d-fallo)::before{content:"";display:block;height:620px;max-width:100%;border-radius:24px;border:6px solid #3b1d07;
+ box-shadow:inset 0 0 0 4px #e0a055,0 10px 0 #3b1d07;background:linear-gradient(100deg,#d9c79a 30%,#f3e6bd 50%,#d9c79a 70%) 0 0/300% 100%;
+ animation:e3d-brillo 1.4s linear infinite,e3d-sin-esqueleto 0s 6s forwards}
+.e3d-zona:not(.e3d-activa):not(.e3d-fallo):has([data-e3d=podio])::before{height:760px}
+.e3d-zona:not(.e3d-activa):not(.e3d-fallo):has([data-e3d=huerto])::before{height:640px}
+.e3d-zona:not(.e3d-activa):not(.e3d-fallo):has([data-e3d=bodega])::before{height:620px}
+.th-previa:not(.e3d-activa):not(.e3d-fallo)::before{height:380px}
+@keyframes e3d-brillo{to{background-position:-150% 0}}
+@keyframes e3d-sin-esqueleto{to{height:0;border-width:0;box-shadow:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.e3d-zona:not(.e3d-activa):not(.e3d-fallo)::before{animation:e3d-sin-esqueleto 0s 6s forwards}}
 .e3d-host{position:relative;width:100%;border-radius:24px;border:6px solid #3b1d07;box-shadow:inset 0 0 0 4px #e0a055,0 10px 0 #3b1d07;overflow:hidden;background:radial-gradient(circle at 50% 18%,#fffbd0 0,#bfe6f7 28%,#6cc4ee 100%)}
 .e3d-host[data-e3d=podio]{height:760px;background:radial-gradient(circle at 50% 20%,#fffbd0 0,#b9dc72 35%,#2f6b3a 100%)}
 .e3d-host[data-e3d=huerto]{height:640px}

@@ -539,12 +539,12 @@ function fichaArticulo(info, art) {
 /* ---------- montaje ---------- */
 const hay = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
 async function montar() {
-  if (!hay) return;
+  if (!hay) { document.querySelectorAll('.e3d-zona').forEach(z => z.classList.add('e3d-fallo')); return; }
   try { await Promise.race([Promise.all([document.fonts.load('40px "Lilita One"'), document.fonts.load('800 30px Nunito')]), new Promise(k => setTimeout(k, 1500))]); } catch (e) {}
   document.querySelectorAll('[data-e3d]').forEach(h => {
     if (h.dataset.listo) return; h.dataset.listo = '1';
     try { ({ podio, huerto, bodega })[h.dataset.e3d](h); h.closest('.e3d-zona').classList.add('e3d-activa'); }
-    catch (e) { console.error(e); }
+    catch (e) { console.error(e); h.closest('.e3d-zona').classList.add('e3d-fallo'); }
   });
 }
 window.E3D = { montar };
