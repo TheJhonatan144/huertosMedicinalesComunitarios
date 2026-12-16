@@ -11,9 +11,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.DayOfWeek;
+import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.format.TextStyle;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -55,7 +58,11 @@ public class FasesLunaresServicio {
             boolean hoy,
             String trazo,
             String fechaTexto,
-            String etiqueta) {}
+            String etiqueta,
+            String proxima) {}
+
+    /** Una de las ocho fases del ciclo en curso, con el día en que cae. */
+    public record FaseCiclo(FaseLunar fase, LocalDate fecha, String fechaTexto, boolean hoy) {}
 
     public record Calendario(
             YearMonth mes,
@@ -117,6 +124,97 @@ public class FasesLunaresServicio {
                 + " de " + fecha.getYear();
     }
 
+    /** Fecha con su día, por ejemplo «Jueves 24 de diciembre». */
+    public static String fechaConDia(LocalDate fecha) {
+        String dia = fecha.getDayOfWeek().getDisplayName(TextStyle.FULL, ES);
+        return Character.toUpperCase(dia.charAt(0)) + dia.substring(1) + " " + diaYMes(fecha);
+    }
+
+    /** Día y mes, por ejemplo «24 de diciembre». */
+    public static String diaYMes(LocalDate fecha) {
+        return fecha.getDayOfMonth() + " de " + fecha.getMonth().getDisplayName(TextStyle.FULL, ES);
+    }
+
+    /** Las ocho fases del ciclo en curso. La fase de hoy lleva la fecha de hoy. */
+    public List<FaseCiclo> cicloDeHoy() {
+        LocalDate hoy = hoy();
+        FaseLunar faseDeHoy = estadoDeHoy().fase();
+        Instant finDeHoy = hoy.plusDays(1).atStartOfDay(CalculadoraLunar.ZONA_ECUADOR).toInstant();
+        Duration ciclo = Duration.ofMillis(Math.round(CalculadoraLunar.CICLO_DIAS * 86_400_000d));
+        Instant nueva = CalculadoraLunar.proximaFase(FaseLunar.NUEVA, finDeHoy.minus(ciclo));
+        List<FaseCiclo> fases = new ArrayList<>();
+        for (FaseLunar fase : FaseLunar.values()) {
+            boolean esHoy = fase == faseDeHoy;
+            LocalDate fecha = esHoy
+                    ? hoy
+                    : LocalDate.ofInstant(nueva.plus(ciclo.multipliedBy(fase.ordinal()).dividedBy(8)),
+                            CalculadoraLunar.ZONA_ECUADOR);
+            String mes = fecha.getMonth().getDisplayName(TextStyle.SHORT, ES).replace(".", "");
+            fases.add(new FaseCiclo(
+                    fase, fecha, (esHoy ? "hoy, " : "") + fecha.getDayOfMonth() + " " + mes, esHoy));
+        }
+        return fases;
+    }
+
+    /** Primera luna llena desde hoy, incluido hoy. */
+    public EstadoLunar proximaLlena() {
+        EstadoLunar estado = estadoDeHoy();
+        while (estado.fase() != FaseLunar.LLENA)
+            estado = CalculadoraLunar.estadoDelDia(estado.fecha().plusDays(1));
+        return estado;
+    }
+
+    /** Cuánto falta para la próxima luna llena: «es hoy», «es mañana» o «faltan 8 días». */
+    public String faltaParaLlena() {
+        long dias = ChronoUnit.DAYS.between(hoy(), proximaLlena().fecha());
+        return dias == 0 ? "es hoy" : dias == 1 ? "es mañana" : "faltan " + dias + " días";
+    }
+
+    /** Primera fase principal después del día indicado. */
+    public EstadoLunar proximaPrincipal(LocalDate dia) {
+        EstadoLunar estado = CalculadoraLunar.estadoDelDia(dia.plusDays(1));
+        while (!estado.fase().principal())
+            estado = CalculadoraLunar.estadoDelDia(estado.fecha().plusDays(1));
+        return estado;
+    }
+
+    /** Próxima fase principal con su fecha, por ejemplo «Luna llena, 24 de diciembre». */
+    public String textoProximaPrincipal(LocalDate dia) {
+        EstadoLunar proxima = proximaPrincipal(dia);
+        return proxima.fase().nombre() + ", " + cuando(proxima.fecha());
+    }
+
+    /** Resumen de una línea de la luna de hoy. */
+    public String resumenDeHoy() {
+        EstadoLunar hoy = estadoDeHoy();
+        EstadoLunar proxima = proximaPrincipal(hoy.fecha());
+        EstadoLunar llena = proximaLlena();
+        StringBuilder texto = new StringBuilder()
+                .append(hoy.porcentajeIluminado()).append(" % iluminada · periodo ")
+                .append(hoy.fase().periodo().name().toLowerCase(Locale.ROOT));
+        if (proxima.fase() != FaseLunar.LLENA)
+            texto.append(" · ").append(conArticulo(proxima.fecha())).append(", ")
+                    .append(proxima.fase().nombre().toLowerCase(ES));
+        return texto.append(" · luna llena ").append(conArticulo(llena.fecha())).toString();
+    }
+
+    private String conArticulo(LocalDate fecha) {
+        String cuando = cuando(fecha);
+        return Character.isDigit(cuando.charAt(0)) ? "el " + cuando : cuando;
+    }
+
+    private String cuando(LocalDate fecha) {
+        long dias = ChronoUnit.DAYS.between(hoy(), fecha);
+        return dias == 0 ? "hoy" : dias == 1 ? "mañana" : diaYMes(fecha);
+    }
+
+    /** Labor del periodo de hoy, con preferencia por la que se registra como actividad; null si no hay. */
+    public LaboresLunares.Labor laborDeHoy() {
+        List<LaboresLunares.Labor> delPeriodo = labores.de(estadoDeHoy().fase().periodo()).labores();
+        return delPeriodo.stream().filter(LaboresLunares.Labor::tieneActividad).findFirst()
+                .orElse(delPeriodo.isEmpty() ? null : delPeriodo.getFirst());
+    }
+
     public LaboresLunares labores() {
         return labores;
     }
@@ -164,7 +262,8 @@ public class FasesLunaresServicio {
                 YearMonth.from(fecha).equals(mes),
                 fecha.equals(hoy),
                 DibujoLuna.trazoIluminado(estado.fraccion(), 12, 10),
-                fechaLarga(fecha),
-                etiqueta);
+                fechaConDia(fecha),
+                etiqueta,
+                textoProximaPrincipal(fecha));
     }
 }

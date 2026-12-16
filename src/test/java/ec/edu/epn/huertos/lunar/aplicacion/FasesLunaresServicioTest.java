@@ -88,7 +88,7 @@ class FasesLunaresServicioTest {
     void laEtiquetaAccesibleNombraFechaFaseEIluminacion() {
         var hoy = dias(servicio.calendario(null)).stream().filter(FasesLunaresServicio.Dia::hoy).findFirst().orElseThrow();
         assertThat(hoy.etiqueta()).startsWith("12 de diciembre, ").contains("% iluminada").endsWith("(hoy)");
-        assertThat(hoy.fechaTexto()).isEqualTo("12 de diciembre de 2026");
+        assertThat(hoy.fechaTexto()).isEqualTo("Sábado 12 de diciembre");
     }
 
     @Test
@@ -191,5 +191,40 @@ class FasesLunaresServicioTest {
                 .filter(FasesLunaresServicio.Dia::delMes)
                 .filter(Objects::nonNull)
                 .toList();
+    }
+
+    private static FasesLunaresServicio el(String fecha) {
+        return new FasesLunaresServicio(
+                LaboresLunares.desdeClasspath(),
+                Clock.fixed(Instant.parse(fecha + "T17:00:00Z"), java.time.ZoneOffset.UTC));
+    }
+
+    @Test
+    void elCicloDeHoyTieneLasOchoFasesEnOrdenConLaFechaDeHoyEnLaActual() {
+        for (String dia : new String[] {"2026-12-09", "2026-12-16", "2026-12-24", "2027-01-04", "2027-01-07"}) {
+            var ciclo = el(dia).cicloDeHoy();
+            assertThat(ciclo).as(dia).hasSize(8);
+            assertThat(ciclo).extracting(FasesLunaresServicio.FaseCiclo::fecha).as(dia).isSorted();
+            assertThat(ciclo).filteredOn(FasesLunaresServicio.FaseCiclo::hoy).singleElement()
+                    .satisfies(f -> assertThat(f.fecha()).isEqualTo(LocalDate.parse(dia)));
+        }
+    }
+
+    @Test
+    void anunciaLaProximaLunaLlenaYLaProximaFase() {
+        var servicio = el("2026-12-16");
+        assertThat(servicio.proximaLlena().fecha()).isEqualTo(LocalDate.of(2026, 12, 24));
+        assertThat(servicio.faltaParaLlena()).isEqualTo("faltan 8 días");
+        assertThat(servicio.textoProximaPrincipal(LocalDate.of(2026, 12, 16)))
+                .isEqualTo("Luna llena, 24 de diciembre");
+        assertThat(el("2026-12-24").faltaParaLlena()).isEqualTo("es hoy");
+        assertThat(el("2026-12-15").resumenDeHoy())
+                .contains("periodo creciente · mañana, cuarto creciente · luna llena el 24 de diciembre");
+    }
+
+    @Test
+    void laLaborDeHoyEsLaQueSeRegistraComoActividad() {
+        assertThat(el("2026-12-16").laborDeHoy().texto()).startsWith("Sembrar");
+        assertThat(LaboresLunares.desdeClasspath().fuentes()).hasSize(2);
     }
 }

@@ -33,8 +33,8 @@ class FasesLunaresPaginaTest {
                 .andExpect(content().string(containsString("role=\"grid\"")))
                 .andExpect(content().string(containsString("data-fecha=\"2026-12-24\"")))
                 .andExpect(content().string(containsString("id=\"lunar-deslizador\"")))
-                .andExpect(content().string(containsString("24 de diciembre de 2026")))
-                .andExpect(content().string(containsString("Saber tradicional.")))
+                .andExpect(content().string(containsString("Jueves 24 de diciembre")))
+                .andExpect(content().string(containsString("saber tradicional")))
                 .andExpect(content().string(containsString("UNIANDES EPISTEME")))
                 .andExpect(content().string(containsString("href=\"/fases-lunares\"")));
     }
@@ -69,9 +69,9 @@ class FasesLunaresPaginaTest {
         mvc.perform(get("/fases-lunares").param("mes", "2026-12"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("lang=\"jiv\">nantu</span>")))
-                .andExpect(content().string(containsString("lang=\"jiv\">yaa</span>")))
+                .andExpect(content().string(containsString("lang=\"jiv\">yaa</strong>")))
                 .andExpect(content().string(containsString("Palabras shuar del cielo y del huerto")))
-                .andExpect(content().string(containsString("Diccionario, p. <span>71</span>")))
+                .andExpect(content().string(containsString("pág. <span>71</span>")))
                 .andExpect(content().string(containsString("Chicham nekátai")));
     }
 
@@ -79,7 +79,7 @@ class FasesLunaresPaginaTest {
     void laCabeceraMuestraLaLunaDeHoy() throws Exception {
         mvc.perform(get("/fases-lunares"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("class=\"lunar-hoy-chip\"")))
+                .andExpect(content().string(containsString("Próxima luna llena")))
                 .andExpect(content().string(containsString("class=\"lunar-shuar\" lang=\"jiv\">nantu</span>")))
                 .andExpect(content().string(containsString("% iluminada")));
     }
@@ -88,11 +88,21 @@ class FasesLunaresPaginaTest {
     void lasLaboresMuestranSuTipoDeActividadYSusFuentesNumeradas() throws Exception {
         mvc.perform(get("/fases-lunares").param("mes", "2026-12").param("dia", "2026-12-24"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("class=\"lunar-labor-actividad\"")))
+                .andExpect(content().string(containsString("class=\"lunar-registra\"")))
                 .andExpect(content().string(containsString("<strong>Cosecha</strong>")))
                 .andExpect(content().string(containsString("<strong>Mantenimiento del huerto</strong>")))
                 .andExpect(content().string(containsString("Reciena, 4(3), p. 47")))
                 .andExpect(content().string(not(containsString("Todavía no hay labores registradas"))));
+    }
+
+    @Test
+    void muestraLasOchoFasesDelCicloYLaboresDeLosCuatroPeriodos() throws Exception {
+        String html = mvc.perform(get("/fases-lunares"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        org.assertj.core.api.Assertions.assertThat(html.split("class=\"lunar-leyenda-nombre\"", -1)).hasSize(9);
+        org.assertj.core.api.Assertions.assertThat(html.split("class=\"lunar-labores-periodo", -1)).hasSize(5);
+        org.assertj.core.api.Assertions.assertThat(html).contains("href=\"/gestor/actividades/nueva\"");
     }
 
     @Test
@@ -101,7 +111,7 @@ class FasesLunaresPaginaTest {
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("href=\"/fases-lunares?mes=2026-12&amp;formato=ics\"")))
                 .andExpect(content().string(containsString("download=\"fases-lunares-2026-12.ics\"")))
-                .andExpect(content().string(containsString("Agregar al calendario")));
+                .andExpect(content().string(containsString("Agregar a mi calendario")));
     }
 
     @Test
