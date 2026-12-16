@@ -132,6 +132,23 @@ class ForoIT extends PruebaIntegracion {
     }
 
     @Test
+    void elReporteInvalidoMuestraElErrorEnSuFormularioYConservaElMotivo() throws Exception {
+        long tema = foro.publicarTema(participante, "Un tema para reportar", CONSULTA);
+        foro.responder(participante, tema, "Respuesta que se quiere reportar");
+        long respuesta = foro.hilo(tema).respuestas().getFirst().id();
+        var revisor = cuenta("revisor_reporte_invalido", Rol.ADMIN_MINISTERIO_SALUD);
+        String motivo = "Motivo extenso ".repeat(40);
+        String html = mvc.perform(post("/foro/temas/" + tema + "/reportes")
+                        .with(user(participante)).with(csrf())
+                        .param("respuestaId", Long.toString(respuesta)).param("motivo", motivo))
+                .andExpect(status().is(422)).andReturn().getResponse().getContentAsString();
+        assertThat(html).contains("aria-describedby=\"motivo-" + respuesta + "-error\"",
+                        "El motivo debe tener entre 1 y 500 caracteres.", motivo)
+                .doesNotContain("motivo-tema-error");
+        assertThat(foro.bandeja(revisor, 0).elementos()).isEmpty();
+    }
+
+    @Test
     void unReporteNoPuedeTomarUnaRespuestaDeOtroHilo() throws Exception {
         long uno = foro.publicarTema(participante, "Un tema de siembra", CONSULTA);
         long dos = foro.publicarTema(participante, "Otro tema de riego", CONSULTA);

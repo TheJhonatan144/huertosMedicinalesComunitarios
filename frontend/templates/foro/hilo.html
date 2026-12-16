@@ -33,7 +33,8 @@
         <p class="text-danger" id="error-respuesta" role="alert" th:if="${errorRespuesta != null}" th:text="${errorRespuesta}"></p>
         <label class="form-label" for="respuesta">Tu respuesta</label>
         <textarea id="respuesta" name="texto" class="form-control mb-2" minlength="2" maxlength="2000" rows="4"
-                  th:attr="aria-describedby=${errorRespuesta != null ? 'error-respuesta' : null}"
+                  th:attr="aria-describedby=${errorRespuesta != null ? 'error-respuesta' : null},
+                           aria-invalid=${errorRespuesta != null ? 'true' : null}"
                   required th:text="${textoRespuesta}"></textarea>
         <button class="btn btn-huerto" type="submit">Responder</button>
     </form>
@@ -41,12 +42,20 @@
 </section>
 
 <th:block th:fragment="formularioReporte(temaId, respuestaId)">
-    <details th:if="${usuarioActual != null}" th:with="campo=${respuestaId == null ? 'motivo-tema' : 'motivo-' + respuestaId}">
+    <details th:if="${usuarioActual != null}"
+             th:with="campo=${respuestaId == null ? 'motivo-tema' : 'motivo-' + respuestaId},
+                      tieneError=${errorReporte != null and respuestaId == respuestaReportada}"
+             th:open="${tieneError}">
         <summary th:text="${respuestaId == null ? 'Reportar tema' : 'Reportar respuesta'}">Reportar</summary>
         <form class="mt-2" method="post" th:action="@{/foro/temas/{id}/reportes(id=${temaId})}">
             <input th:if="${respuestaId != null}" type="hidden" name="respuestaId" th:value="${respuestaId}">
             <label class="form-label" th:for="${campo}">Motivo del reporte</label>
-            <textarea class="form-control mb-2" th:id="${campo}" name="motivo" rows="2" maxlength="500" required></textarea>
+            <p class="text-danger" th:if="${tieneError}" th:id="${campo + '-error'}" role="alert"
+               th:text="${errorReporte}"></p>
+            <textarea class="form-control mb-2" th:id="${campo}" name="motivo" rows="2" maxlength="500" required
+                      th:attr="aria-describedby=${tieneError ? campo + '-error' : null},
+                               aria-invalid=${tieneError ? 'true' : null}"
+                      th:text="${tieneError ? motivoReporte : ''}"></textarea>
             <button class="btn btn-outline-secondary btn-sm" type="submit">Enviar reporte</button>
         </form>
     </details>

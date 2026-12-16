@@ -73,8 +73,16 @@ public class ForoController {
     @PostMapping("/foro/temas/{temaId}/reportes")
     String reportar(@AuthenticationPrincipal UsuarioAutenticado usuario, @PathVariable long temaId,
                     @RequestParam(required = false) Long respuestaId, @RequestParam(defaultValue = "") String motivo,
-                    RedirectAttributes destino) {
-        foro.reportar(usuario, temaId, respuestaId, motivo);
+                    Model modelo, HttpServletResponse respuesta, RedirectAttributes destino) {
+        try {
+            foro.reportar(usuario, temaId, respuestaId, motivo);
+        } catch (ReglaNegocioException e) {
+            respuesta.setStatus(HttpStatus.UNPROCESSABLE_CONTENT.value());
+            modelo.addAttribute("errorReporte", e.getMessage());
+            modelo.addAttribute("respuestaReportada", respuestaId);
+            modelo.addAttribute("motivoReporte", motivo);
+            return hilo(temaId, modelo);
+        }
         destino.addFlashAttribute("confirmacion", "Se envió el reporte al personal revisor.");
         return "redirect:/foro/temas/" + temaId;
     }
