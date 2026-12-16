@@ -1,91 +1,107 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragmentos/base :: pagina('Fases lunares', ~{::section})}">
+      th:replace="~{fragmentos/base :: pagina('Calendario lunar', ~{::section})}">
 <body>
 <section class="lunar" th:attr="data-ciclo=${cicloDias}">
-    <!-- HU-043 y HU-044 (RF-LUN-01, RF-LUN-02). Estilos: css/fases-lunares.css. Comportamiento: js/fases-lunares.js.
+    <!-- HU-043 y HU-044 (RF-LUN-01, RF-LUN-02). Diseño: «ALLPANA: propuesta visual profesional», lámina Calendario lunar.
+         Estilos: css/fases-lunares.css. Comportamiento: js/fases-lunares.js.
          Funciona sin JavaScript: el mes y los días son enlaces. Los textos de las labores están en
          src/main/resources/lunar/labores-lunares.yml y las palabras shuar en lunar/vocabulario-shuar.yml, no aquí.
-         Cada palabra shuar se pide por clave (shuar['luna']); si falta en el archivo, solo se muestra el español.
-         No usar otra etiqueta <section> dentro: el diseño base toma todas las <section> de esta plantilla. -->
-    <link rel="stylesheet" th:href="@{/css/fases-lunares.css(v='20261212b')}">
+         No usar otra etiqueta <section> dentro: el diseño base toma todas las <section> de esta plantilla.
+         Los botones propios no usan .btn ni los títulos .h5, para que el tema general no los cambie. -->
+    <link rel="stylesheet" th:href="@{/css/fases-lunares.css(v='20261216c')}">
 
-    <!-- Piezas de dibujo compartidas por las lunas de la página y los iconos del vocabulario. -->
+    <!-- Piezas de dibujo compartidas. -->
     <svg class="lunar-defs" aria-hidden="true" focusable="false" width="0" height="0">
         <defs>
-            <filter id="lunar-suave" x="-10%" y="-10%" width="120%" height="120%">
-                <feGaussianBlur stdDeviation="1.8"/>
-            </filter>
-            <clipPath id="lunar-recorte"><circle cx="100" cy="100" r="90"/></clipPath>
             <g id="lunar-crateres">
                 <circle cx="70" cy="62" r="13"/><circle cx="122" cy="48" r="7"/><circle cx="132" cy="118" r="16"/>
                 <circle cx="82" cy="132" r="9"/><circle cx="56" cy="104" r="6"/><circle cx="108" cy="88" r="5"/>
                 <circle cx="150" cy="80" r="6"/><circle cx="104" cy="158" r="7"/>
             </g>
-            <symbol id="lunar-simbolo-luna" viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 15.7A7.5 7.5 0 0 1 15 3z"/></symbol>
-            <symbol id="lunar-simbolo-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-            <symbol id="lunar-simbolo-estrella" viewBox="0 0 24 24"><path d="M12 2.5l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.7 6.2 20l1.4-6.4L2.7 9.2l6.5-.7z"/></symbol>
-            <symbol id="lunar-simbolo-lucero" viewBox="0 0 24 24"><path d="M12 1.5c.8 5.3 2.2 6.7 7.5 7.5-5.3.8-6.7 2.2-7.5 7.5-.8-5.3-2.2-6.7-7.5-7.5 5.3-.8 6.7-2.2 7.5-7.5z"/><circle cx="19" cy="19" r="1.6"/></symbol>
-            <symbol id="lunar-simbolo-cielo" viewBox="0 0 24 24"><path d="M2 20c3-8 17-8 20 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="7" cy="7" r="1.5"/><circle cx="13" cy="4" r="1.1"/><circle cx="18" cy="9" r="1.7"/><circle cx="11" cy="11" r="1"/></symbol>
-            <symbol id="lunar-simbolo-astro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-20 12 12)"/></symbol>
-            <symbol id="lunar-simbolo-de-dia" viewBox="0 0 24 24"><circle cx="12" cy="14" r="5"/><path d="M12 3.5v2.5M4.5 7l1.8 1.8M19.5 7l-1.8 1.8M2 21h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-            <symbol id="lunar-simbolo-de-manana" viewBox="0 0 24 24"><path d="M5 18a7 7 0 0 1 14 0z"/><path d="M12 3v6M9 6l3-3 3 3M2 21h20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="lunar-simbolo-tarde" viewBox="0 0 24 24"><path d="M5 18a7 7 0 0 1 14 0z"/><path d="M12 9V3M9 6l3 3 3-3M2 21h20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-            <symbol id="lunar-simbolo-noche" viewBox="0 0 24 24"><path d="M13 4a8 8 0 1 0 7 12.2A6.6 6.6 0 0 1 13 4z"/><circle cx="19" cy="5" r="1.4"/><circle cx="21" cy="10" r="1"/></symbol>
-            <symbol id="lunar-simbolo-nube" viewBox="0 0 24 24"><path d="M7 19a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5 4.3 4.3 0 0 1 18 19z"/></symbol>
-            <symbol id="lunar-simbolo-lluvia" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 5a3.8 3.8 0 0 1 0 9z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-            <symbol id="lunar-simbolo-tierra" viewBox="0 0 24 24"><path d="M2 15c4-4 16-4 20 0v6H2z"/><path d="M12 12V5M12 8c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4zM12 7c2-.2 3.5-1.6 3.5-3.8C13.3 3.4 12 4.8 12 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-            <symbol id="lunar-simbolo-semilla-de-yuca" viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="5" ry="6.5" transform="rotate(25 12 15)"/><path d="M14 8c0-3 2-5 5-5 0 3-2 5-5 5z"/></symbol>
+            <symbol id="lunar-i-calendario" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></g></symbol>
+            <symbol id="lunar-i-brote" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-7"/><path d="M12 14c0-4-3-6-7-5.5 0 3.5 2.5 5.5 7 5.5z"/><path d="M12 13c0-3.5 2.5-5 6-4.5 0 3-2 4.5-6 4.5z"/></g></symbol>
+            <symbol id="lunar-i-reloj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+            <symbol id="lunar-i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></g></symbol>
+            <symbol id="lunar-i-descargar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></g></symbol>
+            <symbol id="lunar-i-reproducir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.7l5 3.3-5 3.3z"/></g></symbol>
         </defs>
     </svg>
 
-    <header class="lunar-heroe mb-4">
-        <div class="lunar-cielo" aria-hidden="true">
-            <span class="lunar-estrella" th:each="i : ${#numbers.sequence(1, 26)}"
-                  th:style="|--x: ${(i * 37 + 11) % 100}%; --y: ${(i * 53 + 7) % 72}%; --t: ${2 + (i * 7) % 5}s; --r: ${(i * 3) % 7 / 2.0}s; --s: ${1 + (i % 3)}px|"></span>
-            <span class="lunar-fugaz"></span>
-        </div>
-        <div class="lunar-heroe-texto">
-            <p class="lunar-ceja">Calendario del huerto</p>
-            <h1 class="lunar-titulo">Fases lunares</h1>
-            <p class="lunar-shuar-linea" th:if="${shuar['luna'] != null}" th:with="t=${shuar['luna']}">
-                <span class="lunar-shuar" lang="jiv" th:text="${t.shuar()}">nantu</span>
-                <span class="lunar-shuar-glosa">es «<span th:text="${t.espanol()}">luna</span>» en shuar</span>
-            </p>
-            <p class="lunar-heroe-intro">Mira en qué fase está la luna cada día del mes y qué labores del huerto se asocian
-                tradicionalmente a ella. Elige un día para ver el detalle.</p>
-            <p class="lunar-hoy-chip">
-                <span class="lunar-hoy-punto" aria-hidden="true"></span>
-                Hoy, <span th:text="${fechaHoy}">12 de diciembre de 2026</span>:
-                <strong th:text="${estadoHoy.fase().nombre()}">Luna menguante</strong>,
-                <span th:text="${estadoHoy.porcentajeIluminado()}">7</span> % iluminada
-            </p>
-        </div>
-        <div class="lunar-heroe-luna" aria-hidden="true"
-             th:style="|--brillo: ${#numbers.formatDecimal(estadoHoy.iluminacion(), 1, 2, 'POINT')}|">
-            <svg class="lunar-dibujo" viewBox="0 0 200 200" focusable="false">
-                <g clip-path="url(#lunar-recorte)">
-                    <circle class="lunar-disco-grande" cx="100" cy="100" r="90"/>
-                    <path class="lunar-luz-grande" filter="url(#lunar-suave)" th:attr="d=${trazoHoy}"/>
-                    <use class="lunar-crater" href="#lunar-crateres"/>
-                </g>
-                <circle class="lunar-contorno" cx="100" cy="100" r="90"/>
-            </svg>
-        </div>
-        <svg class="lunar-horizonte" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-            <path class="lunar-colina-lejos" d="M0 80 Q150 40 320 66 T640 58 T960 70 T1200 50 V120 H0Z"/>
-            <path class="lunar-colina-cerca" d="M0 98 Q200 70 420 92 T820 88 T1200 84 V120 H0Z"/>
-            <g class="lunar-plantas">
-                <path d="M150 96V70M150 82c-12 0-20-8-20-20 12 0 20 8 20 20zM150 76c10-1 17-8 17-19-10 1-17 8-17 19z"/>
-                <path d="M520 92V60M520 74c-14 0-24-9-24-23 14 0 24 9 24 23zM520 68c12-1 20-9 20-22-12 1-20 9-20 22z"/>
-                <path d="M890 90V66M890 78c-10 0-17-7-17-17 10 0 17 7 17 17zM890 72c9-1 15-7 15-16-9 1-15 7-15 16z"/>
-                <path d="M1080 88V70M1080 80c-8 0-13-6-13-13 8 0 13 6 13 13z"/>
-            </g>
+    <header class="lunar-banda">
+        <svg class="lunar-banda-hojas" viewBox="0 0 180 120" aria-hidden="true" focusable="false">
+            <path d="M8 112C4 60 40 24 92 18 94 70 62 108 8 112Z"/><path d="M96 118C92 84 122 52 172 46 172 88 142 116 96 118Z"/>
         </svg>
+        <span class="lunar-medallon" aria-hidden="true">
+            <svg class="lunar-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle class="lunar-disco" cx="12" cy="12" r="10"/>
+                <path class="lunar-luz" th:attr="d=${leyenda[estadoHoy.fase().ordinal()].trazo()}"/>
+                <use class="lunar-crater" href="#lunar-crateres" transform="translate(.889 .889) scale(.1111)"/>
+            </svg>
+        </span>
+        <div class="lunar-banda-texto">
+            <h1>Calendario lunar</h1>
+            <p>Mira en qué fase está la luna cada día y qué labores asocia la tradición a cada periodo.</p>
+        </div>
+        <div class="lunar-proxima">
+            <svg class="lunar-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle class="lunar-disco" cx="12" cy="12" r="10"/>
+                <path class="lunar-luz" th:attr="d=${leyenda[4].trazo()}"/>
+                <use class="lunar-crater" href="#lunar-crateres" transform="translate(.889 .889) scale(.1111)"/>
+            </svg>
+            <p><span class="lunar-proxima-rotulo">Próxima luna llena</span>
+                <strong th:text="${fechaLlena}">24 de diciembre</strong>
+                <span th:text="${faltaLlena}">faltan 8 días</span></p>
+        </div>
     </header>
 
+    <div class="lunar-noche">
+        <div class="lunar-ahora">
+            <svg class="lunar-dibujo" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                <circle class="lunar-disco" cx="100" cy="100" r="90"/>
+                <path class="lunar-luz" th:attr="d=${trazoHoy}"/>
+                <use class="lunar-crater" href="#lunar-crateres"/>
+            </svg>
+            <div class="lunar-ahora-texto">
+                <h2><span th:text="${estadoHoy.fase().nombre()}">Luna creciente</span>
+                    <small th:if="${shuar['luna'] != null}" th:with="t=${shuar['luna']}">· <span class="lunar-shuar" lang="jiv" th:text="${t.shuar()}">nantu</span>
+                        (<span th:text="${t.espanol()}">luna</span>, en shuar)</small></h2>
+                <p class="lunar-ahora-resumen" th:text="${resumenHoy}">49 % iluminada · periodo creciente</p>
+                <div class="lunar-labor-hoy" th:if="${laborHoy != null}"><svg class="lunar-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lunar-i-brote"/></svg>
+                    <p><strong>Labor tradicional de hoy:</strong>
+                        <span th:text="${#strings.unCapitalize(laborHoy.texto())}">sembrar, para que germinen las semillas.</span><sup
+                            th:text="${labores.fuentes().indexOf(laborHoy.fuente()) + 1}"
+                            th:attr="aria-label=${'Fuente ' + (labores.fuentes().indexOf(laborHoy.fuente()) + 1)}">2</sup>
+                        <span class="lunar-registra" th:if="${laborHoy.tieneActividad()}">Se registra como <strong th:text="${laborHoy.actividad().etiqueta()}">Siembra</strong></span></p>
+                </div>
+            </div>
+            <!-- Solo el gestor registra actividades; a una visita se le pide iniciar sesión. -->
+            <a class="lunar-boton" th:href="@{/gestor/actividades/nueva}"
+               th:if="${laborHoy != null and laborHoy.tieneActividad() and (usuarioActual == null or usuarioActual.rol.name() == 'GESTOR_HUERTO')}"><svg class="lunar-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lunar-i-calendario"/></svg>
+                <span th:text="${'Registrar ' + #strings.unCapitalize(laborHoy.actividad().etiqueta())}">Registrar siembra</span></a>
+        </div>
+
+        <!-- Las ocho fases del ciclo en curso. js/fases-lunares.js también las usa para nombrar la fase del deslizador. -->
+        <ul class="lunar-fases" id="lunar-fases" aria-label="Fases del ciclo lunar en curso">
+            <li th:each="c : ${ciclo}" th:with="f=${c.fase()}" th:classappend="${c.hoy() ? 'es-hoy' : ''}"
+                th:attr="data-fase=${f.name()}, data-periodo=${f.periodo().name()}, aria-current=${c.hoy() ? 'date' : null}">
+                <span class="lunar-marca-hoy" th:if="${c.hoy()}" aria-hidden="true">Hoy</span>
+                <svg class="lunar-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle class="lunar-disco" cx="12" cy="12" r="10"/>
+                    <path class="lunar-luz" th:attr="d=${leyenda[f.ordinal()].trazo()}"/>
+                    <use class="lunar-crater" href="#lunar-crateres" transform="translate(.889 .889) scale(.1111)"/>
+                </svg>
+                <span class="lunar-leyenda-nombre" th:text="${f.nombre()}">Luna nueva</span>
+                <span class="lunar-fases-fecha" th:text="${c.fechaTexto()}">9 dic</span>
+            </li>
+        </ul>
+        <div class="lunar-periodos" aria-hidden="true">
+            <span data-periodo="NUEVA">Nueva</span><span data-periodo="CRECIENTE">Creciente</span><span data-periodo="LLENA">Llena</span><span data-periodo="MENGUANTE">Menguante</span>
+        </div>
+    </div>
+
     <div class="lunar-diseno">
-        <div class="lunar-calendario-caja">
+        <div class="lunar-tarjeta lunar-mes-caja">
             <nav class="lunar-navegacion" aria-label="Cambiar de mes">
                 <a class="btn btn-outline-huerto lunar-flecha" th:if="${calendario.anterior() != null}"
                    th:href="@{/fases-lunares(mes=${calendario.anterior()})}"
@@ -94,7 +110,6 @@
                 <a class="btn btn-outline-huerto lunar-flecha" th:if="${calendario.siguiente() != null}"
                    th:href="@{/fases-lunares(mes=${calendario.siguiente()})}"
                    th:attr="aria-label='Mes siguiente'" rel="next"><span aria-hidden="true">&#8250;</span></a>
-                <a class="btn btn-sm btn-link lunar-hoy" th:href="@{/fases-lunares}">Ir a hoy</a>
             </nav>
 
             <p class="visually-hidden" id="lunar-ayuda">Usa las flechas para moverte entre los días y Enter para abrir el detalle.</p>
@@ -105,8 +120,8 @@
                 <tbody>
                 <tr th:each="semana : ${calendario.semanas()}">
                     <td th:each="d : ${semana}"
-                        th:classappend="${d.delMes() ? '' : 'lunar-fuera'}"
                         th:attr="aria-selected=${d.delMes() ? (d.estado().fecha() == detalle.fecha()) : null}">
+                        <span class="lunar-fuera" th:unless="${d.delMes()}" aria-hidden="true" th:text="${d.estado().fecha().dayOfMonth}">30</span>
                         <a th:if="${d.delMes()}" class="lunar-dia"
                            th:classappend="${(d.hoy() ? ' es-hoy' : '') + (d.estado().fase().principal() ? ' es-principal' : '')}"
                            th:href="@{/fases-lunares(mes=${calendario.mes()}, dia=${d.estado().fecha()})}"
@@ -115,139 +130,113 @@
                                     aria-current=${d.hoy() ? 'date' : null},
                                     data-fecha=${d.estado().fecha()},
                                     data-fecha-texto=${d.fechaTexto()},
+                                    data-proxima=${d.proxima()},
                                     data-fraccion=${#numbers.formatDecimal(d.estado().fraccion(), 1, 5, 'POINT')},
                                     data-fase=${d.estado().fase().name()}">
                             <span class="lunar-numero" th:text="${d.estado().fecha().dayOfMonth}">1</span>
                             <svg class="lunar-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                 <circle class="lunar-disco" cx="12" cy="12" r="10"/>
                                 <path class="lunar-luz" th:attr="d=${d.trazo()}"/>
+                                <use class="lunar-crater" href="#lunar-crateres" transform="translate(.889 .889) scale(.1111)"/>
                             </svg>
-                            <span class="lunar-nombre" th:text="${d.estado().fase().nombre()}">Luna nueva</span>
+                            <span class="lunar-nombre" th:if="${d.hoy() or d.estado().fase().principal()}"
+                                  th:text="${d.hoy() ? 'Hoy' : d.estado().fase().nombreCorto()}">Nueva</span>
                         </a>
                     </td>
                 </tr>
                 </tbody>
             </table>
 
-            <div class="lunar-exportar">
-                <a class="btn btn-sm btn-outline-huerto" download
+            <div class="lunar-pie">
+                <span class="lunar-clave"><i class="lunar-clave-hoy"></i> Hoy</span>
+                <span class="lunar-clave"><i class="lunar-clave-principal"></i> Fase principal</span>
+                <a class="lunar-enlace" th:unless="${calendario.mes() == mesHoy}" th:href="@{/fases-lunares}">Ir a hoy</a>
+                <a class="lunar-enlace lunar-descarga" title="Descarga las lunas nuevas y llenas del mes para el calendario de tu celular o correo"
                    th:href="@{/fases-lunares(mes=${calendario.mes()}, formato='ics')}"
-                   th:attr="download=${'fases-lunares-' + calendario.mes() + '.ics'}">Agregar al calendario</a>
-                <small>Lunas nuevas y llenas de <span th:text="${calendario.titulo()}">Diciembre 2026</span>
-                    (<span th:each="e, it : ${principalesMes}"><span th:text="${e.fase().nombre() + ' ' + e.fecha().dayOfMonth}">Luna nueva 9</span><span th:unless="${it.last}">, </span></span>),
-                    para el calendario de tu celular o de tu correo.</small>
+                   th:attr="download=${'fases-lunares-' + calendario.mes() + '.ics'}"><svg class="lunar-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lunar-i-descargar"/></svg> Agregar a mi calendario</a>
             </div>
-
-            <!-- Leyenda de las ocho fases. js/fases-lunares.js también la usa para nombrar la fase del deslizador. -->
-            <ul class="lunar-leyenda" id="lunar-fases" aria-label="Fases del ciclo lunar">
-                <li th:each="l : ${leyenda}" th:with="f=${l.fase()}"
-                    th:attr="data-fase=${f.name()}, data-periodo=${f.periodo().name()}, data-periodo-nombre=${f.periodo().nombre()}">
-                    <svg class="lunar-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <circle class="lunar-disco" cx="12" cy="12" r="10"/>
-                        <path class="lunar-luz" th:attr="d=${l.trazo()}"/>
-                    </svg>
-                    <span class="lunar-leyenda-nombre" th:text="${f.nombre()}">Luna nueva</span>
-                </li>
-            </ul>
-            <p class="small text-muted mt-2 mb-0">Calculado en la aplicación con el ciclo lunar medio y la hora de Ecuador.
-                Puede diferir hasta un día de un almanaque astronómico.</p>
+            <p class="lunar-nota">Calculado con el ciclo lunar medio y la hora de Ecuador. Puede diferir hasta un día de un almanaque astronómico.</p>
         </div>
 
-        <aside class="lunar-panel" id="lunar-panel" aria-labelledby="lunar-panel-titulo"
-               th:attr="data-fecha=${detalle.fecha()}, data-fraccion=${#numbers.formatDecimal(detalle.fraccion(), 1, 5, 'POINT')},
-                        data-fecha-texto=${fechaDetalle}, data-fase=${detalle.fase().name()}"
-               th:style="|--brillo: ${#numbers.formatDecimal(detalle.iluminacion(), 1, 2, 'POINT')}; --avance: ${#numbers.formatDecimal(detalle.fraccion() * 100, 1, 1, 'POINT')}; --ilum: ${detalle.porcentajeIluminado()}%|">
-            <div class="lunar-noche">
-                <div class="lunar-cielo" aria-hidden="true">
-                    <span class="lunar-estrella" th:each="i : ${#numbers.sequence(1, 14)}"
-                          th:style="|--x: ${(i * 41 + 5) % 100}%; --y: ${(i * 29 + 3) % 90}%; --t: ${2 + (i * 5) % 4}s; --r: ${(i * 3) % 5 / 2.0}s; --s: ${1 + (i % 2)}px|"></span>
-                </div>
-                <p class="lunar-ceja mb-1" id="lunar-panel-ceja">Día elegido</p>
-                <h2 class="h4 mb-2 lunar-panel-titulo" id="lunar-panel-titulo" th:text="${fechaDetalle}">24 de diciembre de 2026</h2>
-
-                <svg class="lunar-dibujo lunar-dibujo-panel" viewBox="-10 -10 220 220" role="img" aria-labelledby="lunar-dibujo-texto" focusable="false">
-                    <title id="lunar-dibujo-texto" th:text="${'Dibujo de la luna: ' + detalle.fase().nombre()}">Dibujo de la luna</title>
-                    <circle class="lunar-anillo" cx="100" cy="100" r="104" pathLength="100"/>
-                    <circle class="lunar-progreso" cx="100" cy="100" r="104" pathLength="100"/>
-                    <g clip-path="url(#lunar-recorte)">
-                        <circle class="lunar-disco-grande" cx="100" cy="100" r="90"/>
-                        <path class="lunar-luz-grande" id="lunar-luz" filter="url(#lunar-suave)" th:attr="d=${trazoDetalle}"/>
-                        <use class="lunar-crater" href="#lunar-crateres"/>
-                    </g>
-                    <circle class="lunar-contorno" cx="100" cy="100" r="90"/>
-                </svg>
-
-                <div aria-live="polite" class="lunar-resumen">
-                    <p class="lunar-fase" id="lunar-fase" th:text="${detalle.fase().nombre()}">Luna llena</p>
+        <div class="lunar-tarjeta lunar-detalle" id="lunar-panel" role="region" aria-labelledby="lunar-panel-titulo"
+             th:attr="data-fecha=${detalle.fecha()}, data-fraccion=${#numbers.formatDecimal(detalle.fraccion(), 1, 5, 'POINT')},
+                      data-fecha-texto=${fechaDetalle}, data-proxima=${proximaDetalle}, data-fase=${detalle.fase().name()}">
+            <svg class="lunar-dibujo" viewBox="0 0 200 200" role="img" aria-labelledby="lunar-dibujo-texto" focusable="false">
+                <title id="lunar-dibujo-texto" th:text="${'Dibujo de la luna: ' + detalle.fase().nombre()}">Dibujo de la luna</title>
+                <circle class="lunar-disco" cx="100" cy="100" r="90"/>
+                <path class="lunar-luz" id="lunar-luz" th:attr="d=${trazoDetalle}"/>
+                <use class="lunar-crater" href="#lunar-crateres"/>
+            </svg>
+            <div class="lunar-detalle-cuerpo">
+                <div aria-live="polite">
+                    <h2 id="lunar-panel-titulo"><span id="lunar-panel-fecha" th:text="${fechaDetalle}">Jueves 24 de diciembre</span> ·
+                        <span id="lunar-fase" th:text="${detalle.fase().nombre()}">Luna llena</span></h2>
                     <dl class="lunar-datos">
-                        <div><dt>Iluminación</dt><dd><span id="lunar-iluminacion" th:text="${detalle.porcentajeIluminado()}">99</span> %</dd></div>
-                        <div><dt>Edad lunar</dt><dd><span id="lunar-edad" th:text="${#numbers.formatDecimal(detalle.edadDias(), 1, 1, 'COMMA')}">14,8</span> días</dd></div>
+                        <div><dt>Iluminada</dt><dd><span id="lunar-iluminacion" th:text="${detalle.porcentajeIluminado()}">99</span> %</dd></div>
+                        <div><dt>Edad de la luna</dt><dd><span id="lunar-edad" th:text="${#numbers.formatDecimal(detalle.edadDias(), 1, 1, 'COMMA')}">14,8</span> días</dd></div>
+                        <div class="lunar-dato-texto"><dt>Próxima fase</dt><dd id="lunar-proxima" th:text="${proximaDetalle}">Cuarto menguante, 31 de diciembre</dd></div>
                     </dl>
-                    <div class="lunar-medidor" aria-hidden="true"><span class="lunar-medidor-barra"></span></div>
                 </div>
+                <div class="lunar-recorrido">
+                    <label for="lunar-deslizador">Recorrer el ciclo lunar</label>
+                    <input type="range" class="lunar-barra" id="lunar-deslizador" min="0" max="1000" step="5"
+                           th:value="${#numbers.formatInteger(detalle.fraccion() * 1000, 1)}"
+                           th:attr="aria-valuetext=${detalle.fase().nombre() + ', ' + detalle.porcentajeIluminado() + ' % iluminada'}">
+                    <button type="button" class="lunar-boton-claro" id="lunar-reproducir" aria-pressed="false" hidden><svg class="lunar-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lunar-i-reproducir"/></svg> <span>Reproducir ciclo</span></button>
+                </div>
+                <p class="lunar-ayuda-ciclo">Toca otro día del calendario o mueve la barra para ver su fase.
+                    <button type="button" class="lunar-enlace" id="lunar-volver" hidden>Volver al día elegido</button></p>
             </div>
+        </div>
 
-            <div class="lunar-ciclo">
-                <label class="form-label fw-semibold" for="lunar-deslizador">Recorrer el ciclo lunar</label>
-                <input type="range" class="form-range lunar-rango" id="lunar-deslizador" min="0" max="1000" step="5"
-                       th:value="${#numbers.formatInteger(detalle.fraccion() * 1000, 1)}"
-                       th:attr="aria-valuetext=${detalle.fase().nombre() + ', ' + detalle.porcentajeIluminado() + ' % iluminada'}">
-                <div class="lunar-marcas" aria-hidden="true">
-                    <span>Nueva</span><span>Cuarto creciente</span><span>Llena</span><span>Cuarto menguante</span><span>Nueva</span>
-                </div>
-                <div class="lunar-ciclo-acciones">
-                    <button type="button" class="btn btn-sm btn-outline-huerto lunar-reproducir" id="lunar-reproducir" aria-pressed="false" hidden>Reproducir ciclo</button>
-                    <button type="button" class="btn btn-sm btn-link" id="lunar-volver" hidden>Volver al día elegido</button>
-                </div>
-            </div>
-
-            <div class="lunar-labores">
-                <h3 class="h6">Labores tradicionales · <span id="lunar-periodo" th:text="${detalle.fase().periodo().nombre()}">Luna llena</span></h3>
-                <p class="lunar-aviso" role="note"><strong>Saber tradicional.</strong> <span th:text="${labores.aviso()}">No es una recomendación comprobada.</span></p>
-                <div th:each="l : ${labores.todas()}" class="lunar-labores-periodo"
-                     th:attr="data-periodo=${l.periodo().name()}" th:hidden="${l.periodo() != detalle.fase().periodo()}">
-                    <th:block th:if="${l.tieneFuente()}">
-                        <ul class="lunar-lista-labores mb-2">
-                            <li th:each="labor : ${l.labores()}">
-                                <span class="lunar-labor-texto" th:text="${labor.texto()}">Labor</span>
-                                <span class="lunar-labor-actividad" th:if="${labor.tieneActividad()}">Se registra como
-                                    <strong th:text="${labor.actividad().etiqueta()}">Siembra</strong></span>
-                                <sup class="lunar-labor-ref" th:text="${l.fuentes().indexOf(labor.fuente()) + 1}"
-                                     th:attr="aria-label=${'Fuente ' + (l.fuentes().indexOf(labor.fuente()) + 1)}">1</sup>
-                            </li>
-                        </ul>
-                        <ol class="lunar-fuente lunar-fuentes">
-                            <li th:each="f : ${l.fuentes()}"><cite th:text="${f}">Fuente</cite></li>
-                        </ol>
-                        <p class="lunar-pendiente" th:unless="${l.acordado()}">Texto en revisión por el equipo.</p>
-                    </th:block>
-                    <p class="text-muted mb-0" th:unless="${l.tieneFuente()}">Todavía no hay labores registradas con su fuente para este periodo.</p>
+        <aside class="lunar-tarjeta lunar-labores" aria-labelledby="lunar-labores-titulo">
+            <h2 id="lunar-labores-titulo">Labores tradicionales por periodo</h2>
+            <p class="lunar-revision" th:unless="${labores.acordadas()}"><svg class="lunar-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lunar-i-reloj"/></svg> Texto en revisión por el equipo</p>
+            <p class="lunar-aviso" role="note"><svg class="lunar-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lunar-i-info"/></svg> <span th:text="${labores.aviso()}">No es una recomendación comprobada.</span></p>
+            <div th:each="l : ${labores.todas()}" class="lunar-labores-periodo"
+                 th:with="esHoy=${l.periodo() == estadoHoy.fase().periodo()}"
+                 th:classappend="${(esHoy ? 'es-hoy' : '') + (l.periodo() == detalle.fase().periodo() ? ' es-elegido' : '')}"
+                 th:attr="data-periodo=${l.periodo().name()}">
+                <span class="lunar-labores-luna" aria-hidden="true">
+                    <svg class="lunar-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle class="lunar-disco" cx="12" cy="12" r="10"/>
+                        <path class="lunar-luz" th:attr="d=${leyenda[l.periodo().ordinal() * 2].trazo()}"/>
+                        <use class="lunar-crater" href="#lunar-crateres" transform="translate(.889 .889) scale(.1111)"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3><span th:text="${#strings.capitalize(#strings.toLowerCase(l.periodo().name()))}">Nueva</span>
+                        <span class="lunar-marca-hoy" th:if="${esHoy}">Hoy</span><span class="lunar-marca-elegido">Día elegido</span></h3>
+                    <ul th:if="${l.tieneFuente()}">
+                        <li th:each="labor : ${l.labores()}" th:with="n=${labores.fuentes().indexOf(labor.fuente()) + 1}">
+                            <span th:text="${labor.texto()}">Labor</span><sup th:text="${n}" th:attr="aria-label=${'Fuente ' + n}">1</sup>
+                            <span class="lunar-registra" th:if="${labor.tieneActividad()}"><svg class="lunar-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lunar-i-calendario"/></svg> Se registra como <strong th:text="${labor.actividad().etiqueta()}">Siembra</strong></span>
+                        </li>
+                    </ul>
+                    <p class="lunar-nota" th:unless="${l.tieneFuente()}">Todavía no hay labores registradas con su fuente para este periodo.</p>
                 </div>
             </div>
+            <details class="lunar-fuentes" open>
+                <summary>Fuentes</summary>
+                <ol><li th:each="f : ${labores.fuentes()}"><cite th:text="${f}">Fuente</cite></li></ol>
+            </details>
         </aside>
     </div>
 
-    <div class="lunar-vocabulario" role="region" aria-labelledby="lunar-voc-titulo" th:unless="${vocabulario.todos().isEmpty()}">
-        <div class="lunar-voc-cabecera">
-            <p class="lunar-ceja mb-1">Aprende con la luna</p>
-            <h2 class="h4" id="lunar-voc-titulo">Palabras shuar del cielo y del huerto</h2>
-            <p class="text-muted mb-0">Estas palabras del Diccionario ilustrado shuar acompañan al calendario. Al lado de
-                cada una está la página del diccionario donde aparece.</p>
-        </div>
-        <ul class="lunar-voc-lista">
-            <li class="lunar-voc" th:each="t : ${vocabulario.todos()}" th:attr="data-categoria=${t.categoria()}">
-                <svg class="lunar-voc-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <use th:attr="href=${'#lunar-simbolo-' + t.clave()}"/>
-                </svg>
-                <span class="lunar-voc-es" th:text="${t.espanol()}">luna</span>
-                <span class="lunar-voc-shuar" lang="jiv" th:text="${t.shuar()}">nantu</span>
-                <span class="lunar-voc-pagina">Diccionario, p. <span th:text="${t.pagina()}">71</span></span>
+    <div class="lunar-tarjeta lunar-palabras" role="region" aria-labelledby="lunar-voc-titulo" th:unless="${vocabulario.todos().isEmpty()}">
+        <h2 id="lunar-voc-titulo">Palabras shuar del cielo y del huerto</h2>
+        <p>Estas palabras del Diccionario ilustrado shuar acompañan al calendario. Al lado de cada una va la página del diccionario.</p>
+        <ul>
+            <li th:each="t : ${vocabulario.todos()}">
+                <strong lang="jiv" th:text="${t.shuar()}">nantu</strong>
+                <span th:text="${t.espanol()}">luna</span>
+                <small>pág. <span th:text="${t.pagina()}">71</span></small>
             </li>
         </ul>
-        <p class="lunar-fuente mb-0"><span>Fuente:</span> <cite th:text="${vocabulario.fuente()}">Diccionario ilustrado shuar</cite>
-            <a th:if="${!vocabulario.enlace().isEmpty()}" th:href="${vocabulario.enlace()}" rel="noopener">Ver el diccionario (PDF)</a></p>
+        <p class="lunar-nota">Fuente: <cite th:text="${vocabulario.fuente()}">Diccionario ilustrado shuar</cite>
+            <a class="lunar-enlace" th:if="${!vocabulario.enlace().isEmpty()}" th:href="${vocabulario.enlace()}" rel="noopener">Ver el diccionario (PDF)</a></p>
     </div>
-    <script th:src="@{/js/fases-lunares.js(v='20261212b')}" defer></script>
+    <script th:src="@{/js/fases-lunares.js(v='20261216c')}" defer></script>
 </section>
 </body>
 </html>
