@@ -13,12 +13,11 @@
     var dias = Array.prototype.slice.call(raiz.querySelectorAll('a.lunar-dia'));
     var luz = document.getElementById('lunar-luz');
     var tituloDibujo = document.getElementById('lunar-dibujo-texto');
-    var titulo = document.getElementById('lunar-panel-titulo');
-    var ceja = document.getElementById('lunar-panel-ceja');
+    var titulo = document.getElementById('lunar-panel-fecha');
+    var proxima = document.getElementById('lunar-proxima');
     var fase = document.getElementById('lunar-fase');
     var iluminacion = document.getElementById('lunar-iluminacion');
     var edad = document.getElementById('lunar-edad');
-    var periodo = document.getElementById('lunar-periodo');
     var deslizador = document.getElementById('lunar-deslizador');
     var reproducir = document.getElementById('lunar-reproducir');
     var volver = document.getElementById('lunar-volver');
@@ -28,7 +27,8 @@
     var formatoFecha = new Intl.DateTimeFormat('es-EC', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
     var elegido = { fecha: panel.getAttribute('data-fecha'), fraccion: parseFloat(panel.getAttribute('data-fraccion')),
-        fechaTexto: panel.getAttribute('data-fecha-texto'), fase: panel.getAttribute('data-fase') };
+        fechaTexto: panel.getAttribute('data-fecha-texto'),
+        proxima: panel.getAttribute('data-proxima'), fase: panel.getAttribute('data-fase') };
     var fraccionVisible = elegido.fraccion;
     var animacion = null;
     var reproduccion = null;
@@ -38,6 +38,13 @@
     function faseCercana(f) { return fases[Math.floor(normalizar(f) * 8 + 0.5) % 8]; }
     function faseDe(clave) { return fases.filter(function (li) { return li.getAttribute('data-fase') === clave; })[0]; }
     function nombre(li) { return li.querySelector('.lunar-leyenda-nombre').textContent; }
+
+    // Al recorrer el ciclo, la próxima fase principal se da en días porque la fecha es aproximada.
+    function proximaPrincipal(f) {
+        var cuarto = Math.floor(normalizar(f) * 4) + 1;
+        var dias = Math.max(1, Math.round((cuarto / 4 - normalizar(f)) * CICLO));
+        return nombre(fases[(cuarto % 4) * 2]) + ', en ' + dias + (dias === 1 ? ' día' : ' días');
+    }
 
     // Igual que DibujoLuna.trazoIluminado: borde de medio círculo y terminador de media elipse.
     function trazo(fraccion, c, r) {
@@ -51,12 +58,9 @@
             + ' A' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + sombraSweep + ' ' + c + ' ' + (c - r) + ' Z';
     }
 
-    // Además del trazo, el brillo de la luna y el anillo del ciclo se mueven con variables CSS del panel.
     function dibujar(f) {
         fraccionVisible = normalizar(f);
         luz.setAttribute('d', trazo(fraccionVisible, 100, 90));
-        panel.style.setProperty('--brillo', iluminado(fraccionVisible).toFixed(2));
-        panel.style.setProperty('--avance', (fraccionVisible * 100).toFixed(1));
     }
 
     function mostrarTexto(f, liFase) {
@@ -68,13 +72,11 @@
             fase.classList.add('cambia');
         }
         fase.textContent = nombre(liFase);
-        panel.style.setProperty('--ilum', porcentaje + '%');
         tituloDibujo.textContent = 'Dibujo de la luna: ' + nombre(liFase);
         iluminacion.textContent = porcentaje;
         edad.textContent = (normalizar(f) * CICLO).toFixed(1).replace('.', ',');
-        periodo.textContent = liFase.getAttribute('data-periodo-nombre');
         var clave = liFase.getAttribute('data-periodo');
-        bloquesLabores.forEach(function (bloque) { bloque.hidden = bloque.getAttribute('data-periodo') !== clave; });
+        bloquesLabores.forEach(function (bloque) { bloque.classList.toggle('es-elegido', bloque.getAttribute('data-periodo') === clave); });
         deslizador.value = Math.round(normalizar(f) * 1000);
         deslizador.setAttribute('aria-valuetext', nombre(liFase) + ', ' + porcentaje + ' % iluminada');
     }
@@ -106,8 +108,9 @@
             d.tabIndex = este ? 0 : -1;
         });
         elegido = { fecha: enlace.getAttribute('data-fecha'), fraccion: parseFloat(enlace.getAttribute('data-fraccion')),
-            fechaTexto: enlace.getAttribute('data-fecha-texto'), fase: enlace.getAttribute('data-fase') };
-        ceja.textContent = 'Día elegido';
+            fechaTexto: enlace.getAttribute('data-fecha-texto'),
+            proxima: enlace.getAttribute('data-proxima'), fase: enlace.getAttribute('data-fase') };
+        proxima.textContent = elegido.proxima;
         titulo.textContent = elegido.fechaTexto;
         volver.hidden = true;
         mostrarTexto(elegido.fraccion, faseDe(elegido.fase));
@@ -128,7 +131,7 @@
         var fecha = new Date(elegido.fecha + 'T00:00:00Z');
         fecha.setUTCDate(fecha.getUTCDate() + desplazamiento);
         var alejado = desplazamiento !== 0;
-        ceja.textContent = alejado ? 'Recorriendo el ciclo' : 'Día elegido';
+        proxima.textContent = alejado ? proximaPrincipal(f) : elegido.proxima;
         titulo.textContent = alejado ? 'Cerca del ' + formatoFecha.format(fecha) : elegido.fechaTexto;
         volver.hidden = !alejado;
     }
@@ -141,7 +144,7 @@
 
     volver.addEventListener('click', function () {
         detenerReproduccion();
-        ceja.textContent = 'Día elegido';
+        proxima.textContent = elegido.proxima;
         titulo.textContent = elegido.fechaTexto;
         volver.hidden = true;
         mostrarTexto(elegido.fraccion, faseDe(elegido.fase));
@@ -154,12 +157,12 @@
         window.clearInterval(reproduccion);
         reproduccion = null;
         reproducir.setAttribute('aria-pressed', 'false');
-        reproducir.textContent = 'Reproducir ciclo';
+        reproducir.querySelector('span').textContent = 'Reproducir ciclo';
     }
     reproducir.addEventListener('click', function () {
         if (reproduccion !== null) { detenerReproduccion(); return; }
         reproducir.setAttribute('aria-pressed', 'true');
-        reproducir.textContent = 'Pausar';
+        reproducir.querySelector('span').textContent = 'Pausar';
         reproduccion = window.setInterval(function () { alDeslizar(fraccionVisible + 0.004); }, 40);
     });
     function ajustarMovimiento() {

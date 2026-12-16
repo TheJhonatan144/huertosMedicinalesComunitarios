@@ -56,21 +56,25 @@ public class FasesLunaresController {
         if (elegido != null && !YearMonth.from(elegido).equals(calendario.mes())) elegido = null;
         EstadoLunar detalle = servicio.detalle(elegido, calendario.mes());
         model.addAttribute("calendario", calendario);
+        model.addAttribute("mesHoy", YearMonth.from(calendario.hoy()));
         model.addAttribute("detalle", detalle);
         model.addAttribute("diaElegido", elegido);
-        model.addAttribute("fechaDetalle", FasesLunaresServicio.fechaLarga(detalle.fecha()));
+        model.addAttribute("fechaDetalle", FasesLunaresServicio.fechaConDia(detalle.fecha()));
         model.addAttribute("trazoDetalle", DibujoLuna.trazoIluminado(detalle.fraccion(), 100, 90));
-        model.addAttribute("laboresDetalle", servicio.labores().de(detalle.fase().periodo()));
+        model.addAttribute("proximaDetalle", servicio.textoProximaPrincipal(detalle.fecha()));
         model.addAttribute("labores", servicio.labores());
         model.addAttribute("cicloDias", CalculadoraLunar.CICLO_DIAS);
         model.addAttribute("leyenda", LEYENDA);
         EstadoLunar hoy = servicio.estadoDeHoy();
         model.addAttribute("estadoHoy", hoy);
-        model.addAttribute("fechaHoy", FasesLunaresServicio.fechaLarga(hoy.fecha()));
+        model.addAttribute("resumenHoy", servicio.resumenDeHoy());
+        model.addAttribute("laborHoy", servicio.laborDeHoy());
+        model.addAttribute("ciclo", servicio.cicloDeHoy());
+        model.addAttribute("fechaLlena", FasesLunaresServicio.diaYMes(servicio.proximaLlena().fecha()));
+        model.addAttribute("faltaLlena", servicio.faltaParaLlena());
         model.addAttribute("trazoHoy", DibujoLuna.trazoIluminado(hoy.fraccion(), 100, 90));
         model.addAttribute("shuar", servicio.vocabulario().porClave());
         model.addAttribute("vocabulario", servicio.vocabulario());
-        model.addAttribute("principalesMes", servicio.lunasNuevasYLlenas(calendario.mes()));
         return "publico/fases-lunares";
     }
 
