@@ -84,6 +84,18 @@ public class HuertoServicio {
         cerramientos.sincronizar(huertoDeGestor(gestorUsuarioId).getId(), form.getGruposCerramiento());
     }
 
+    /** Cambia solo los espacios de cultivo y las cercas; el primer diseño elegido es el principal. */
+    @Transactional
+    public void actualizarTipo(Long gestorUsuarioId, List<String> disenos, List<String> cercas) {
+        comunidades.exigirComunidadOperativa(comunidades.gestorDe(gestorUsuarioId).getComunidadId());
+        Huerto huerto = huertoDeGestor(gestorUsuarioId);
+        if (huerto.getAreaM2() == null)
+            throw new ec.edu.epn.huertos.compartido.dominio.ReglaNegocioException("Primero registra el área en «Datos del huerto».");
+        espacios.sincronizar(huerto.getId(), huerto.getAreaM2(), disenos);
+        cerramientos.sincronizar(huerto.getId(), cercas);
+        if (!disenos.contains(huerto.getDiseno())) huerto.cambiarDiseno(disenos.get(0));
+    }
+
     /**
      * Huerto del gestor exigiendo que su comunidad esté operativa (no archivada ni con eliminación pendiente).
      * Para módulos que modifican datos del huerto sin acceder a ComunidadServicio (p. ej., bodega).

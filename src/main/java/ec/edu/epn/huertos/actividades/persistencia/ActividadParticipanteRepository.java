@@ -24,4 +24,10 @@ public interface ActividadParticipanteRepository extends JpaRepository<Actividad
 
     @Query("select p.actividadId from ActividadParticipante p where p.integranteId = :integranteId")
     List<Long> actividadesDeIntegrante(@Param("integranteId") Long integranteId);
+
+    /** Actividades en las que participó el integrante y que están en el estado indicado. */
+    @Query("select count(p) from ActividadParticipante p join ec.edu.epn.huertos.actividades.dominio.Actividad a"
+            + " on a.id = p.actividadId where p.integranteId = :integranteId and a.estado = :estado")
+    long contarPorEstado(@Param("integranteId") Long integranteId,
+                         @Param("estado") ec.edu.epn.huertos.evidencias.dominio.EstadoRevision estado);
 }

@@ -69,6 +69,23 @@ class SeguridadWebIT extends PruebaIntegracion {
                                                 "Selecciona tu género.")));
     }
 
+    @Test
+    void lasPaginasDeErrorNoMuestranElTextoEnIngles() throws Exception {
+        for (var caso : java.util.Map.of(403, "Acceso denegado", 404, "No encontramos lo que buscas").entrySet()) {
+            mvc.perform(
+                            get("/error")
+                                    .accept(org.springframework.http.MediaType.TEXT_HTML)
+                                    .requestAttr(jakarta.servlet.RequestDispatcher.ERROR_STATUS_CODE, caso.getKey()))
+                    .andExpect(status().is(caso.getKey()))
+                    .andExpect(content().string(org.hamcrest.Matchers.containsString(caso.getValue())))
+                    .andExpect(
+                            content()
+                                    .string(
+                                            org.hamcrest.Matchers.not(
+                                                    org.hamcrest.Matchers.containsString("alert-danger"))));
+        }
+    }
+
     private RequestPostProcessor como(Usuario u) {
         return user(new UsuarioAutenticado(u));
     }

@@ -28,7 +28,12 @@ public class HuertoCerramientoServicio {
         List<String> grupos = seleccionados == null ? List.of() : seleccionados.stream().distinct().toList();
         if (!GRUPOS.containsAll(grupos))
             throw new ReglaNegocioException("Selecciona grupos de cerramiento válidos.");
-        cerramientos.deleteByHuertoId(huertoId);
-        cerramientos.saveAll(grupos.stream().map(grupo -> new HuertoCerramiento(huertoId, grupo)).toList());
+        // Solo se borra lo que sale y se inserta lo que entra: borrar todo y reinsertar choca con la
+        // unicidad (huerto, grupo), porque las inserciones se envían a la base antes que los borrados.
+        var actuales = cerramientos.findByHuertoIdOrderByGrupoAsc(huertoId);
+        var guardados = actuales.stream().map(HuertoCerramiento::getGrupo).toList();
+        cerramientos.deleteAll(actuales.stream().filter(c -> !grupos.contains(c.getGrupo())).toList());
+        cerramientos.saveAll(grupos.stream().filter(grupo -> !guardados.contains(grupo))
+                .map(grupo -> new HuertoCerramiento(huertoId, grupo)).toList());
     }
 }

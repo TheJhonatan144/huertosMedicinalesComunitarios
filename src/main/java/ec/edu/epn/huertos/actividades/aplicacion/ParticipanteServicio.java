@@ -7,6 +7,9 @@ import ec.edu.epn.huertos.comunidades.dominio.Comunidad;
 import ec.edu.epn.huertos.comunidades.dominio.Integrante;
 import ec.edu.epn.huertos.evidencias.dominio.EstadoRevision;
 import ec.edu.epn.huertos.gamificacion.aplicacion.GamificacionServicio;
+import ec.edu.epn.huertos.gamificacion.aplicacion.InsigniaServicio;
+import ec.edu.epn.huertos.gamificacion.aplicacion.InsigniaVista;
+import ec.edu.epn.huertos.gamificacion.aplicacion.RachaServicio;
 import ec.edu.epn.huertos.gamificacion.aplicacion.ProgresoHuerto;
 import ec.edu.epn.huertos.gamificacion.aplicacion.ResumenPuntos;
 import ec.edu.epn.huertos.gamificacion.dominio.RecompensaIndividual;
@@ -27,22 +30,29 @@ public class ParticipanteServicio {
     private final ActividadParticipanteRepository participantes;
     private final RecompensaIndividualRepository individuales;
     private final GamificacionServicio gamificacion;
+    private final RachaServicio rachas;
+    private final InsigniaServicio insignias;
 
     public ParticipanteServicio(ComunidadServicio comunidades, ActividadRepository actividades,
                                 ActividadParticipanteRepository participantes,
-                                RecompensaIndividualRepository individuales, GamificacionServicio gamificacion) {
+                                RecompensaIndividualRepository individuales, GamificacionServicio gamificacion,
+                                RachaServicio rachas, InsigniaServicio insignias) {
         this.comunidades = comunidades;
         this.actividades = actividades;
         this.participantes = participantes;
         this.individuales = individuales;
         this.gamificacion = gamificacion;
+        this.rachas = rachas;
+        this.insignias = insignias;
     }
 
     public record Participacion(Long actividadId, String tipo, String fecha, EstadoRevision estado, Integer puntos) {
     }
 
     public record Panel(String comunidad, boolean activo, ResumenPuntos puntos, long puntosComunitarios,
-                        ProgresoHuerto progreso, List<Participacion> participaciones) {
+                        ProgresoHuerto progreso, List<Participacion> participaciones,
+                        Long integranteId, RachaServicio.EstadoRacha racha, List<InsigniaVista> insignias,
+                        List<InsigniaVista> insigniasComunidad) {
     }
 
     @Transactional(readOnly = true)
@@ -57,6 +67,8 @@ public class ParticipanteServicio {
                         a.getEstado(), puntosPorActividad.get(a.getId())))
                 .toList();
         return new Panel(comunidad.getNombre(), yo.isActivo(), gamificacion.resumenIndividual(yo.getId()),
-                gamificacion.puntosComunitarios(comunidad.getId()), gamificacion.progreso(comunidad.getId()), lista);
+                gamificacion.puntosComunitarios(comunidad.getId()), gamificacion.progreso(comunidad.getId()), lista,
+                yo.getId(), rachas.estado(comunidad.getId()), insignias.individuales(yo.getId()),
+                insignias.comunitarias(comunidad.getId()));
     }
 }

@@ -127,6 +127,7 @@ public class Huerto {
     public String getParroquia() { return parroquia; }
     public String getDireccion() { return direccion; }
     public BigDecimal getAreaM2() { return areaM2; }
+    public void cambiarDiseno(String diseno) { this.diseno = diseno; }
     public String getDiseno() { return diseno; }
     public String getTipoSuelo() { return tipoSuelo; }
     public String getFuenteAgua() { return fuenteAgua; }

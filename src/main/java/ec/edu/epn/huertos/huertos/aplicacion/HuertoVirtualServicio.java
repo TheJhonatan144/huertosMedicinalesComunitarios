@@ -30,16 +30,22 @@ public class HuertoVirtualServicio {
     private final HuertoRepository huertoRepository;
     private final PlantaVirtualLectura plantas;
     private final GamificacionServicio gamificacion;
+    private final EspacioHuertoServicio espacios;
+    private final HuertoCerramientoServicio cerramientos;
 
     public HuertoVirtualServicio(
             HuertoServicio huertos,
             HuertoRepository huertoRepository,
             PlantaVirtualLectura plantas,
-            GamificacionServicio gamificacion) {
+            GamificacionServicio gamificacion,
+            EspacioHuertoServicio espacios,
+            HuertoCerramientoServicio cerramientos) {
         this.huertos = huertos;
         this.huertoRepository = huertoRepository;
         this.plantas = plantas;
         this.gamificacion = gamificacion;
+        this.espacios = espacios;
+        this.cerramientos = cerramientos;
     }
 
     /**
@@ -86,6 +92,8 @@ public class HuertoVirtualServicio {
                 elegibles.size(),
                 gamificacion.progreso(huerto.getComunidadId()),
                 puedeRegistrar,
-                gamificacion.posicionEnRanking(huerto.getComunidadId()).orElse(null));
+                gamificacion.posicionEnRanking(huerto.getComunidadId()).orElse(null),
+                espacios.activos(huerto.getId()).stream().map(e -> e.getDiseno()).toList(),
+                cerramientos.grupos(huerto.getId()));
     }
 }

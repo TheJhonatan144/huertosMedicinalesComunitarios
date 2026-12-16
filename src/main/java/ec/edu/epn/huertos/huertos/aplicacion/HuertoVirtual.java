@@ -21,7 +21,23 @@ public record HuertoVirtual(
         int totalPlantas,
         ProgresoHuerto progreso,
         boolean puedeRegistrar,
-        PosicionRanking ranking) {
+        PosicionRanking ranking,
+        List<String> espacios,
+        List<String> cercas) {
+
+    /** Sin espacios ni cercas registrados. */
+    public HuertoVirtual(
+            String nombreHuerto,
+            String codigoSuelo,
+            String codigoDiseno,
+            List<PlantaVirtual> plantas,
+            int totalPlantas,
+            ProgresoHuerto progreso,
+            boolean puedeRegistrar,
+            PosicionRanking ranking) {
+        this(nombreHuerto, codigoSuelo, codigoDiseno, plantas, totalPlantas, progreso, puedeRegistrar, ranking,
+                List.of(), List.of());
+    }
 
     /** Sin datos de ranking (pruebas y vistas que no lo necesitan). */
     public HuertoVirtual(
@@ -165,6 +181,21 @@ public record HuertoVirtual(
         if (etapa.contains("semilla")) return 0;
         int p = progreso.porcentaje();
         return p >= 60 ? 3 : p >= 30 ? 2 : p >= 10 ? 1 : 0;
+    }
+
+    /** Códigos de los espacios a dibujar; el diseño principal va primero. */
+    public List<String> tipos() {
+        var lista = new java.util.LinkedHashSet<String>();
+        if (disenoRegistrado()) lista.add(normalizar(codigoDiseno));
+        espacios.stream().map(HuertoVirtual::normalizar).filter(DISENOS::containsKey).forEach(lista::add);
+        return List.copyOf(lista);
+    }
+
+    /** Nombre corto del espacio para las pestañas. */
+    public String nombreTipo(String codigo) {
+        String etiqueta = DISENOS.getOrDefault(normalizar(codigo), "Huerto");
+        String nombre = etiqueta.substring(etiqueta.indexOf('·') + 1).strip();
+        return Character.toUpperCase(nombre.charAt(0)) + nombre.substring(1);
     }
 
     /** Hay más plantas elegibles que las dibujadas («Mostrando 2 de N»). */
