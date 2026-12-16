@@ -47,6 +47,7 @@ Ejecutar primero la regresión y los casos de la rama de Eliana. Ejecutar los ca
 | GAM-05 | HU-053, RF-GAM-10, RN-GAM-04 | Aprobar riegos de tres fechas consecutivas, dos actividades del mismo día y una actividad después de un hueco. | Racha de 3, un solo día contabilizado por fecha, reinicio tras el hueco y conservación de la mejor racha. Cuenta la fecha de actividad. |
 | GAM-06 | HU-053, RN-GAM-05 | Completar siete fechas seguidas, repetir la aprobación y completar otra racha. | Se registra un único bono de 15 puntos comunitarios. |
 | GAM-07 | HU-054, RF-GAM-11, RN-GAM-05 | Cumplir individualmente primera siembra, primera cosecha y diez actividades, y en comunidad nueve misiones y racha de siete. Repetir los hitos. | Cinco insignias con estado pendiente u obtenido, aviso al ganar y un solo registro por hito. |
+| GAM-08 | HU-053, HU-054, RN-GAM-04, RN-GAM-05 | Preparar cinco riegos consecutivos aprobados. Aprobar los dos riegos de los días siguientes en transacciones concurrentes que terminan de evaluar los logros antes de confirmar. | La racha termina en siete y quedan exactamente un bono de 15 puntos y una insignia «Semana constante». |
 | USA-01 | HU-055, RNF-USA-02 | Revisar foro, ranking, calendario y gamificación en móvil y computador. Navegar con teclado. | Iconografía coherente y cada estado tiene texto visible o descripción accesible. |
 | REG-01 | Regresión V1 | Ejecutar `RecorridoPrincipalIT` y `verify` tras cada integración. | Registro, rechazo, reenvío y aprobación conservan el flujo y la recompensa se aplica una sola vez. |
 
