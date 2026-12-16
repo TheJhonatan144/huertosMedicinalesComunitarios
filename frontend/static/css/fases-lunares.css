@@ -207,15 +207,18 @@ td[aria-selected="true"] .lunar-dia.es-hoy { box-shadow: none; }
     .lunar-periodos { display: none; }
     .lunar .lunar-palabras ul { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
 }
-@media (max-width: 575px) {
-    .lunar-banda { flex-wrap: wrap; padding: 1rem; gap: .8rem; }
-    .lunar-banda::before { left: -10px; width: 70px; }
+@media (max-width: 767px) {
+    .lunar-banda { flex-wrap: wrap; }
     .lunar-banda-hojas { display: none; }
+    .lunar-banda-texto { flex: 1 1 55%; }
+    .lunar-proxima { flex: 1 1 100%; }
+}
+@media (max-width: 575px) {
+    .lunar-banda { padding: 1rem; gap: .8rem; }
+    .lunar-banda::before { left: -10px; width: 70px; }
     .lunar-medallon { padding: .5rem; }
     .lunar-medallon .lunar-icono { width: 2.3rem; height: 2.3rem; }
-    .lunar-banda-texto { flex: 1 1 55%; }
     .lunar-banda-texto p { font-size: .88rem; }
-    .lunar-proxima { flex: 1 1 100%; }
     .lunar-noche { padding: 1.1rem .8rem; }
     .lunar-ahora { gap: .9rem; }
     .lunar-ahora > .lunar-dibujo { width: 76px; height: 76px; }

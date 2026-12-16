@@ -9,7 +9,7 @@
          src/main/resources/lunar/labores-lunares.yml y las palabras shuar en lunar/vocabulario-shuar.yml, no aquí.
          No usar otra etiqueta <section> dentro: el diseño base toma todas las <section> de esta plantilla.
          Los botones propios no usan .btn ni los títulos .h5, para que el tema general no los cambie. -->
-    <link rel="stylesheet" th:href="@{/css/fases-lunares.css(v='20261216b')}">
+    <link rel="stylesheet" th:href="@{/css/fases-lunares.css(v='20261216c')}">
 
     <!-- Piezas de dibujo compartidas. -->
     <svg class="lunar-defs" aria-hidden="true" focusable="false" width="0" height="0">
@@ -236,7 +236,7 @@
         <p class="lunar-nota">Fuente: <cite th:text="${vocabulario.fuente()}">Diccionario ilustrado shuar</cite>
             <a class="lunar-enlace" th:if="${!vocabulario.enlace().isEmpty()}" th:href="${vocabulario.enlace()}" rel="noopener">Ver el diccionario (PDF)</a></p>
     </div>
-    <script th:src="@{/js/fases-lunares.js(v='20261216b')}" defer></script>
+    <script th:src="@{/js/fases-lunares.js(v='20261216c')}" defer></script>
 </section>
 </body>
 </html>
