@@ -68,22 +68,23 @@ body.al-nav-solida .app-navbar {
 @property --al-zoom { syntax: "<number>"; inherits: false; initial-value: 1; }
 @keyframes al-zoom { from { --al-zoom: 1; } to { --al-zoom: 1.09; } }
 
-/* Crédito de la fotografía (autor y licencia): última línea de la portada, debajo de los datos y encima de la ola */
+/* Crédito de la fotografía (autor y licencia): pie de foto justo debajo del marco, en la paleta café y verde */
 .al-credito {
-    position: relative;
-    align-self: flex-end;
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 0;
+    right: 0;
     z-index: 3;
-    max-width: 100%;
-    margin: .9rem 0 0;
-    padding: .25rem .55rem;
-    border-radius: 8px;
-    background: rgb(20 12 4 / 55%);
-    font-size: .68rem;
-    line-height: 1.35;
-    text-align: right;
-    color: #fff;
+    margin: 0;
+    font-size: .72rem;
+    line-height: 1.4;
+    text-align: center;
+    color: #5a3a1c;
 }
-.al-portada .al-credito a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.al-portada .al-credito a { color: #2f7a1d; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.al-portada .al-credito a:hover, .al-portada .al-credito a:focus-visible { color: #3b1d07; }
+/* En pantallas angostas el pie ocupa dos líneas: se deja aire antes de las tarjetas de datos */
+@media (max-width: 991.98px) { html body .al-portada .al-portada-pie { margin-top: 2.25rem !important; } }
 
 /* ---- Índice lateral (como una revista) ---- */
 .al-indice {

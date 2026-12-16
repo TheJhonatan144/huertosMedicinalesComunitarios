@@ -16,7 +16,7 @@
             <source
               type="image/webp"
               th:srcset="|@{/img/portada/huerto-amazonico-800.webp} 800w, @{/img/portada/huerto-amazonico-1280.webp} 1280w, @{/img/portada/huerto-amazonico-1920.webp} 1920w, @{/img/portada/huerto-amazonico-2880.webp} 2880w|"
-              sizes="100vw"
+              sizes="(max-width: 991px) 100vw, 50vw"
             />
             <img
               class="al-foto"
@@ -28,6 +28,10 @@
               decoding="async"
             />
           </picture>
+          <p class="al-credito">
+            Foto: <a href="https://www.flickr.com/photos/124770313@N04/14350789883" rel="noopener">«Morona Santiago - Aja Shuar 10»</a>,
+            © FAO Ecuador, <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/deed.es" rel="license noopener">CC BY-NC-SA 2.0</a>. Recortada.
+          </p>
         </div>
         <div class="al-velo" aria-hidden="true"></div>
 
@@ -72,10 +76,6 @@
           <path class="al-ola-fondo" d="M0 52 C 180 20 360 20 540 44 C 720 68 900 78 1080 54 C 1260 30 1350 30 1440 40 L1440 90 L0 90 Z" />
           <path d="M0 62 C 200 34 380 40 560 60 C 740 80 920 84 1100 64 C 1260 46 1360 44 1440 54 L1440 90 L0 90 Z" />
         </svg>
-        <p class="al-credito">
-          Foto: <a href="https://www.flickr.com/photos/124770313@N04/14350789883" rel="noopener">«Morona Santiago - Aja Shuar 10»</a>,
-          © FAO Ecuador, <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/deed.es" rel="license noopener">CC BY-NC-SA 2.0</a>. Recortada.
-        </p>
         <a class="al-desliza" href="#valores" aria-label="Ir a la siguiente sección">
           <span>Desliza</span><span class="al-desliza-raya" aria-hidden="true"></span>
         </a>
