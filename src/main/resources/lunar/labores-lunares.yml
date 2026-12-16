@@ -1,0 +1,59 @@
+# Labores del huerto asociadas tradicionalmente a cada periodo lunar (RF-LUN-02, HU-044).
+#
+# Reglas:
+#   - Se presentan como saber tradicional, NO como recomendación comprobada.
+#   - Cada labor lleva su fuente (una clave de la lista «fuentes», con autor, año y página).
+#     Una labor sin fuente válida no se muestra.
+#   - actividad (opcional): tipo de actividad del huerto con el que se registra la labor. Debe ser
+#     un nombre de TipoActividad: RIEGO, SIEMBRA, DESHIERBE, ABONADO_ORGANICO, COSECHA o
+#     MANTENIMIENTO. Si la labor no corresponde a ninguno, se deja sin actividad.
+#   - estado: PENDIENTE mientras Camila (analista) no apruebe el texto; ACORDADO cuando lo haga.
+#   - Las plantillas no deben escribir estos textos: se editan solo aquí.
+#
+# Borrador de Jhonatan, 12/12/2026. No se encontró una publicación del MAG ni del INIAP sobre
+# labores según la luna; las dos fuentes son artículos académicos ecuatorianos.
+# Las tradiciones cambian según la región: por ejemplo, Balmaseda Espinosa et al. (2019, Revista
+# Amazónica y Ciencia y Tecnología 8(1), p. 60) recogen en Santa Elena la siembra en menguante.
+aviso: >-
+  Estas labores provienen del saber tradicional de comunidades agrícolas. No son una
+  recomendación técnica comprobada: consulta también la experiencia de tu comunidad.
+fuentes:
+  mera-2017: >-
+    Mera Andrade, R. I., Artieda Rojas, J., Muñoz Espinoza, M. y Romero Viamonte, K. (2017).
+    Influencia lunar en cultivos, animales y ser humano. UNIANDES EPISTEME, 4(1), p. 40.
+  guerrero-2024: >-
+    Guerrero Portillo, S. E. y Meneses Quelal, O. (2024). Revitalización de saberes ancestrales
+    y empoderamiento femenino en la agricultura de los Pastos. Reciena, 4(3), p. 47 (tabla 1).
+periodos:
+  NUEVA:
+    estado: PENDIENTE
+    labores:
+      - texto: Abonar la tierra y prepararla para la siembra.
+        actividad: ABONADO_ORGANICO
+        fuente: guerrero-2024
+      - texto: Dejar reposar el suelo para que se adapte a la planta.
+        fuente: mera-2017
+  CRECIENTE:
+    estado: PENDIENTE
+    labores:
+      - texto: Sembrar, para que germinen las semillas.
+        actividad: SIEMBRA
+        fuente: guerrero-2024
+      - texto: Acompañar el crecimiento de las plantas; se dice que la luz de la luna lo favorece.
+        fuente: mera-2017
+  LLENA:
+    estado: PENDIENTE
+    labores:
+      - texto: Cosechar y aporcar los cultivos.
+        actividad: COSECHA
+        fuente: guerrero-2024
+      - texto: Evitar sembrar y trasplantar; la tradición lo asocia con más plagas.
+        fuente: mera-2017
+  MENGUANTE:
+    estado: PENDIENTE
+    labores:
+      - texto: Podar; se asocia con una mejor floración.
+        actividad: MANTENIMIENTO
+        fuente: mera-2017
+      - texto: Controlar plagas y hongos en los cultivos.
+        fuente: guerrero-2024
