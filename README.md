@@ -55,6 +55,16 @@ La aplicación completa (vistas incluidas) se despliega en Render con el Bluepri
 Organización y ciclos de vida: [guía de pruebas](src/test/README.md).
 Resultados y alcance: [calidad de pruebas](docs/calidad-pruebas.md) y [registro](docs/pruebas.md).
 
+### Foro y pruebas de V2
+
+El foro público está en `/foro`. Con una cuenta activa se puede publicar, responder y reportar. Los revisores del Ministerio gestionan los reportes en `/revision/foro`.
+
+```powershell
+.\mvnw.cmd "-Dit.test=ForoIT,RecorridoPrincipalIT" verify
+```
+
+Consulta el [plan V2](docs/plan-pruebas-v2.md), el [informe de resultados](docs/informe-pruebas-v2.md) y el [contrato del foro](docs/integracion-foro-v2.md) para la integración con IA y el orden de las migraciones.
+
 ## Cuentas de demostración (solo perfil `demo`)
 
 Contraseña de todas: `Demo-2026!` (configurable con `DEMO_CLAVE`). **Son credenciales conocidas: no usar fuera de la demostración.**
@@ -110,6 +120,7 @@ src/main/java/ec/edu/epn/huertos/   módulos con presentacion/aplicacion/dominio
   actividades/    actividades, participantes fijados, formularios, panel del participante
   evidencias/     fotografías (validación y almacenamiento), envíos, revisiones
   gamificacion/   recompensas, niveles, progreso del huerto, ranking
+  foro/           temas, respuestas, búsqueda y moderación
   publico/        mapa, ficha pública y API pública
   demo/           datos sintéticos (perfil demo)
   compartido/     seguridad, errores, utilidades

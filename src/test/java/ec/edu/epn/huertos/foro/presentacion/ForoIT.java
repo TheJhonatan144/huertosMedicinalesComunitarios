@@ -51,6 +51,7 @@ class ForoIT extends PruebaIntegracion {
         foro.publicarTema(participante, "Otro tema de siembra", CONSULTA);
         var encontrados = foro.buscar("  RIEGO comunidad  ", 0).elementos();
         assertThat(encontrados).extracting(t -> t.id()).containsExactly(reciente, antiguo);
+        assertThat(foro.buscar("MAÑANA CÓMO", 0).elementos()).extracting(t -> t.id()).containsExactly(antiguo);
         assertThat(foro.buscar("%", 0).elementos()).isEmpty();
         String html = mvc.perform(get("/foro").param("q", "riego"))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
