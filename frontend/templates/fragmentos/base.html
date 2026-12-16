@@ -30,6 +30,7 @@
                 <th:block th:if="${usuarioActual == null}">
                     <li class="nav-item"><a class="nav-link" th:href="@{/mapa}">Mapa</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/ranking}">Ranking</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/fases-lunares}">Fases lunares</a></li>
                 </th:block>
                 <th:block th:if="${usuarioActual != null and usuarioActual.rol.name() == 'GESTOR_HUERTO'}">
                     <li class="nav-item"><a class="nav-link" th:href="@{/gestor}">Mi comunidad</a></li>
@@ -42,6 +43,7 @@
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" th:href="@{/mapa}">Mapa</a></li>
                             <li><a class="dropdown-item" th:href="@{/ranking}">Ranking</a></li>
+                            <li><a class="dropdown-item" th:href="@{/fases-lunares}">Fases lunares</a></li>
                         </ul>
                     </li>
                 </th:block>
@@ -49,6 +51,7 @@
                     <li class="nav-item"><a class="nav-link" th:href="@{/participante}">Mi progreso</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/mapa}">Mapa</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/ranking}">Ranking</a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/fases-lunares}">Fases lunares</a></li>
                 </th:block>
                 <th:block th:if="${usuarioActual != null and usuarioActual.rol.name() == 'SIN_ASIGNAR'}">
                     <li class="nav-item"><a class="nav-link" th:href="@{/cuenta}">Mi cuenta</a></li>
@@ -60,6 +63,7 @@
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" th:href="@{/mapa}">Mapa</a></li>
                             <li><a class="dropdown-item" th:href="@{/ranking}">Ranking</a></li>
+                            <li><a class="dropdown-item" th:href="@{/fases-lunares}">Fases lunares</a></li>
                         </ul>
                     </li>
                 </th:block>
@@ -74,6 +78,7 @@
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" th:href="@{/mapa}">Mapa</a></li>
                             <li><a class="dropdown-item" th:href="@{/ranking}">Ranking</a></li>
+                            <li><a class="dropdown-item" th:href="@{/fases-lunares}">Fases lunares</a></li>
                         </ul>
                     </li>
                 </th:block>
@@ -163,6 +168,7 @@
             <a th:href="@{/}">Inicio</a>
             <a th:href="@{/mapa}">Mapa</a>
             <a th:href="@{/ranking}">Ranking</a>
+            <a th:href="@{/fases-lunares}">Fases lunares</a>
         </nav>
     </div>
     <div class="container al-pie-legal">
