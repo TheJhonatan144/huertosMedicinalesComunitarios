@@ -4,30 +4,33 @@
 <body>
 <section id="asistente" class="v2 as-caja">
     <ol th:replace="~{fragmentos/asistente :: pasos(1)}"></ol>
-    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-siembra')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Plantar · Paso 1 de 3</p><h1>¿Qué quieres plantar?</h1><p class="v2-cab-bajada">Toca una planta para continuar.</p></div><div class="v2-cab-acciones"><a th:href="@{/gestor}">← Volver a mi huerto</a><a th:href="@{/gestor/plantas/catalogo}">Ver fichas completas ↗</a></div></div></header>
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-siembra')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Plantar · Paso 1 de 2</p><h1>¿Qué quieres plantar?</h1><p class="v2-cab-bajada">Toca una planta para continuar.</p></div><div class="v2-cab-acciones"><a th:href="@{/gestor}"><span th:replace="~{fragmentos/cabecera :: icono('i-volver')}"></span> Volver a mi huerto</a><a th:href="@{/gestor/plantas/catalogo}"><span th:replace="~{fragmentos/cabecera :: icono('i-glosario')}"></span> Ver fichas completas ↗</a></div></div></header>
 
     <form class="as-buscar v2-panel v2-panel-fila" method="get" th:action="@{/gestor/plantar}" role="search">
-        <label class="visually-hidden" for="q">Buscar planta</label>
-        <input id="q" name="q" class="form-control" th:value="${q}" placeholder="Buscar: manzanilla, menta…">
-        <button class="btn btn-huerto" type="submit"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Buscar', 'buscar')}">Buscar</span></button>
-        <a class="btn btn-outline-success" th:if="${!q.isEmpty()}" th:href="@{/gestor/plantar}">Ver todas</a>
+        <label class="form-label" for="q">Buscar planta</label>
+        <div class="as-buscar-fila">
+            <input id="q" name="q" class="form-control" th:value="${q}" placeholder="Ej. manzanilla, wais…">
+            <button class="btn btn-huerto" type="submit"><span th:replace="~{fragmentos/cabecera :: icono('i-buscar')}"></span> <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Buscar', 'buscar')}">Buscar</span></button>
+            <a class="btn btn-outline-success" th:href="@{/gestor/plantar}">Ver todas</a>
+        </div>
     </form>
 
     <section class="v2-panel" th:if="${q.isEmpty() and !porPlantar.isEmpty()}">
-        <p class="v2-ceja">Tu lista</p><h2 class="h5">Ya están en tu lista y falta sembrarlas</h2>
+        <p class="v2-ceja">Tu lista</p><h2 class="v2-h2">Ya están en tu lista y falta sembrarlas</h2>
         <ul class="as-rejilla">
             <li th:each="p : ${porPlantar}">
                 <a class="as-planta" th:href="@{/gestor/plantar/{id}(id=${p.especieId})}">
                     <img alt="" loading="lazy" width="320" height="220"
                          th:src="${p.especie.fotoClave != null} ? @{/gestor/plantas/catalogo/{id}/foto(id=${p.especieId})} : @{/img/planta-referencia.svg}">
                     <strong><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${p.nombreComun}, null)}">Planta</span></strong>
-                    <span class="badge text-bg-warning">Por sembrar</span>
+                    <em th:if="${p.nombreCientifico != null}" th:text="${p.nombreCientifico}"></em>
+                    <span class="as-estado as-por-sembrar"><span th:replace="~{fragmentos/cabecera :: icono('i-siembra')}"></span> Por sembrar</span>
                 </a>
             </li>
         </ul>
     </section>
     <section class="v2-panel">
-    <p class="v2-ceja" th:text="${especies.size()} + ' plantas'">32 plantas</p><h2 class="h5">Todo el catálogo</h2>
+    <p class="v2-ceja" th:text="${especies.size()} + ' plantas'">32 plantas</p><h2 class="v2-h2">Todo el catálogo</h2>
 
     <p th:if="${especies.isEmpty()}" class="plantas-panel">
         No encontramos esa planta. Prueba con otro nombre o mira todas.
@@ -38,8 +41,9 @@
                 <img alt="" loading="lazy" width="320" height="220"
                      th:src="${e.fotoClave != null} ? @{/gestor/plantas/catalogo/{id}/foto(id=${e.id})} : @{/img/planta-referencia.svg}">
                 <strong><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${e.nombreComun}, null)}">Planta</span></strong>
-                <span class="badge text-bg-success" th:if="${mia != null and mia.plantada}">Ya sembrada</span>
-                <span class="badge text-bg-warning" th:if="${mia != null and !mia.plantada}">Por sembrar</span>
+                <em th:if="${e.nombreCientifico != null}" th:text="${e.nombreCientifico}"></em>
+                <span class="as-estado as-ya-sembrada" th:if="${mia != null and mia.plantada}"><span th:replace="~{fragmentos/cabecera :: icono('i-aprobado')}"></span> Ya sembrada</span>
+                <span class="as-estado as-por-sembrar" th:if="${mia != null and !mia.plantada}"><span th:replace="~{fragmentos/cabecera :: icono('i-siembra')}"></span> Por sembrar</span>
             </a>
         </li>
     </ul>

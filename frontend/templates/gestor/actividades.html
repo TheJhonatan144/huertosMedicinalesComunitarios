@@ -12,31 +12,42 @@
                 <p class="v2-cab-bajada">Registra cada labor con su fotografía y quiénes participaron. Al aprobarse, suma puntos a la comunidad.</p>
             </div>
             <div class="v2-cab-acciones">
-                <a class="btn btn-huerto" th:href="@{/gestor/actividades/nueva}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Registrar', 'registrar')}">Registrar</span></a>
-                <a th:href="@{/gestor/misiones}">Ver misiones ↗</a>
+                <a class="btn btn-huerto" th:href="@{/gestor/actividades/nueva}"><span th:replace="~{fragmentos/cabecera :: icono('i-agregar')}"></span> <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Registrar', 'registrar')}">Registrar</span></a>
+                <a th:href="@{/gestor/misiones}"><span th:replace="~{fragmentos/cabecera :: icono('i-reto')}"></span> Ver misiones ↗</a>
             </div>
         </div>
     </header>
     <p class="v2-nota" th:if="${actividades.isEmpty()}">Aún no has registrado actividades. Empieza con «Registrar actividad».</p>
-    <div class="table-responsive" th:unless="${actividades.isEmpty()}">
-        <div class="v2-panel-cabeza mb-2">
+    <div class="v2-panel v2-actividades" th:unless="${actividades.isEmpty()}"
+         th:with="aprobadas=${actividades.?[estado().name() == 'APROBADA'].size()},
+                  pendientes=${actividades.?[estado().name() == 'PENDIENTE'].size()},
+                  rechazadas=${actividades.?[estado().name() == 'RECHAZADA'].size()}">
+        <div class="v2-panel-cabeza">
             <div><p class="v2-ceja">Registro del huerto</p><h2 class="v2-h2 mb-0">Actividades registradas</h2></div>
-            <span class="v2-panel-resumen" th:text="${actividades.size()} + ' registradas'">0 registradas</span>
+            <span class="v2-panel-resumen"
+                  th:text="${actividades.size()} + (${actividades.size() == 1} ? ' registrada' : ' registradas')
+                           + ' · ' + ${aprobadas} + (${aprobadas == 1} ? ' aprobada' : ' aprobadas')
+                           + ' · ' + ${pendientes} + (${pendientes == 1} ? ' pendiente' : ' pendientes')
+                           + ' · ' + ${rechazadas} + (${rechazadas == 1} ? ' rechazada' : ' rechazadas')">0 registradas</span>
         </div>
+        <div class="table-responsive">
         <table class="table align-middle">
             <caption class="visually-hidden">Actividades registradas</caption>
             <thead><tr><th scope="col">Fecha</th><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Tipo', 'tipo')}">Tipo</span></th><th scope="col">Participantes</th><th scope="col">Envíos</th><th scope="col">Estado</th><th scope="col"><span class="visually-hidden">Ver</span></th></tr></thead>
             <tbody>
-            <tr th:each="a : ${actividades}">
-                <td th:text="${a.fecha()}">01/01/2026</td>
-                <td><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${a.tipo()}, null)}"></span></td>
-                <td th:text="${a.participantes()}">1</td>
-                <td th:text="${a.envios()}">1</td>
-                <td><span th:replace="~{fragmentos/componentes :: estado(${a.estado()})}"></span></td>
-                <td class="text-end"><a class="btn btn-sm btn-outline-success" th:href="@{/gestor/actividades/{id}(id=${a.id()})}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Ver', 'ver')}">Ver</span></a></td>
+            <tr th:each="a : ${actividades}"
+                th:with="icono=${a.tipo().startsWith('Riego')} ? 'i-riego' : (${a.tipo() == 'Siembra'} ? 'i-siembra' : (${a.tipo() == 'Deshierbe'} ? 'i-deshierbe' : (${a.tipo().startsWith('Abonado')} ? 'i-abono' : (${a.tipo() == 'Cosecha'} ? 'i-cosecha' : 'i-mantenimiento'))))">
+                <td class="v2-act-fecha" th:text="${a.fecha()}">01/01/2026</td>
+                <td><span class="v2-act-tipo"><span class="v2-act-icono" th:insert="~{fragmentos/cabecera :: icono(${icono})}"></span><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${a.tipo()}, null)}"></span></span></td>
+                <td><span class="v2-act-dato"><span th:replace="~{fragmentos/cabecera :: icono('i-comunidad')}"></span><span th:text="${a.participantes()}">1</span><span class="visually-hidden"> participantes</span></span></td>
+                <td><span class="v2-act-dato"><span th:replace="~{fragmentos/cabecera :: icono('i-foto')}"></span><span th:text="${a.envios()}">1</span><span class="visually-hidden"> envíos</span></span></td>
+                <td><span class="v2-act-estado" th:classappend="${'v2-act-' + #strings.toLowerCase(a.estado().name())}"><span th:replace="~{fragmentos/cabecera :: icono(${a.estado().name() == 'APROBADA'} ? 'i-aprobado' : (${a.estado().name() == 'RECHAZADA'} ? 'i-rechazado' : 'i-en-revision'))}"></span><span th:text="${a.estado().etiqueta()}">Pendiente</span></span></td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-success v2-act-ver" th:href="@{/gestor/actividades/{id}(id=${a.id()})}"><span th:replace="~{fragmentos/cabecera :: icono('i-ver')}"></span> <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Ver', 'ver')}">Ver</span></a></td>
             </tr>
             </tbody>
         </table>
+        </div>
+        <p class="v2-act-pie">«Envíos» cuenta las veces que se mandó la evidencia: una rechazada puede corregirse y reenviarse.</p>
     </div>
 </section>
 </body>

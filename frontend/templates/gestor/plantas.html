@@ -5,8 +5,8 @@
 <div id="mis-plantas" th:with="porPlantar=${plantas.?[!plantada]}, yaPlantadas=${plantas.?[plantada]}" class="v2">
     <link rel="stylesheet" th:href="@{/css/plantas.css}">
     
-        <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-planta')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">El huerto de mi comunidad</p><h1><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mis plantas', 'mis-plantas')}">Mis plantas</span></h1><p class="v2-cab-bajada">Consulta qué está sembrado y qué queda por plantar.</p></div><div class="v2-cab-acciones"><span class="v2-cab-mini">Huerto</span><a class="btn btn-huerto" th:href="@{/gestor/plantar}">+ <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Plantar', 'plantar')}">Plantar</span></a>
-        <a class="btn btn-outline-success" th:href="@{/gestor/plantas/catalogo}">Seleccionar del catálogo</a></div></div></header>
+        <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-planta')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">El huerto de mi comunidad</p><h1><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mis plantas', 'mis-plantas')}">Mis plantas</span></h1><p class="v2-cab-bajada">Consulta qué está sembrado y qué queda por plantar.</p></div><div class="v2-cab-acciones"><span class="v2-cab-mini">Agregar</span><a class="btn btn-huerto" th:href="@{/gestor/plantar}"><span th:replace="~{fragmentos/cabecera :: icono('i-agregar')}"></span> <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Plantar', 'plantar')}">Plantar</span></a>
+        <a th:href="@{/gestor/plantas/catalogo}"><span th:replace="~{fragmentos/cabecera :: icono('i-glosario')}"></span> Seleccionar del catálogo ↗</a></div></div></header>
 <nav th:replace="~{fragmentos/plantas :: pestanas('mis-plantas')}"></nav>
 
     <p class="plantas-panel" th:if="${plantas.isEmpty()}">
@@ -14,57 +14,58 @@
     </p>
 
     <div th:unless="${plantas.isEmpty()}">
-        <dl class="v2-datos v2-datos-3 mis-plantas-resumen">
-            <div class="v2-dato"><div class="v2-dato-cabeza"><span class="v2-dato-icono" th:insert="~{fragmentos/cabecera :: icono('i-planta')}"></span><dt class="v2-ceja">Especies registradas</dt></div><dd><b th:text="${plantas.size()}">0</b></dd></div>
-            <div class="v2-dato"><div class="v2-dato-cabeza"><span class="v2-dato-icono" th:insert="~{fragmentos/cabecera :: icono('i-siembra')}"></span><dt class="v2-ceja">Por plantar</dt></div><dd><b th:text="${porPlantar.size()}">0</b></dd></div>
-            <div class="v2-dato"><div class="v2-dato-cabeza"><span class="v2-dato-icono" th:insert="~{fragmentos/cabecera :: icono('i-cosecha')}"></span><dt class="v2-ceja">Ya plantadas</dt></div><dd><b th:text="${yaPlantadas.size()}">0</b></dd></div>
+        <dl class="mis-plantas-cifras">
+            <div><span class="mp-cifra-icono" th:insert="~{fragmentos/cabecera :: icono('i-planta')}"></span><dd th:text="${plantas.size()}">0</dd><dt>especies registradas</dt></div>
+            <div><span class="mp-cifra-icono" th:insert="~{fragmentos/cabecera :: icono('i-siembra')}"></span><dd th:text="${porPlantar.size()}">0</dd><dt>por plantar</dt></div>
+            <div><span class="mp-cifra-icono" th:insert="~{fragmentos/cabecera :: icono('i-aprobado')}"></span><dd th:text="${yaPlantadas.size()}">0</dd><dt>ya plantadas</dt></div>
         </dl>
         <div class="mis-plantas-grupos">
             <section class="plantas-panel" th:each="indice : ${#numbers.sequence(0, 1)}"
                      th:with="sembradas=${indice == 1}, grupo=${sembradas ? yaPlantadas : porPlantar}">
-                <div class="v2-panel-cabeza"><div><p class="v2-ceja" th:text="${sembradas} ? 'En el huerto' : 'Pendientes'"></p><h2 class="h5 mb-0" th:text="${sembradas} ? 'Ya plantadas' : 'Por plantar'"></h2></div><span class="v2-panel-resumen" th:text="${grupo.size()} + (${grupo.size() == 1} ? ' especie' : ' especies')"></span></div>
+                <div class="v2-panel-cabeza"><div><p class="v2-ceja" th:text="${sembradas} ? 'En el huerto' : 'Pendientes'"></p><h2 class="v2-h2 mb-0" th:text="${sembradas} ? 'Ya plantadas' : 'Por plantar'"></h2></div><span class="v2-panel-resumen" th:with="total=${#aggregates.sum(grupo.![cantidad])}" th:text="${grupo.size()} + (${grupo.size() == 1} ? ' especie' : ' especies') + (${sembradas and !grupo.isEmpty()} ? ' · ' + ${total} + (${total == 1} ? ' planta' : ' plantas') : '')"></span></div>
                 <p class="small text-muted mb-0" th:if="${grupo.isEmpty()}"
                    th:text="${sembradas} ? 'Aún no hay plantas sembradas.' : 'No hay plantas pendientes de siembra.'"></p>
                 <ul class="list-unstyled mb-0" th:unless="${grupo.isEmpty()}">
                     <li class="mis-plantas-fila" th:each="p : ${grupo}">
-                        <div class="mis-plantas-identidad">
-                            <img width="56" height="56" alt="" loading="lazy"
-                                 th:src="${p.especie.fotoClave != null} ? @{/gestor/plantas/catalogo/{id}/foto(id=${p.especie.id})} : @{/img/planta-referencia.svg}">
-                            <div>
-                                <a class="fw-semibold" th:href="@{/gestor/plantas/catalogo/{id}(id=${p.especie.id})}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${p.nombreComun}, null)}"></span></a>
-                                <div class="small text-muted fst-italic" th:text="${p.nombreCientifico}"></div>
-                                <div class="small mt-1">
-                                    <span th:text="|${p.cantidad} ${p.cantidad == 1 ? 'planta' : 'plantas'}|"></span>
-                                    <span class="badge" th:classappend="${p.activa} ? 'text-bg-success' : 'text-bg-secondary'"
-                                          th:text="${p.activa} ? 'Ficha activa' : 'Ficha inactiva'"></span>
-                                    <span class="badge text-bg-warning" th:if="${p.plantada and p.estadoRevision.name() == 'PENDIENTE'}">En revisión</span>
-                                    <span class="badge text-bg-success" th:if="${p.plantada and p.estadoRevision.name() == 'APROBADA'}">Aprobada</span>
-                                    <span class="badge text-bg-danger" th:if="${p.estadoRevision.name() == 'RECHAZADA'}">Rechazada</span>
-                                </div>
+                        <img width="72" height="72" alt="" loading="lazy"
+                             th:src="${p.especie.fotoClave != null} ? @{/gestor/plantas/catalogo/{id}/foto(id=${p.especie.id})} : @{/img/planta-referencia.svg}">
+                        <div class="mp-cuerpo">
+                            <div class="mp-arriba">
+                                <a class="mp-nombre" th:href="@{/gestor/plantas/catalogo/{id}(id=${p.especie.id})}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${p.nombreComun}, null)}"></span></a>
+                                <span class="mp-chip" th:classappend="${p.activa} ? 'mp-chip-activa' : 'mp-chip-inactiva'"><span th:replace="~{fragmentos/cabecera :: icono(${p.activa} ? 'i-aprobado' : 'i-bloqueado')}"></span><span th:text="${p.activa} ? 'Ficha activa' : 'Ficha inactiva'">Ficha activa</span></span>
                             </div>
-                        </div>
-                        <p class="small text-muted mb-0" th:if="${p.plantada and !p.activa}">
-                            No aparece en el huerto virtual porque la ficha está inactiva.
-                        </p>
-                        <div class="d-flex flex-wrap gap-2">
-                            <a class="btn btn-sm btn-huerto" th:href="@{/gestor/plantar/{id}(id=${p.especieId})}"
-                               th:text="${p.plantada} ? 'Cambiar cantidad' : 'Sembrar'">Sembrar</a>
-                            <form method="post" th:if="${p.plantada}" th:action="@{/gestor/plantas/{id}/plantada(id=${p.id})}" data-una-vez>
-                                <input type="hidden" name="plantada" value="false">
-                                <button class="btn btn-sm btn-outline-success" type="submit">Quitar del huerto</button>
-                            </form>
-                            <form method="post" th:action="@{/gestor/plantas/{id}/eliminar(id=${p.id})}" data-una-vez>
-                                <button class="btn btn-sm btn-outline-danger" type="submit"
-                                        th:attr="aria-label=|Eliminar ${p.nombreComun} de mi huerto|"
-                                        th:data-confirmar="|¿Eliminar ${p.nombreComun} de tu huerto? Se quitará su registro de siembra y la especie seguirá disponible en el catálogo común.|"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Eliminar', 'eliminar')}">Eliminar</span></button>
-                            </form>
+                            <div class="mp-cientifico" th:text="${p.nombreCientifico}"></div>
+                            <div class="mp-cantidad">
+                                <span th:text="|${p.cantidad} ${p.cantidad == 1 ? 'planta' : 'plantas'}|"></span>
+                                <span class="badge text-bg-warning" th:if="${p.plantada and p.estadoRevision.name() == 'PENDIENTE'}">En revisión</span>
+                                <span class="badge text-bg-danger" th:if="${p.estadoRevision.name() == 'RECHAZADA'}">Rechazada</span>
+                            </div>
+                            <div class="mp-acciones">
+                                <th:block th:if="${p.plantada}">
+                                    <span class="mp-estado" th:if="${p.activa}"><span th:replace="~{fragmentos/cabecera :: icono('i-aprobado')}"></span> Sembrada · aparece en el huerto virtual</span>
+                                    <span class="mp-estado mp-estado-off" th:unless="${p.activa}">No aparece en el huerto virtual porque la ficha está inactiva.</span>
+                                    <a class="mp-enlace" th:href="@{/gestor/plantar/{id}(id=${p.especieId})}">Cambiar cantidad</a>
+                                    <form method="post" th:action="@{/gestor/plantas/{id}/plantada(id=${p.id})}" data-una-vez>
+                                        <input type="hidden" name="plantada" value="false">
+                                        <button class="mp-enlace mp-enlace-rojo" type="submit">Quitar del huerto</button>
+                                    </form>
+                                </th:block>
+                                <th:block th:unless="${p.plantada}">
+                                    <a class="btn btn-sm btn-huerto" th:href="@{/gestor/plantar/{id}(id=${p.especieId})}"><span th:replace="~{fragmentos/cabecera :: icono('i-siembra')}"></span> Sembrar</a>
+                                    <form method="post" th:action="@{/gestor/plantas/{id}/eliminar(id=${p.id})}" data-una-vez>
+                                        <button class="mp-enlace mp-enlace-rojo" type="submit"
+                                                th:attr="aria-label=|Eliminar ${p.nombreComun} de mi huerto|"
+                                                th:data-confirmar="|¿Eliminar ${p.nombreComun} de tu huerto? Se quitará su registro de siembra y la especie seguirá disponible en el catálogo común.|"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Eliminar', 'eliminar')}">Eliminar</span></button>
+                                    </form>
+                                </th:block>
+                            </div>
                         </div>
                     </li>
                 </ul>
             </section>
         </div>
     </div>
-    <p class="v2-nota">Si una ficha está inactiva, la planta no aparece en el huerto virtual. Los textos son descriptivos y los escribe la comunidad. El sistema no ofrece recomendaciones clínicas.</p>
+    <p class="v2-nota mp-nota"><span th:replace="~{fragmentos/cabecera :: icono('i-info')}"></span> <span>Si una ficha está inactiva, la planta no aparece en el huerto virtual. Los textos son descriptivos y los escribe la comunidad. El sistema no ofrece recomendaciones clínicas.</span></p>
 </div>
 </body>
 </html>

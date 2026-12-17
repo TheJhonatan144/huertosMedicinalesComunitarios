@@ -12,17 +12,17 @@
 
     <section class="v2-panel">
       <div class="v2-panel-cabeza"><div><p class="v2-ceja">Ocupan cupo</p><h2 class="v2-h2">Integrantes activos <span class="visually-hidden" th:text="'(' + ${integrantesActivos.size()} + ')'"></span></h2></div>
-        <a class="v2-enlace" th:href="@{/gestor/huerto}">Datos de la comunidad ↗</a></div>
+        <a class="v2-enlace" th:href="@{/gestor/huerto}"><span th:replace="~{fragmentos/cabecera :: icono('i-editar')}"></span> Datos de la comunidad ↗</a></div>
       <div class="v2-nota" th:if="${integrantesActivos.isEmpty()}">No hay integrantes activos registrados.</div>
       <div class="table-responsive" th:if="${!integrantesActivos.isEmpty()}">
-        <table class="table align-middle v2-tabla-suelta">
+        <table class="table align-middle v2-tabla-suelta v2-tabla-personas">
             <caption class="visually-hidden">Integrantes activos de la comunidad</caption>
             <thead><tr><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Nombre', 'nombre')}">Nombre</span></th><th scope="col">Usuario</th><th scope="col">Rol en la comunidad</th><th scope="col"><span class="visually-hidden">Acciones</span></th></tr></thead>
             <tbody>
             <tr th:each="i : ${integrantesActivos}">
                 <td><span class="v2-persona"><span class="v2-avatar" aria-hidden="true" th:text="${#strings.substring(i.nombre(),0,1)}">A</span><span th:text="${i.nombre()}">Nombre</span></span></td>
                 <td><code th:text="${i.usuario()}">usuario</code></td>
-                <td><span class="v2-rol" th:classappend="${i.gestor()} ? 'v2-rol-gestor'" th:text="${i.gestor()} ? 'Gestor' : 'Participante'">Participante</span></td>
+                <td><span class="v2-rol" th:classappend="${i.gestor()} ? 'v2-rol-gestor'"><span th:replace="~{fragmentos/cabecera :: icono('i-usuario')}"></span> <span th:text="${i.gestor()} ? 'Gestor' : 'Participante'">Participante</span></span></td>
                 <td class="text-end">
                     <div th:if="${!eliminacionPendiente and !i.gestor()}" class="d-flex gap-1 justify-content-end flex-wrap">
                         <form th:action="@{/gestor/integrantes/{id}/transferir(id=${i.id()})}" method="post"><button class="btn btn-sm btn-outline-success" type="submit" data-confirmar="¿Proponer a esta persona como nueva gestora? Tu salida se completará cuando acepte.">Proponer como gestor</button></form>
@@ -41,9 +41,9 @@
     <div class="v2-dos-iguales">
       <section class="v2-panel">
         <div class="v2-panel-cabeza"><div><p class="v2-ceja">Nuevas personas</p><h2 class="v2-h2">Invitar a una persona</h2></div></div>
-        <form th:if="${!eliminacionPendiente and cuposDisponibles > 0}" th:action="@{/gestor/integrantes/invitar}" th:object="${formulario}" method="post" class="d-flex gap-2 align-items-end flex-wrap">
+        <form th:if="${!eliminacionPendiente and cuposDisponibles > 0}" th:action="@{/gestor/integrantes/invitar}" th:object="${formulario}" method="post" class="v2-invitar d-flex gap-2 align-items-end flex-wrap">
             <div class="v2-campo-flex"><label class="form-label" for="usuarioInvitado">Nombre de usuario</label><input class="form-control" id="usuarioInvitado" th:field="*{nombreUsuario}" maxlength="50" required placeholder="Ej. participante_a5"></div>
-            <button class="btn btn-huerto" type="submit">Enviar invitación</button>
+            <button class="btn btn-huerto" type="submit"><span th:replace="~{fragmentos/cabecera :: icono('i-enviar')}"></span> Enviar invitación</button>
         </form>
         <p class="small text-muted mb-0">La persona debe tener una cuenta y aceptar la invitación. Si pertenece a otra comunidad, deberá dejarla antes de aceptar.</p>
         <h3 class="visually-hidden" th:if="${!invitaciones.isEmpty()}">Invitaciones pendientes</h3>
@@ -58,14 +58,14 @@
         <div class="v2-panel-cabeza"><div><p class="v2-ceja">Historial</p><h2 class="v2-h2">Dados de baja <span class="visually-hidden" th:text="'(' + ${integrantesHistorial.size()} + ')'"></span></h2></div></div>
         <div class="v2-nota" th:if="${integrantesHistorial.isEmpty()}">Aún no hay integrantes dados de baja.</div>
         <div class="table-responsive" th:if="${!integrantesHistorial.isEmpty()}">
-          <table class="table align-middle v2-tabla-suelta">
+          <table class="table align-middle v2-tabla-suelta v2-tabla-personas">
             <caption class="visually-hidden">Historial de integrantes dados de baja</caption>
             <thead><tr><th scope="col">Nombre</th><th scope="col">Usuario</th><th scope="col">Estado</th></tr></thead>
             <tbody>
             <tr th:each="i : ${integrantesHistorial}">
                 <td><span class="v2-persona"><span class="v2-avatar" aria-hidden="true" th:text="${#strings.substring(i.nombre(),0,1)}">A</span><span th:text="${i.nombre()}">Nombre</span></span></td>
                 <td><code th:text="${i.usuario()}">usuario</code></td>
-                <td><span class="v2-rol v2-rol-baja">De baja</span></td>
+                <td><span class="v2-rol v2-rol-baja"><span th:replace="~{fragmentos/cabecera :: icono('i-cerrar')}"></span> De baja</span></td>
             </tr>
             </tbody>
           </table>
@@ -77,9 +77,9 @@
     <section class="v2-panel v2-panel-fila v2-panel-peligro">
       <div><h2 class="v2-h2">Salir de la comunidad</h2>
       <p class="small text-muted mb-0">Puedes proponer a un participante activo como gestor. Si nadie puede asumir la gestión, archiva la comunidad: sus actividades y puntos se conservan. También puedes solicitar la eliminación definitiva.</p></div>
-      <div th:if="${!eliminacionPendiente}" class="d-flex gap-2 flex-wrap align-items-start">
+      <div th:if="${!eliminacionPendiente}" class="v2-salir-acciones">
         <form th:action="@{/gestor/comunidad/archivar}" method="post"><button class="btn btn-outline-danger" type="submit" data-confirmar="Se archivará la comunidad y nadie podrá registrar nuevas actividades. Se conservará el historial. ¿Continuar?">Archivar comunidad</button></form>
-        <details class="v2-eliminar"><summary class="btn btn-danger">Solicitar eliminación definitiva</summary>
+        <details class="v2-eliminar"><summary>Solicitar eliminación definitiva</summary>
         <form th:action="@{/comunidades/{id}/solicitar-eliminacion(id=${comunidad.id})}" method="post" class="mt-2">
             <label class="form-label" for="motivoEliminacion">Motivo de la eliminación</label>
             <textarea class="form-control mb-2" id="motivoEliminacion" name="motivo" rows="2" maxlength="2000" required placeholder="Explica por qué solicitas eliminar la comunidad"></textarea>

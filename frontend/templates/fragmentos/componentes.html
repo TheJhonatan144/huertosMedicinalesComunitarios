@@ -65,7 +65,7 @@
     </div>
     <div class="v2-racha-bono" role="progressbar" aria-label="Avance hacia el bono de racha"
          th:attr="aria-valuenow=${dias},aria-valuemin=0,aria-valuemax=7,aria-valuetext=${dias} + ' de 7 días'">
-        <div class="v2-racha-moneda"><img th:src="@{/img/juego/moneda.svg}" width="40" height="40" alt=""><div><b>+15</b><span>bono comunitario</span></div></div>
+        <div class="v2-racha-moneda"><img th:src="@{/img/juego/moneda.svg}" width="34" height="40" alt=""><div><b>+15</b><span>bono comunitario</span></div></div>
         <span class="v2-racha-falta" th:if="${estado.bonoObtenido()}">Bono de 15 puntos comunitarios obtenido.</span>
         <span class="v2-racha-falta" th:unless="${estado.bonoObtenido()}"
               th:utext="${estado.racha().faltanParaBono() == 0} ? 'Siete días seguidos: el bono se otorga al aprobar el riego.' : 'Faltan <b>' + ${estado.racha().faltanParaBono()} + (${estado.racha().faltanParaBono() == 1} ? ' día' : ' días') + '</b> seguidos para ganarlo.'">Faltan 7 días.</span>
@@ -83,7 +83,7 @@
                      pct=${partes != null and #arrays.length(partes) >= 3 and partes[0].matches('[0-9]+') and partes[2].matches('[0-9]+') and T(java.lang.Integer).parseInt(partes[2]) > 0 ? T(java.lang.Integer).parseInt(partes[0]) * 100 / T(java.lang.Integer).parseInt(partes[2]) : null}">
             <span class="rc-nueva" th:if="${i.nueva()}">¡Nueva!</span>
             <span class="v2-insignia-ambito" th:text="${titulo.contains('comunidad')} ? 'Comunitaria' : 'Individual'">Individual</span>
-            <img th:src="@{/img/juego/insignias/{n}.svg(n=${i.icono()})}" width="84" height="84" alt="">
+            <img class="v2-insignia-medalla" th:src="@{/img/juego/insignias/{n}.svg(n=${i.obtenida() ? i.icono() : i.icono() + '-bloqueada'})}" width="108" height="126" alt="">
             <strong th:text="${i.titulo()}">Primera siembra</strong>
             <small th:text="${i.condicion()}">Condición</small>
             <span class="v2-insignia-estado" th:text="${i.obtenida()} ? 'Obtenida el ' + ${i.fecha()} : 'Bloqueada'">Bloqueada</span>
@@ -96,7 +96,7 @@
 <!-- Aviso al ganar una insignia: se muestra una vez por cada insignia nueva -->
 <th:block th:fragment="avisoInsignias(lista)">
     <div class="rc-aviso v2-aviso-insignia" role="status" th:each="i : ${lista}" th:if="${i.nueva()}">
-        <img th:src="@{/img/juego/insignias/{n}.svg(n=${i.icono()})}" width="40" height="40" alt="">
+        <img th:src="@{/img/juego/insignias/{n}.svg(n=${i.icono()})}" width="34" height="40" alt="">
         <span>¡Ganaste la insignia «<strong th:text="${i.titulo()}">Primera siembra</strong>»! La encuentras abajo, en Mis insignias.</span>
     </div>
     <!-- Celebración: se abre sola con la primera insignia nueva y se cierra sin JavaScript (form method="dialog") -->
@@ -104,7 +104,7 @@
         <dialog class="v2-celebracion" open th:if="${!nuevas.isEmpty()}" th:with="i=${nuevas[0]}" aria-labelledby="v2-celebracion-titulo">
             <div class="v2-celebracion-tarjeta">
                 <div class="v2-celebracion-cielo" aria-hidden="true"><span class="v2-celebracion-rayos"></span>
-                    <img th:src="@{/img/juego/insignias/{n}.svg(n=${i.icono()})}" width="140" height="140" alt="">
+                    <img th:src="@{/img/juego/insignias/{n}.svg(n=${i.icono()})}" width="150" height="175" alt="">
                 </div>
                 <p class="v2-celebracion-cinta">¡Nueva insignia!</p>
                 <div class="v2-celebracion-cuerpo">

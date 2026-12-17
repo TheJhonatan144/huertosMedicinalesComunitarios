@@ -1234,3 +1234,302 @@ html body .app-main .v2.v2-gestor-panel .hv-huerto .jg-pie { margin-top: 12px; p
 html body .app-main .v2.v2-gestor-panel .hv-huerto .e3d-botones { bottom: 10px; gap: 8px; }
 html body .app-main .v2.v2-gestor-panel .hv-huerto .e3d-botones button { font-size: 13px; padding: 5px 12px; border-width: 2px; border-radius: 10px; line-height: 1.15; box-shadow: 0 3px 0 #2F5E1F; }
 html body .app-main .v2.v2-gestor-panel .hv-huerto .hv-vacia p { display: inline; }
+
+/* ===== Insignias: medallones de la propuesta V2 (dorado al ganar, sepia con candado bloqueada) ===== */
+html body .app-main .v2 .v2-insignia img.v2-insignia-medalla { width: 108px; height: 126px; filter: none !important; opacity: 1 !important; margin: 2px auto 4px; }
+.v2 .v2-insignia.obtenida img.v2-insignia-medalla { filter: drop-shadow(0 3px 0 rgb(90 52 20 / .18)) !important; }
+@media (max-width: 575.98px) { html body .app-main .v2 .v2-insignia img.v2-insignia-medalla { width: 84px; height: 98px; } }
+.v2-celebracion::backdrop { background: transparent; }
+
+/* ===== Actividades del huerto (gestor), igual al mockup V2 ===== */
+html body .app-main .v2 .v2-cab-acciones .btn svg, html body .app-main .v2 .v2-cab-acciones a svg { width: 16px; height: 16px; vertical-align: -3px; }
+html body .app-main .v2 .v2-actividades { padding: 20px 20px 14px; }
+html body .app-main .v2 .v2-actividades .v2-panel-cabeza { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px 16px; flex-wrap: wrap; }
+html body .app-main .v2 .v2-actividades .table-responsive { border: 0 !important; padding: 0 !important; margin: 0; background: none !important; box-shadow: none !important; }
+html body .app-main .v2 .v2-actividades .table { margin: 0; }
+html body .app-main .v2 .v2-actividades .table thead th { background: #F6EEDB !important; color: #7A5A3A; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; border: 0; padding: 10px 12px; white-space: nowrap; }
+html body .app-main .v2 .v2-actividades .table thead th:first-child { border-radius: 10px 0 0 10px; }
+html body .app-main .v2 .v2-actividades .table thead th:last-child { border-radius: 0 10px 10px 0; }
+html body .app-main .v2 .v2-actividades .table td { background: transparent !important; border-color: #EFE5D2; padding: 12px; color: #3D2A16; }
+html body .app-main .v2 .v2-actividades .v2-act-fecha { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.v2-actividades .v2-act-tipo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; }
+.v2-actividades .v2-act-tipo .etiqueta-shuar { margin-left: 6px; color: #8A7A62; font-size: 12px; }
+html body .app-main .v2 .v2-actividades .v2-act-icono { display: inline-grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; border-radius: 8px; background: #E8F2DC; color: #2F5E1F; }
+html body .app-main .v2 .v2-actividades .v2-act-icono svg { width: 17px; height: 17px; }
+html body .app-main .v2 .v2-actividades .v2-act-dato { display: inline-flex; align-items: center; gap: 8px; color: #6B5A44; }
+html body .app-main .v2 .v2-actividades .v2-act-dato svg { width: 15px; height: 15px; }
+html body .app-main .v2 .v2-actividades .v2-act-estado { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border-radius: 999px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+html body .app-main .v2 .v2-actividades .v2-act-estado svg { width: 14px; height: 14px; }
+.v2-actividades .v2-act-aprobada { background: #E3F1D2; color: #2F5E1F; }
+.v2-actividades .v2-act-pendiente { background: #FDF0CF; color: #8A5A00; }
+.v2-actividades .v2-act-rechazada { background: #FBE0DC; color: #A3261B; }
+html body .app-main .v2 .v2-actividades .v2-act-ver { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border: 2px solid #3F8A2A !important; border-radius: 10px; background: #fff !important; color: #2F5E1F !important; font-weight: 800; white-space: nowrap; }
+html body .app-main .v2 .v2-actividades .v2-act-ver:hover { background: #EEF6E4 !important; }
+html body .app-main .v2 .v2-actividades .v2-act-ver svg { width: 15px; height: 15px; }
+.v2-actividades .v2-act-ver .etiqueta-shuar { color: #8A7A62; font-size: 11px; }
+.v2-actividades .v2-act-pie { margin: 4px 0 0; font-size: 12.5px; color: #8A7A62; }
+@media (max-width: 767.98px) {
+  html body .app-main .v2 .v2-actividades { padding: 14px 12px 10px; }
+  html body .app-main .v2 .v2-actividades .table thead { display: none; }
+  html body .app-main .v2 .v2-actividades .table, html body .app-main .v2 .v2-actividades .table tbody { display: block; }
+  html body .app-main .v2 .v2-actividades .table tr { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 12px 4px; border-bottom: 1px solid #EFE5D2; }
+  html body .app-main .v2 .v2-actividades .table td { display: block; padding: 0; border: 0; }
+  html body .app-main .v2 .v2-actividades .table td:nth-child(1) { grid-column: 1 / -1; font-size: 12.5px; color: #8A7A62; }
+  html body .app-main .v2 .v2-actividades .table td:nth-child(2) { grid-column: 1 / -1; }
+  html body .app-main .v2 .v2-actividades .table td:nth-child(3), html body .app-main .v2 .v2-actividades .table td:nth-child(4) { display: inline-block; }
+  html body .app-main .v2 .v2-actividades .table tr > td:nth-child(3) { grid-column: 1; }
+  html body .app-main .v2 .v2-actividades .table tr > td:nth-child(4) { grid-column: 2; justify-self: end; }
+  html body .app-main .v2 .v2-actividades .table tr > td:nth-child(5) { grid-column: 1; align-self: center; }
+  html body .app-main .v2 .v2-actividades .table tr > td:nth-child(6) { grid-column: 2; }
+}
+html body .app-main .v2 .v2-actividades th .etiqueta-shuar, html body .app-main .v2 .v2-actividades .v2-act-tipo .etiqueta-shuar { display: inline !important; margin-left: 6px; text-transform: none; letter-spacing: 0; font-weight: 600; }
+html body .app-main .v2 .v2-actividades th .etiqueta-shuar { font-size: 11px; }
+@media (max-width: 767.98px) {
+  html body .app-main .v2 .v2-actividades .table tr { grid-template-columns: auto auto 1fr; column-gap: 16px; }
+  html body .app-main .v2 .v2-actividades .table tr > td { border: 0 !important; box-shadow: none !important; }
+  html body .app-main .v2 .v2-actividades .table tr > td:nth-child(4) { grid-column: 2; justify-self: start; }
+  html body .app-main .v2 .v2-actividades .table tr > td:nth-child(5) { grid-column: 1 / 3; }
+  html body .app-main .v2 .v2-actividades .table tr > td:nth-child(6) { grid-column: 3; justify-self: end; }
+}
+
+/* ===== Mis plantas (gestor), igual al mockup V2 ===== */
+html body .app-main .v2 .mis-plantas-cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 18px; }
+html body .app-main .v2 .mis-plantas-cifras > div { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; padding: 14px 16px; background: #FFFDF4; border: 2px solid #E5DCCB; border-radius: 16px; box-shadow: 0 4px 0 #E2D6BC; }
+.v2 .mis-plantas-cifras .mp-cifra-icono { grid-row: 1 / 3; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #E8F2DC; color: #2F5E1F; }
+.v2 .mis-plantas-cifras .mp-cifra-icono svg { width: 20px; height: 20px; }
+html body .app-main .v2 .mis-plantas-cifras dd { margin: 0; font-family: "Lilita One", sans-serif !important; font-size: 24px; line-height: 1.1; color: #2F4A1A; }
+html body .app-main .v2 .mis-plantas-cifras dt { font-size: 13px; font-weight: 500; color: #6B5A44; letter-spacing: 0; text-transform: none; }
+html body .app-main .v2 .mis-plantas-grupos { display: flex; flex-direction: column; gap: 18px; }
+html body .app-main .v2 .mis-plantas-grupos .plantas-panel { padding: 20px; }
+html body .app-main .v2 .mis-plantas-grupos .v2-panel-cabeza { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+html body .app-main .v2 .mis-plantas-grupos ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+html body .app-main .v2 .mis-plantas-fila { display: grid; grid-template-columns: 72px 1fr; gap: 14px; align-items: start; padding: 12px; border: 2px solid #EFE5D2 !important; border-radius: 14px; background: #FFFEFA; }
+html body .app-main .v2 .mis-plantas-fila > img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; background: #E8F2DC; }
+.v2 .mis-plantas-fila .mp-cuerpo { min-width: 0; }
+.v2 .mis-plantas-fila .mp-arriba { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+html body .app-main .v2 .mis-plantas-fila .mp-nombre { font-family: "Lilita One", sans-serif !important; font-size: 18px; color: #2F4A1A; text-decoration: none; overflow-wrap: anywhere; }
+html body .app-main .v2 .mis-plantas-fila .mp-nombre:hover { text-decoration: underline; }
+html body .app-main .v2 .mis-plantas-fila .mp-nombre .etiqueta-shuar { display: inline !important; margin-left: 4px; font-size: 13px; color: #8A7A62; text-decoration: none; }
+.v2 .mis-plantas-fila .mp-chip { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.v2 .mis-plantas-fila .mp-chip svg { width: 13px; height: 13px; }
+.v2 .mis-plantas-fila .mp-chip-activa { background: #E3F1D2; color: #2F5E1F; }
+.v2 .mis-plantas-fila .mp-chip-inactiva { background: #EEE8DC; color: #6B5A44; }
+.v2 .mis-plantas-fila .mp-cientifico { margin-top: 2px; font-size: 13px; font-style: italic; color: #8A7A62; }
+.v2 .mis-plantas-fila .mp-cantidad { margin-top: 2px; font-size: 13.5px; font-weight: 700; color: #3D2A16; }
+.v2 .mis-plantas-fila .mp-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; }
+.v2 .mis-plantas-fila .mp-acciones form { margin: 0; }
+html body .app-main .v2 .mis-plantas-fila .mp-acciones .btn svg { width: 15px; height: 15px; vertical-align: -2px; }
+.v2 .mis-plantas-fila .mp-estado { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700; color: #2F5E1F; }
+.v2 .mis-plantas-fila .mp-estado svg { width: 14px; height: 14px; }
+.v2 .mis-plantas-fila .mp-estado-off { color: #8A7A62; font-weight: 500; }
+html body .app-main .v2 .mis-plantas-fila .mp-enlace { padding: 0; border: 0; background: none; font-size: 13px; font-weight: 800; color: #2F5E1F; text-decoration: underline; text-underline-offset: 3px; box-shadow: none; }
+html body .app-main .v2 .mis-plantas-fila .mp-enlace-rojo { color: #B23A2B; }
+.v2 .mis-plantas-fila .mp-enlace-rojo .etiqueta-shuar { display: inline; margin-left: 3px; font-size: 11px; color: #B23A2B; opacity: .75; }
+html body .app-main .v2 .mp-nota { display: flex; gap: 10px; align-items: flex-start; }
+html body .app-main .v2 .mp-nota > svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: #8A6A2A; }
+@media (max-width: 991.98px) { html body .app-main .v2 .mis-plantas-grupos ul { grid-template-columns: 1fr; } }
+@media (max-width: 575.98px) {
+  html body .app-main .v2 .mis-plantas-cifras { gap: 8px; }
+  html body .app-main .v2 .mis-plantas-cifras > div { grid-template-columns: 1fr; padding: 10px; text-align: center; justify-items: center; }
+  .v2 .mis-plantas-cifras .mp-cifra-icono { grid-row: auto; width: 32px; height: 32px; margin-bottom: 4px; }
+  html body .app-main .v2 .mis-plantas-cifras dt { font-size: 12px; }
+  html body .app-main .v2 .mis-plantas-grupos .plantas-panel { padding: 14px; }
+  html body .app-main .v2 .mis-plantas-fila { grid-template-columns: 56px 1fr; gap: 10px; }
+  html body .app-main .v2 .mis-plantas-fila > img { width: 56px; height: 56px; }
+  .v2 .mis-plantas-fila .mp-arriba { flex-direction: column; gap: 4px; }
+}
+html body .app-main .v2 .mis-plantas-fila .mp-nombre > span > .etiqueta-espanol { font-family: "Lilita One", sans-serif !important; }
+html body .app-main .v2 .mis-plantas-fila .mp-nombre .etiqueta-shuar { font-family: "Nunito", system-ui, sans-serif !important; font-weight: 700; }
+html body .app-main .v2 .mis-plantas-cifras { margin-bottom: 20px !important; }
+
+/* ===== Catálogo de plantas, igual al mockup V2 ===== */
+@media (min-width: 992px) {
+  html body .app-main .v2 .catalogo-filtros > .row { display: grid; grid-template-columns: 2fr 1.15fr 1.15fr 1.15fr auto; gap: 14px; align-items: end; margin: 0; }
+  html body .app-main .v2 .catalogo-filtros > .row > * { width: auto; max-width: none; padding: 0; margin: 0; }
+}
+html body .app-main .v2 .catalogo-filtros .form-label { font-weight: 800; color: #3D2A16; }
+html body .app-main .v2 .catalogo-filtros .form-label .etiqueta-shuar { display: block; font-size: 11px; font-weight: 500; color: #8A7A62; }
+html body .app-main .v2 .catalogo-filtros .cf-botones .btn { white-space: nowrap; }
+html body .app-main .v2 .catalogo-filtros .cf-botones .btn svg { width: 16px; height: 16px; vertical-align: -3px; }
+html body .app-main .v2 .v2-resultados .catalogo-selector { gap: 2px; padding: 3px; border: 0; border-radius: 10px; background: #F1E8D6; box-shadow: none; }
+html body .app-main .v2 .v2-resultados .catalogo-selector .btn { border: 0 !important; border-radius: 8px; padding: 5px 14px; background: transparent !important; color: #6B5A44 !important; font-weight: 800; box-shadow: none !important; }
+html body .app-main .v2 .v2-resultados .catalogo-selector .btn.active { background: #fff !important; color: #2F5E1F !important; box-shadow: 0 1px 3px rgb(60 40 10 / .15) !important; }
+html body .app-main .v2 .v2-resultados .catalogo-selector .etiqueta-shuar { display: inline; margin-left: 4px; font-size: 11px; color: #8A7A62; }
+html body .app-main .v2 .v2-resultados .catalogo-resultados:not(.catalogo-lista) .planta-tarjeta { border: 2px solid #EFE5D2; border-radius: 14px; overflow: hidden; }
+html body .app-main .v2 .v2-resultados .catalogo-resultados:not(.catalogo-lista) .planta-imagen { aspect-ratio: 2 / 1; border-radius: 0; }
+html body .app-main .v2 .v2-resultados .catalogo-resultados:not(.catalogo-lista) .catalogo-ficha { justify-content: flex-start; gap: 8px; padding: 12px 12px 14px; }
+html body .app-main .v2 .v2-resultados .catalogo-nombre { font-family: "Lilita One", sans-serif !important; font-size: 18px; color: #2F4A1A; }
+html body .app-main .v2 .v2-resultados .catalogo-nombre .etiqueta-espanol { font-family: "Lilita One", sans-serif !important; }
+html body .app-main .v2 .v2-resultados .catalogo-nombre .etiqueta-shuar { display: inline !important; margin-left: 5px; font-family: "Nunito", system-ui, sans-serif !important; font-size: 13px; font-weight: 700; color: #8A7A62; }
+html body .app-main .v2 .v2-resultados .catalogo-identidad p { font-size: 13px; }
+html body .app-main .v2 .v2-resultados .catalogo-resultados:not(.catalogo-lista) .catalogo-accion { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: auto; }
+html body .app-main .v2 .v2-resultados .catalogo-region { display: inline-block; padding: 3px 10px; border: 0 !important; border-radius: 999px; background: #E3F1D2; color: #2F5E1F; font-size: 12px; font-weight: 800; }
+html body .app-main .v2 .v2-resultados .catalogo-resultados:not(.catalogo-lista) .catalogo-ver { margin-left: 0; font-weight: 800; color: #2F5E1F; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ===== Plantar · elegir planta, igual al mockup V2 ===== */
+html body .app-main .v2 .v2-cab-acciones a svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
+html body .app-main .v2 form.as-buscar { display: block; padding: 16px 18px; }
+html body .app-main .v2 form.as-buscar .form-label { font-weight: 800; color: #3D2A16; margin-bottom: 6px; }
+html body .app-main .v2 .as-buscar-fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+html body .app-main .v2 .as-buscar-fila input { flex: 0 1 260px; min-width: 0; }
+html body .app-main .v2 .as-buscar-fila .btn svg { width: 16px; height: 16px; vertical-align: -3px; }
+html body .app-main .v2 .as-rejilla { grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 14px; }
+html body .app-main .v2 .as-planta { align-items: stretch; gap: 2px; padding: 0 0 12px; border: 2px solid #EFE5D2; border-radius: 14px; overflow: hidden; background: #FFFEFA; text-align: left; }
+html body .app-main .v2 .as-planta img { height: 100px; border-radius: 0; margin-bottom: 8px; }
+html body .app-main .v2 .as-planta strong { padding: 0 12px; font-family: "Lilita One", sans-serif !important; font-weight: 400; font-size: 17px; color: #2F4A1A; }
+html body .app-main .v2 .as-planta strong .etiqueta-espanol { font-family: "Lilita One", sans-serif !important; }
+html body .app-main .v2 .as-planta strong .etiqueta-shuar { display: inline !important; margin-left: 4px; font-family: "Nunito", system-ui, sans-serif !important; font-size: 12px; font-weight: 700; color: #8A7A62; }
+html body .app-main .v2 .as-planta em { padding: 0 12px; font-size: 12.5px; font-weight: 600; color: #6B5A44; }
+html body .app-main .v2 .as-planta .as-estado { display: flex; align-items: center; gap: 6px; margin: 8px 12px 0; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
+html body .app-main .v2 .as-planta .as-estado svg { width: 13px; height: 13px; }
+.v2 .as-planta .as-ya-sembrada { background: #E3F1D2; color: #2F5E1F; }
+.v2 .as-planta .as-por-sembrar { background: #FDF0CF; color: #8A5A00; }
+@media (max-width: 575.98px) {
+  html body .app-main .v2 .as-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  html body .app-main .v2 .as-buscar-fila input { flex: 1 1 100%; }
+  html body .app-main .v2 .as-planta strong { font-size: 15px; }
+}
+
+/* ===== Ficha de especie, igual al mockup V2 ===== */
+html body .app-main #ficha-botanica .ficha-ruta { padding: 0; margin: 0 0 10px; background: none; font-size: 14px; }
+html body .app-main #ficha-botanica .ficha-ruta a { padding: 0; background: none; color: #2F5E1F; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+html body .app-main #ficha-botanica .ficha-ruta .breadcrumb-item + .breadcrumb-item::before { content: "/"; color: #6B5A44; padding-right: 4px; }
+html body .app-main #ficha-botanica .ficha-ruta .active { color: #6B5A44; }
+html body .app-main #ficha-botanica .fe-estado { display: flex; align-items: center; gap: 6px; margin: 0; padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+html body .app-main #ficha-botanica .fe-estado svg { width: 14px; height: 14px; }
+html body .app-main #ficha-botanica .fe-sembrada { background: #E3F1D2; color: #2F5E1F; }
+html body .app-main #ficha-botanica .fe-lista { background: #FDF0CF; color: #8A5A00; }
+html body .app-main #ficha-botanica .fe-cantidad { font-size: 13px; color: #6B5A44; }
+html body .app-main #ficha-botanica .btn svg { width: 16px; height: 16px; vertical-align: -3px; }
+html body .app-main #ficha-botanica .v2-cab-acciones { gap: 8px; }
+html body .app-main #ficha-botanica .ficha-indice a { display: inline-flex; align-items: center; }
+html body .app-main #ficha-botanica .ficha-informacion { display: flex; flex-direction: column; gap: 20px; }
+html body .app-main #ficha-botanica .ficha-informacion > .plantas-panel { margin: 0 !important; }
+html body .app-main #ficha-botanica .ficha-comunidad { display: flex; flex-direction: column; gap: 10px; }
+html body .app-main #ficha-botanica .ficha-comunidad > * { margin: 0; }
+html body .app-main #ficha-botanica .fe-cantidad-lado { font-size: 14px; color: #3D2A16; }
+html body .app-main #ficha-botanica .fe-region { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #E3F1D2; color: #2F5E1F; font-size: 13px; font-weight: 800; }
+html body .app-main #ficha-botanica .plantas-panel h3.h6 { margin: 14px 0 6px; font-family: "Nunito", system-ui, sans-serif !important; font-size: 15px; font-weight: 800; color: #2F5E1F; }
+html body .app-main #ficha-botanica .plantas-panel h3.h6:first-of-type { margin-top: 4px; }
+html body .app-main #ficha-botanica #usos .texto-documentado, html body .app-main #ficha-botanica #fuentes .texto-documentado { font-size: 14px; line-height: 1.6; color: #3D2A16; }
+html body .app-main #ficha-botanica #fuentes p.texto-documentado { white-space: pre-line; overflow-wrap: anywhere; }
+html body .app-main #ficha-botanica .fe-aviso { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px !important; padding: 10px 14px; border: 2px solid #F3DF9A; border-radius: 12px; background: #FFF8E1; font-size: 14px; font-weight: 700; color: #3D2A16; }
+html body .app-main #ficha-botanica .fe-aviso svg { flex: none; width: 17px; height: 17px; margin-top: 2px; }
+html body .app-main #ficha-botanica .fe-credito { margin-top: 10px !important; font-size: 12.5px; color: #8A7A62; }
+html body .app-main #ficha-botanica .fe-credito .texto-documentado { font-size: 12.5px !important; color: #8A7A62 !important; }
+html body .app-main #ficha-botanica .plantas-panel h3.h6 { font-weight: 800 !important; font-size: 15px !important; }
+
+/* ===== Integrantes de la comunidad, igual al mockup V2 ===== */
+html body .app-main .v2 .v2-rol { align-items: center; gap: 5px; white-space: nowrap; }
+html body .app-main .v2 .v2-rol svg { width: 13px; height: 13px; }
+html body .app-main .v2 .v2-enlace svg { width: 15px; height: 15px; vertical-align: -2px; margin-right: 3px; }
+html body .app-main .v2 th .etiqueta-shuar { display: inline !important; margin-left: 5px; font-size: 11px; text-transform: none; letter-spacing: 0; font-weight: 600; }
+html body .app-main .v2 form.v2-invitar { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+html body .app-main .v2 form.v2-invitar::before, html body .app-main .v2 form.v2-invitar::after { display: none !important; }
+html body .app-main .v2 form.v2-invitar .v2-campo-flex { flex: 0 1 240px; }
+html body .app-main .v2 form.v2-invitar .form-label { font-weight: 800; color: #3D2A16; }
+html body .app-main .v2 form.v2-invitar .btn svg { width: 16px; height: 16px; vertical-align: -3px; }
+html body .app-main .v2 .v2-panel-peligro.v2-panel-fila { display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; flex-wrap: wrap; }
+html body .app-main .v2 .v2-panel-peligro.v2-panel-fila > div:first-child { flex: 1 1 420px; }
+html body .app-main .v2 .v2-salir-acciones { display: flex; flex-direction: column; align-items: stretch; gap: 8px; min-width: 190px; }
+html body .app-main .v2 .v2-salir-acciones form { margin: 0; }
+html body .app-main .v2 .v2-salir-acciones form > .btn { width: 100%; }
+html body .app-main .v2 .v2-eliminar > summary { cursor: pointer; text-align: center; font-size: 13.5px; font-weight: 800; color: #B23A2B; text-decoration: underline; text-underline-offset: 3px; }
+html body .app-main .v2 .v2-eliminar[open] { max-width: 26rem; }
+@media (min-width: 992px) { html body .app-main .v2 .v2-dos-iguales:has(.v2-invitar) { grid-template-columns: 1.2fr 1fr; } }
+html body:not(:has(.al-portada)) .app-main .v2 section > form.v2-invitar { padding: 0 !important; margin: 0 !important; }
+@media (max-width: 767.98px) {
+  html body .app-main .v2 .v2-tabla-personas thead { display: none; }
+  html body .app-main .v2 .v2-tabla-personas, html body .app-main .v2 .v2-tabla-personas tbody { display: block; width: 100%; }
+  html body .app-main .v2 .v2-tabla-personas tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid #EFE5D2; }
+  html body .app-main .v2 .v2-tabla-personas td { display: block; padding: 0 !important; border: 0 !important; }
+  html body .app-main .v2 .v2-tabla-personas td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  html body .app-main .v2 .v2-tabla-personas td:nth-child(2) { grid-column: 1; grid-row: 2; padding-left: 38px !important; font-size: 12.5px; }
+  html body .app-main .v2 .v2-tabla-personas td:nth-child(3) { grid-column: 2; grid-row: 1 / 3; }
+  html body .app-main .v2 .v2-tabla-personas td:nth-child(4) { grid-column: 1 / -1; grid-row: 3; margin-top: 6px; }
+  html body .app-main .v2 .v2-tabla-personas td:nth-child(4) > div { justify-content: flex-start !important; }
+  html body .app-main .v2 .v2-tabla-personas td:nth-child(4):not(:has(div)) { display: none; }
+  html body .app-main .v2 .v2-salir-acciones { width: 100%; }
+}
+
+/* ===== Opciones del huerto con ilustración (tipos, suelos, cercas) ===== */
+html body .app-main .v2 .huerto-opcion img, html body .app-main .v2 .th-tarjeta img { display: block; width: 100%; height: 96px; object-fit: cover; border-radius: 0; margin: 0; background: #EEF6E4; }
+html body .app-main .v2 .v2-form-huerto fieldset .row { --bs-gutter-y: .75rem; --bs-gutter-x: .75rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 0; }
+html body .app-main .v2 .v2-form-huerto fieldset .row > [class*="col-"] { width: auto; max-width: none; padding: 0; margin: 0; }
+html body .app-main .v2 .v2-form-huerto fieldset .row:has(input[name="gruposCerramiento"]) { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+html body .app-main .v2 .huerto-opcion { display: flex; flex-direction: column; align-items: stretch; gap: 0; height: 100%; padding: 0 !important; overflow: hidden; border: 2px solid #E5DCCB !important; border-radius: 14px; position: relative; }
+html body .app-main .v2 .huerto-opcion:hover { border-color: #5DA332 !important; }
+html body .app-main .v2 .huerto-opcion .card-body { padding: 8px 10px 10px !important; text-align: left; }
+html body .app-main .v2 .btn-check:checked ~ .huerto-opcion { border-color: #2F5E1F !important; background: #E3F1D2 !important; box-shadow: 0 0 0 2px #2F5E1F inset !important; }
+html body .app-main .v2 .btn-check:checked ~ .huerto-opcion .opcion-seleccionada { display: inline-flex !important; position: absolute; top: 6px; right: 6px; margin: 0; padding: 2px 8px; border-radius: 999px; background: #2F5E1F; color: #fff; font-size: 11px; font-weight: 800; }
+html body .app-main .v2 .th-rejilla { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+html body .app-main .v2 .th-tarjeta { display: flex; flex-direction: column; padding: 0 0 10px; overflow: hidden; border: 2px solid #E5DCCB; border-radius: 14px; }
+html body .app-main .v2 .th-tarjeta img { margin-bottom: 8px; }
+html body .app-main .v2 .th-tarjeta strong, html body .app-main .v2 .th-tarjeta small { padding: 0 10px; }
+html body .app-main .v2 .th-opcion input:checked + .th-tarjeta { box-shadow: 0 0 0 2px #2F5E1F inset; }
+@media (max-width: 575.98px) {
+  html body .app-main .v2 .v2-form-huerto fieldset .row, html body .app-main .v2 .th-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  html body .app-main .v2 .huerto-opcion img, html body .app-main .v2 .th-tarjeta img { height: 80px; }
+}
+html body .app-main .v2 .v2-form-huerto fieldset .row { gap: 12px; }
+html body .app-main .v2 .btn-check:checked ~ .huerto-opcion .opcion-seleccionada { width: auto !important; height: auto !important; font-size: 11px !important; padding: 2px 8px !important; background: #2F5E1F !important; }
+/* Igual a las tarjetas del mockup «Crear comunidad»: imagen redondeada dentro de la tarjeta */
+html body .app-main .v2 .huerto-opcion { padding: 10px !important; gap: 6px; background: #fff !important; }
+html body .app-main .v2 .huerto-opcion img { height: 86px; border-radius: 10px; }
+html body .app-main .v2 .huerto-opcion .card-body { padding: 0 !important; font-size: 14px; color: #2F3B1F; }
+html body .app-main .v2 .btn-check:checked ~ .huerto-opcion { border-color: #5DA332 !important; background: #F1F7E6 !important; box-shadow: none !important; }
+html body .app-main .v2 .btn-check:checked ~ .huerto-opcion .opcion-seleccionada { top: 8px; right: 8px; background: #5DA332 !important; }
+
+/* ===== Datos de la comunidad y del huerto, con el estilo del mockup «Crear comunidad y huerta» ===== */
+html body .app-main .v2 .v2-form-huerto fieldset.v2-grupo .row { display: flex; gap: 0; --bs-gutter-x: 14px; --bs-gutter-y: 12px; margin: 0 calc(var(--bs-gutter-x) * -.5); margin-top: calc(var(--bs-gutter-y) * -1); }
+html body .app-main .v2 .v2-form-huerto fieldset.v2-grupo .row > [class*="col-"] { padding: 0 calc(var(--bs-gutter-x) * .5); margin-top: var(--bs-gutter-y); }
+html body .app-main .v2 .v2-form-huerto fieldset.v2-grupo .row > .col-12 { flex: 0 0 100%; width: 100%; }
+@media (min-width: 768px) {
+  html body .app-main .v2 .v2-form-huerto fieldset.v2-grupo .row > .col-md-6 { flex: 0 0 50%; width: 50%; }
+  html body .app-main .v2 .v2-form-huerto fieldset.v2-grupo .row > .col-md-4 { flex: 0 0 33.333%; width: 33.333%; }
+}
+@media (max-width: 767.98px) { html body .app-main .v2 .v2-form-huerto fieldset.v2-grupo .row > [class*="col-"] { flex: 0 0 100%; width: 100%; } }
+html body .app-main .v2 .v2-form-huerto legend { font-size: 19px !important; margin: 0 0 8px !important; }
+html body .app-main .v2 .v2-form-huerto legend .etiqueta-shuar { font-size: 13px; color: #8A7F6E; margin-left: 4px; }
+html body .app-main .v2 .v2-form-huerto .form-label { margin-bottom: 5px; font-size: 13.5px; font-weight: 800; color: #5A3414; }
+html body .app-main .v2 .v2-form-huerto .form-label .etiqueta-shuar { display: block; font-size: 11px; font-weight: 600; color: #8A7F6E; }
+html body .app-main .v2 .v2-form-huerto .form-control, html body .app-main .v2 .v2-form-huerto .form-select { padding: 9px 12px; border: 2px solid #D9C7A3 !important; border-radius: 12px; background-color: #fff; font-size: 14px; font-weight: 600; color: #3A2E1F; box-shadow: none !important; }
+html body .app-main .v2 .v2-form-huerto .form-control:focus, html body .app-main .v2 .v2-form-huerto .form-select:focus { border-color: #5DA332 !important; box-shadow: 0 0 0 3px rgb(93 163 50 / .2) !important; }
+html body .app-main .v2 .v2-form-huerto textarea.form-control { font-weight: 500; }
+html body .app-main .v2 .v2-form-huerto .form-text { font-size: 12px; font-weight: 700; color: #7A6A55; }
+html body .app-main .v2 .v2-form-huerto > .v2-form-sep { flex: 0 0 100%; width: 100%; margin: 4px 0; border: 0; border-top: 2px dashed #E5DCCB; opacity: 1; }
+html body .app-main .v2 .v2-form-huerto fieldset > p.small { margin-bottom: 10px; font-size: 13px; color: #7A6A55 !important; }
+html body .app-main .v2 .v2-form-botones { display: flex; gap: 10px; flex-wrap: wrap; }
+html body .app-main .v2 .v2-form-botones .btn svg { width: 16px; height: 16px; vertical-align: -3px; }
+html body .app-main .v2 .v2-form-botones .btn-outline-success { border: 2px solid #5DA332 !important; background: #fff !important; color: #2F5E1F !important; font-weight: 800; border-radius: 12px; }
+html body .app-main .v2 .v2-form-botones .btn-outline-success .etiqueta-shuar { font-size: 11.5px; opacity: .8; }
+html body .app-main .v2 .v2-form-botones { align-items: center; }
+html body .app-main .v2 .v2-form-nota { font-size: 13px; color: #5A3414; display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; }
+html body .app-main .v2 .v2-form-nota svg { width: 16px; height: 16px; flex: none; }
+html body .app-main .v2 .v2-panel-bloque:has(.v2-form-huerto) { padding: 20px 22px; }
+html body .app-main .v2 .v2-form-huerto legend .etiqueta-shuar { display: inline !important; }
+html body .app-main .v2 .v2-form-huerto > .v2-form-sep { margin: 14px 0 6px !important; }
+
+/* Invitaciones a comunidades (mockup V2) */
+html body .app-main .v2 .v2-invitacion { padding: 16px 18px; gap: 16px; }
+html body .app-main .v2 .v2-invitacion-icono { width: 48px; height: 48px; flex: none; border-radius: 12px; background: #E8F3DA; color: #2F5E1F; display: inline-flex; align-items: center; justify-content: center; }
+html body .app-main .v2 .v2-invitacion-icono svg { width: 22px; height: 22px; }
+html body .app-main .v2 h2.v2-invitacion-titulo { font: 400 20px "Lilita One", "Nunito", sans-serif !important; color: #2F5E1F !important; }
+html body .app-main .v2 .v2-invitacion-texto p { font-size: 13.5px; color: #5A3414; }
+html body .app-main .v2 .v2-invitacion-acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+html body .app-main .v2 .v2-invitacion-acciones form { margin: 0; }
+html body .app-main .v2 .v2-invitacion-acciones .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 10px; font-weight: 800; padding: 7px 16px; }
+html body .app-main .v2 .v2-invitacion-acciones .btn svg { width: 16px; height: 16px; flex: none; }
+html body .app-main .v2 .v2-invitacion-acciones .btn-outline-danger { background: #fff !important; border: 2px solid #D9826A !important; color: #B0442A !important; }
+html body .app-main .v2 .v2-invitacion-acciones .btn-outline-danger:hover { background: #FDF0EC !important; }
+html body .app-main .v2 .v2-invitacion-acciones .etiqueta-shuar { font-size: 11.5px; opacity: .85; }
+html body .app-main .v2 .v2-nota svg { width: 16px; height: 16px; flex: none; }
+html body .app-main .v2 .v2-lista-invitaciones + .v2-nota, html body .app-main .v2 .v2-invitaciones-vacio + .v2-nota { margin-top: 14px !important; }
+html body .app-main .v2 .v2-invitaciones-volver { margin-top: 0; }
+@media (max-width: 575.98px) {
+  html body .app-main .v2 .v2-invitacion { align-items: flex-start; }
+  html body .app-main .v2 .v2-invitacion-texto { min-width: 0; flex: 1 1 calc(100% - 64px); }
+  html body .app-main .v2 .v2-invitacion-acciones { width: 100%; }
+  html body .app-main .v2 .v2-invitacion-acciones form { flex: 1; }
+  html body .app-main .v2 .v2-invitacion-acciones .btn { width: 100%; justify-content: center; }
+}

@@ -5,6 +5,10 @@
 
     // 1) Barra superior: marca la página actual (el enlace más específico que coincida con la ruta).
     var ruta = window.location.pathname.replace(/\/+$/, '') || '/';
+    // El asistente para plantar pertenece a la sección Plantas.
+    ruta = ruta.replace(/\/gestor\/plantar(\/|$)/, '/gestor/plantas$1');
+    // Integrantes es parte de «Mi comunidad».
+    ruta = ruta.replace(/^\/gestor\/(integrantes|huerto)$/, '/gestor');
     var mejor = null;
     document.querySelectorAll('.al-nav-principal a.nav-link, .al-nav-principal a.dropdown-item').forEach(function (a) {
         var destino = (a.getAttribute('href') || '').replace(/\/+$/, '') || '/';

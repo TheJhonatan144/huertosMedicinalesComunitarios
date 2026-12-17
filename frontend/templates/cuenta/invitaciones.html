@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/base :: pagina('Invitaciones', ~{::section})}">
 <body><section class="v2">
-    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-enviar')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Únete a una comunidad</p><h1>Invitaciones a comunidades</h1><p class="v2-cab-bajada">Acepta la invitación de la comunidad a la que quieres pertenecer. Solo puedes estar en una a la vez.</p></div></div></header>
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-comunidad')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Unirme a una comunidad</p><h1>Invitaciones a comunidades</h1><p class="v2-cab-bajada">Acepta la invitación de la comunidad a la que quieres pertenecer. Solo puedes estar en una a la vez.</p></div></div></header>
     <div th:if="${error}" class="alert alert-warning" role="alert" th:text="${error}"></div>
-    <p class="v2-panel mb-0" th:if="${invitaciones.isEmpty()}">No tienes invitaciones pendientes.</p>
     <ul class="v2-lista-invitaciones" th:unless="${invitaciones.isEmpty()}">
         <li class="v2-invitacion" th:each="i : ${invitaciones}">
-            <span class="v2-atajo-icono" th:insert="~{fragmentos/cabecera :: icono('i-comunidad')}"></span>
+            <span class="v2-invitacion-icono" th:insert="~{fragmentos/cabecera :: icono('i-comunidad')}"></span>
             <div class="v2-invitacion-texto"><h2 class="v2-invitacion-titulo" th:text="${i.comunidad()}">Comunidad</h2>
-                <p class="mb-0" th:if="${i.tipo().name() == 'PARTICIPANTE'}">Invitación de <strong th:text="${i.invitador()}">Gestor</strong> para participar como integrante.</p>
-                <p class="mb-0" th:if="${i.tipo().name() == 'TRASPASO_GESTOR'}">El gestor <strong th:text="${i.invitador()}">Gestor</strong> te propone asumir la gestión de esta comunidad.</p>
+                <p class="mb-0" th:if="${i.tipo().name() == 'PARTICIPANTE'}">Invitación de <strong th:text="${i.invitador()}">Gestor</strong> (gestor)<th:block th:if="${i.creadaEn() != null}"> · <span th:text="${#temporals.format(i.creadaEn(), 'dd/MM/yyyy')}">13/12/2026</span></th:block></p>
+                <p class="mb-0" th:if="${i.tipo().name() == 'TRASPASO_GESTOR'}">El gestor <strong th:text="${i.invitador()}">Gestor</strong> te propone asumir la gestión de esta comunidad<th:block th:if="${i.creadaEn() != null}"> · <span th:text="${#temporals.format(i.creadaEn(), 'dd/MM/yyyy')}">13/12/2026</span></th:block></p>
             </div>
-            <div class="d-flex gap-2 flex-wrap">
-                <form th:action="@{/cuenta/invitaciones/{id}/aceptar(id=${i.id()})}" method="post"><button class="btn btn-huerto btn-sm" type="submit"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Aceptar', 'aceptar')}">Aceptar</span></button></form>
-                <form th:action="@{/cuenta/invitaciones/{id}/rechazar(id=${i.id()})}" method="post"><button class="btn btn-outline-danger btn-sm" type="submit"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Rechazar', 'rechazar')}">Rechazar</span></button></form>
+            <div class="v2-invitacion-acciones">
+                <form th:action="@{/cuenta/invitaciones/{id}/aceptar(id=${i.id()})}" method="post"><button class="btn btn-huerto" type="submit"><span th:replace="~{fragmentos/cabecera :: icono('i-aprobado')}"></span> <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Aceptar', 'aceptar')}">Aceptar</span></button></form>
+                <form th:action="@{/cuenta/invitaciones/{id}/rechazar(id=${i.id()})}" method="post"><button class="btn btn-outline-danger" type="submit"><span th:replace="~{fragmentos/cabecera :: icono('i-rechazado')}"></span> <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Rechazar', 'rechazar')}">Rechazar</span></button></form>
             </div>
         </li>
     </ul>
-    <p class="v2-nota">Si ya perteneces a otra comunidad, primero debes dejarla para aceptar una invitación.</p>
+    <p class="v2-nota v2-invitaciones-nota"><span th:replace="~{fragmentos/cabecera :: icono('i-info')}"></span> <span><th:block th:if="${invitaciones.isEmpty()}"><strong>Sin invitaciones:</strong> No tienes invitaciones pendientes. </th:block>Si ya perteneces a otra comunidad, primero debes dejarla para aceptar una invitación.</span></p>
+    <div class="v2-form-botones v2-invitaciones-volver"><a class="btn btn-outline-success" th:href="@{/panel}"><span th:replace="~{fragmentos/cabecera :: icono('i-volver')}"></span> <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Volver', 'volver')}">Volver</span></a></div>
 </section></body></html>
