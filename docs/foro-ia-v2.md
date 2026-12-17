@@ -24,7 +24,7 @@
 
 1. En Google AI Studio (aistudio.google.com) crear una clave de API (plan gratuito).
 2. Elegir un modelo pequeño de la lista (por ejemplo uno «Flash-Lite») y copiar su nombre exacto. Los nombres cambian con el tiempo, por eso no está fijo en el código.
-3. Definir `FORO_IA_CLAVE` y `FORO_IA_MODELO`: en local como variables de entorno y en Render en el panel del servicio.
+3. Definir `FORO_IA_CLAVE` y `FORO_IA_MODELO`: en local, en el archivo `.env` que usa Docker Compose; en Render, en el panel del servicio.
 4. Ejecutar las 15 preguntas de [pruebas-ia-foro-v2.md](pruebas-ia-foro-v2.md) y registrar cómo responde.
 
 Notas:

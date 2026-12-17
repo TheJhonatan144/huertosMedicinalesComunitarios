@@ -16,12 +16,15 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class ForoRepository {
     private static final String TEMAS = """
-            SELECT t.id, t.titulo, t.texto, u.nombre_completo, t.creado_en
+            SELECT t.id, t.titulo, t.texto, u.nombre_completo, t.creado_en,
+                   (SELECT COUNT(*) FROM foro_respuesta r WHERE r.tema_id = t.id AND r.visible) AS respuestas,
+                   EXISTS (SELECT 1 FROM foro_respuesta r WHERE r.tema_id = t.id AND r.visible AND r.generada_ia) AS respuesta_ia
             FROM foro_tema t JOIN usuario u ON u.id = t.autor_id
             """;
     private static final RowMapper<Tema> TEMA = (fila, numero) -> new Tema(
             fila.getLong("id"), fila.getString("titulo"), fila.getString("texto"),
-            fila.getString("nombre_completo"), fila.getTimestamp("creado_en").toInstant());
+            fila.getString("nombre_completo"), fila.getTimestamp("creado_en").toInstant(),
+            fila.getLong("respuestas"), fila.getBoolean("respuesta_ia"));
 
     private final JdbcClient jdbc;
 

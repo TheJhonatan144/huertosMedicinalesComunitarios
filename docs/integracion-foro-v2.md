@@ -36,4 +36,4 @@ Para comprobar el módulo integrado, ejecutar FOR-01 a FOR-10 del [plan de prueb
 
 ## Orden de migración para V2
 
-En Develop el foro usa `2026121501` y los retos, la racha y las insignias de Eliana usan `2026121502`. Al unir la rama del foro se conservó esa numeración, porque ya estaba aplicada en las bases que parten de Develop; el contenido de ambas migraciones no cambió. Si un entorno de pruebas desechable ejecutó la numeración anterior de esta rama (retos en `2026121501` y foro en `2026121502`), usar un esquema nuevo.
+En Develop el foro usa `2026121501` y los retos, la racha y las insignias usan `2026121502`. Se conserva esa numeración porque ya está aplicada en las bases que parten de Develop; las versiones deben ser únicas para que Flyway pueda arrancar. Si un entorno de pruebas desechable ejecutó la numeración anterior de esta rama (retos en `2026121501` y foro en `2026121502`), usar un esquema nuevo.

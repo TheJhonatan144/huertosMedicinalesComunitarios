@@ -7,7 +7,8 @@ import java.util.List;
 public final class ContenidoForo {
     private ContenidoForo() {}
 
-    public record Tema(long id, String titulo, String texto, String autor, Instant creadoEn) {
+    public record Tema(long id, String titulo, String texto, String autor, Instant creadoEn,
+                       long respuestas, boolean respuestaIa) {
         public String fecha() { return Fechas.hora(creadoEn); }
     }
 
