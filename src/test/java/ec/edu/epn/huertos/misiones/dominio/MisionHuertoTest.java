@@ -26,6 +26,13 @@ class MisionHuertoTest {
     }
 
     @Test
+    void unRetoPeriodicoCompletadoQuedaEnEsperaHastaElSiguientePeriodo() {
+        mision.iniciar(30L);
+        mision.completarYEsperar();
+        assertThat(mision.getEstado()).isEqualTo(EstadoMision.ENFRIAMIENTO);
+    }
+
+    @Test
     void unRechazoPermiteReenviarLaMismaActividad() {
         mision.iniciar(30L);
         mision.rechazar();

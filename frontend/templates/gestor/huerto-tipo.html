@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Tipo de huerto', ~{::#tipo-huerto})}">
+<body>
+<section id="tipo-huerto">
+    <h1 class="h2">¿Cómo es tu huerto?</h1>
+    <p class="text-muted">Toca un tipo de huerto y míralo arriba. En la cerca puedes marcar varias.</p>
+
+    <div class="e3d-zona th-previa">
+        <div class="e3d-marco">
+            <div class="e3d-host" data-e3d="huerto" data-vista="previa"
+                 th:attr="data-disenos=${elegido},data-cercas=${#strings.listJoin(cercadas, ',')}"></div>
+        </div>
+        <div class="e3d-respaldo"></div>
+    </div>
+
+    <form th:action="@{/gestor/huerto/tipo}" method="post" data-tipo-form data-una-vez>
+        <fieldset th:each="grupo : ${cultivos}">
+            <legend class="h5" th:text="${grupo.nombre()}">En la tierra</legend>
+            <div class="th-rejilla">
+                <label class="th-opcion" th:each="op : ${grupo.opciones()}">
+                    <input type="radio" name="diseno" required th:value="${op.codigo()}" th:checked="${op.codigo() == elegido}">
+                    <span class="th-tarjeta">
+                        <img th:src="@{|/img/huerto/disenos/${op.codigo()}.jpg|}" alt="" loading="lazy" width="320" height="220">
+                        <strong th:text="${op.nombre()}">Surcos</strong>
+                        <small th:text="${op.detalle()}">Zanjas en línea</small>
+                    </span>
+                </label>
+            </div>
+        </fieldset>
+        <fieldset>
+            <legend class="h5">Cerca</legend>
+            <div class="th-rejilla">
+                <label class="th-opcion" th:each="op : ${cercas}">
+                    <input type="checkbox" name="cercas" th:value="${op.codigo()}" th:checked="${cercadas.contains(op.codigo())}">
+                    <span class="th-tarjeta">
+                        <img th:src="@{|/img/huerto/cerramientos/${op.codigo()}.jpg|}" alt="" loading="lazy" width="320" height="220">
+                        <strong th:text="${op.nombre()}">Natural</strong>
+                        <small th:text="${op.detalle()}">Caña guadua</small>
+                    </span>
+                </label>
+            </div>
+        </fieldset>
+        <div class="th-guardar">
+            <button class="btn btn-huerto btn-lg" type="submit">Guardar mi huerto</button>
+            <a class="btn btn-outline-success" th:href="@{/gestor}">Cancelar</a>
+        </div>
+    </form>
+    <script th:src="@{/vendor/three/three.min.js}"></script>
+    <script th:src="@{/js/juego3d.js(v='7')}"></script>
+</section>
+</body>
+</html>

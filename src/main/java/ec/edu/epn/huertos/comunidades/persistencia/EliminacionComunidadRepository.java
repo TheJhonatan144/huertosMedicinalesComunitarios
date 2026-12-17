@@ -54,7 +54,21 @@ public class EliminacionComunidadRepository {
         em.createNativeQuery("delete from asignacion_revisor where comunidad_id=:id")
                 .setParameter("id", comunidadId)
                 .executeUpdate();
+        em.createNativeQuery("delete from insignia_otorgada where comunidad_id=:id")
+                .setParameter("id", comunidadId)
+                .executeUpdate();
+        // Misiones y actividades se referencian entre sí: se separan antes de borrar unas y otras.
+        em.createNativeQuery(
+                        "update mision_huerto m set actividad_id = null from huerto h where"
+                                + " m.huerto_id=h.id and h.comunidad_id=:id")
+                .setParameter("id", comunidadId)
+                .executeUpdate();
         em.createNativeQuery("delete from actividad where comunidad_id=:id")
+                .setParameter("id", comunidadId)
+                .executeUpdate();
+        em.createNativeQuery(
+                        "delete from mision_huerto m using huerto h where m.huerto_id=h.id and"
+                                + " h.comunidad_id=:id")
                 .setParameter("id", comunidadId)
                 .executeUpdate();
         em.createNativeQuery(

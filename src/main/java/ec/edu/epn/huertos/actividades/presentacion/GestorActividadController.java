@@ -6,6 +6,7 @@ import ec.edu.epn.huertos.actividades.dominio.TipoActividad;
 import ec.edu.epn.huertos.autenticacion.aplicacion.UsuarioAutenticado;
 import ec.edu.epn.huertos.compartido.dominio.Fechas;
 import ec.edu.epn.huertos.compartido.dominio.ReglaNegocioException;
+import ec.edu.epn.huertos.gamificacion.aplicacion.RachaServicio;
 import ec.edu.epn.huertos.huertos.aplicacion.HuertosConsultaServicio;
 import ec.edu.epn.huertos.misiones.aplicacion.MisionServicio;
 import jakarta.validation.Valid;
@@ -28,13 +29,16 @@ public class GestorActividadController {
     private final ec.edu.epn.huertos.actividades.aplicacion.ConsultaActividadServicio detalles;
     private final HuertosConsultaServicio huertos;
     private final MisionServicio misiones;
+    private final RachaServicio rachas;
 
     public GestorActividadController(ActividadServicio actividades, ec.edu.epn.huertos.actividades.aplicacion.ConsultaActividadServicio detalles,
-                                     HuertosConsultaServicio huertos, MisionServicio misiones) {
+                                     HuertosConsultaServicio huertos, MisionServicio misiones,
+                                     RachaServicio rachas) {
         this.actividades = actividades;
         this.detalles = detalles;
         this.huertos = huertos;
         this.misiones = misiones;
+        this.rachas = rachas;
     }
 
     @GetMapping("/gestor/actividades")
@@ -47,6 +51,7 @@ public class GestorActividadController {
     String misiones(@AuthenticationPrincipal UsuarioAutenticado usuario, Model model) {
         Long huertoId = huertos.huertoDeGestor(usuario.getId()).getId();
         model.addAttribute("misiones", misiones.listarParaHuerto(huertoId));
+        model.addAttribute("racha", rachas.estado(huertos.comunidadDeGestor(usuario.getId()).id()));
         return "gestor/misiones";
     }
 

@@ -9,26 +9,18 @@
       <link rel="stylesheet" th:href="@{/css/publico.css}" />
       <link rel="stylesheet" th:href="@{/css/portada.css(v='20261111')}" />
 
-      <!-- ===== Portada a pantalla completa: fotografía de la Amazonía ecuatoriana al atardecer ===== -->
+      <!-- ===== Portada a pantalla completa: fotografía enmarcada de un huerto comunitario ===== -->
       <header class="al-portada" id="portada" data-seccion="Inicio">
         <div class="al-escena">
-          <picture>
-            <source
-              type="image/webp"
-              th:srcset="|@{/img/portada/amazonia-800.webp} 800w, @{/img/portada/amazonia-1280.webp} 1280w, @{/img/portada/amazonia-1920.webp} 1920w, @{/img/portada/amazonia-2880.webp} 2880w|"
-              sizes="100vw"
-            />
-            <img
-              class="al-foto"
-              th:src="@{/img/portada/amazonia-1920.jpg}"
-              alt="Vista aérea de un río que serpentea entre la selva amazónica al atardecer, con el sol sobre el horizonte"
-              width="1920"
-              height="1076"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </picture>
-          <div class="al-resplandor" aria-hidden="true"></div>
+          <img
+            class="al-foto"
+            th:src="@{/img/portada/huerto-comunitario.jpg}"
+            alt="Niños y voluntarios sembrando juntos en un huerto comunitario"
+            width="1536"
+            height="1074"
+            fetchpriority="high"
+            decoding="async"
+          />
         </div>
         <div class="al-velo" aria-hidden="true"></div>
 

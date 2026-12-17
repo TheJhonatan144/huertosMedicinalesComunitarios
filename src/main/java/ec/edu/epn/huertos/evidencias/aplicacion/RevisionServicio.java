@@ -20,6 +20,7 @@ import ec.edu.epn.huertos.evidencias.dominio.Revision;
 import ec.edu.epn.huertos.evidencias.persistencia.EnvioEvidenciaRepository;
 import ec.edu.epn.huertos.evidencias.persistencia.RevisionRepository;
 import ec.edu.epn.huertos.gamificacion.aplicacion.GamificacionServicio;
+import ec.edu.epn.huertos.gamificacion.aplicacion.LogrosServicio;
 import ec.edu.epn.huertos.misiones.aplicacion.MisionServicio;
 import java.util.List;
 import java.util.Map;
@@ -47,12 +48,13 @@ public class RevisionServicio {
     private final GamificacionServicio gamificacion;
     private final DetalleActividadServicio detalles;
     private final MisionServicio misiones;
+    private final LogrosServicio logros;
 
     public RevisionServicio(AutorizacionServicio autorizacion, ComunidadServicio comunidades,
                             ActividadRepository actividades, ActividadParticipanteRepository participantes,
                             EnvioEvidenciaRepository envios, RevisionRepository revisiones, UsuarioRepository usuarios,
                             GamificacionServicio gamificacion, DetalleActividadServicio detalles,
-                            MisionServicio misiones) {
+                            MisionServicio misiones, LogrosServicio logros) {
         this.autorizacion = autorizacion;
         this.comunidades = comunidades;
         this.actividades = actividades;
@@ -63,6 +65,7 @@ public class RevisionServicio {
         this.gamificacion = gamificacion;
         this.detalles = detalles;
         this.misiones = misiones;
+        this.logros = logros;
     }
 
     public record ItemBandeja(Long envioId, Long actividadId, String comunidad, String tipo, String registradaPor,
@@ -152,6 +155,11 @@ public class RevisionServicio {
         boolean recompensa = decision == EstadoRevision.APROBADA && gamificacion.otorgar(actividad);
         if (actividad.getMisionHuertoId() != null) {
             misiones.completarPorActividad(actividad.getId(), decision == EstadoRevision.APROBADA);
+        }
+        if (decision == EstadoRevision.APROBADA) {
+            // Las consultas de logros leen la misión y la actividad ya guardadas.
+            revisiones.flush();
+            logros.registrarAprobacion(actividad);
         }
         revisiones.flush();
         return new Resultado(decision, recompensa);

@@ -8,6 +8,8 @@ import ec.edu.epn.huertos.comunidades.aplicacion.FormularioInvitacion;
 import ec.edu.epn.huertos.comunidades.aplicacion.IntegranteVista;
 import ec.edu.epn.huertos.evidencias.dominio.EstadoRevision;
 import ec.edu.epn.huertos.gamificacion.aplicacion.GamificacionServicio;
+import ec.edu.epn.huertos.gamificacion.aplicacion.InsigniaServicio;
+import ec.edu.epn.huertos.gamificacion.aplicacion.RachaServicio;
 import ec.edu.epn.huertos.huertos.aplicacion.HuertoVirtualServicio;
 import ec.edu.epn.huertos.huertos.aplicacion.HuertosConsultaServicio;
 import jakarta.servlet.http.HttpServletRequest;
@@ -36,16 +38,21 @@ public class GestorPanelController {
     private final GamificacionServicio gamificacion;
     private final ec.edu.epn.huertos.autenticacion.aplicacion.SesionServicio sesiones;
     private final HuertoVirtualServicio huertoVirtual;
+    private final RachaServicio rachas;
+    private final InsigniaServicio insignias;
 
     public GestorPanelController(ComunidadServicio comunidades, HuertosConsultaServicio huertos, ActividadServicio actividades,
                                  GamificacionServicio gamificacion, ec.edu.epn.huertos.autenticacion.aplicacion.SesionServicio sesiones,
-                                 HuertoVirtualServicio huertoVirtual) {
+                                 HuertoVirtualServicio huertoVirtual, RachaServicio rachas,
+                                 InsigniaServicio insignias) {
         this.comunidades = comunidades;
         this.huertos = huertos;
         this.actividades = actividades;
         this.gamificacion = gamificacion;
         this.sesiones = sesiones;
         this.huertoVirtual = huertoVirtual;
+        this.rachas = rachas;
+        this.insignias = insignias;
     }
 
     @GetMapping("/gestor")
@@ -69,6 +76,12 @@ public class GestorPanelController {
         model.addAttribute("pendientes", lista.stream().filter(a -> a.estado() == EstadoRevision.PENDIENTE).count());
         model.addAttribute("rechazadas", lista.stream().filter(a -> a.estado() == EstadoRevision.RECHAZADA).count());
         model.addAttribute("aprobadas", lista.stream().filter(a -> a.estado() == EstadoRevision.APROBADA).count());
+        model.addAttribute("racha", rachas.estado(comunidad.getId()));
+        model.addAttribute("insignias", insignias.individuales(gestor.getId()));
+        model.addAttribute("insigniasComunidad", insignias.comunitarias(comunidad.getId()));
+        // El aviso de insignias nuevas se muestra una sola vez: las listas ya se leyeron.
+        insignias.marcarVistasDeIntegrante(gestor.getId());
+        insignias.marcarVistasDeComunidad(comunidad.getId());
         return "gestor/panel";
     }
 

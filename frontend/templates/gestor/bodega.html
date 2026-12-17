@@ -11,6 +11,14 @@
   Los dibujos están en /img/huerto/escena-objetos.svg (símbolos b-*). Las acciones (editar/eliminar) siguen siendo
   el mismo enlace y el mismo formulario con CSRF de siempre; solo cambian de lugar. Estilos: css/bodega.css.
 -->
+<div class="e3d-zona" th:unless="${articulos.isEmpty()}">
+    <div class="e3d-marco">
+        <div class="e3d-host" data-e3d="bodega"></div>
+        <p class="e3d-pista">Arrastra para girar la bodega. Toca un artículo para editarlo o eliminarlo.</p>
+        <div class="e3d-ficha" aria-live="polite"><p>Toca una figura para ver los detalles.</p></div>
+    </div>
+    <!-- Sin WebGL: el galpón en 2D, con las mismas acciones -->
+    <div class="e3d-respaldo">
 <div class="bd-galpon" th:classappend="${articulos.isEmpty()} ? 'bd-vacio'">
     <div class="bd-hud" th:unless="${articulos.isEmpty()}">
         <span class="bd-total" th:with="unidades=${#aggregates.sum(articulos.![cantidad])}">
@@ -29,5 +37,12 @@
 
     <svg class="bd-raton" aria-hidden="true"><use th:href="@{/img/huerto/escena-objetos.svg#raton}"/></svg>
 </div>
+    </div>
+</div>
+
+<th:block th:unless="${articulos.isEmpty()}">
+    <script th:src="@{/vendor/three/three.min.js}"></script>
+    <script th:src="@{/js/juego3d.js(v='7')}"></script>
+</th:block>
 
 </section></body></html>

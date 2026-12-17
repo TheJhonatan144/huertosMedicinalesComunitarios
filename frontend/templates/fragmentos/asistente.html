@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Barra de pasos del asistente para plantar. Uso: ~{fragmentos/asistente :: pasos(numeroDePaso)} -->
+<ol class="as-pasos" th:fragment="pasos(actual)" aria-label="Pasos para plantar">
+    <li th:each="nombre, i : ${ {'Elige la planta', '¿Cuántas?', '¡Listo!'} }"
+        th:classappend="${i.count == actual} ? 'actual' : (${i.count < actual} ? 'hecho' : '')"
+        th:attr="aria-current=${i.count == actual} ? 'step' : null">
+        <b th:text="${i.count}">1</b><span th:text="${nombre}">Elige la planta</span>
+    </li>
+</ol>
+</body>
+</html>
