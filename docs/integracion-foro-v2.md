@@ -27,7 +27,7 @@
 
 ## Puntos de integración con Dylan
 
-1. Revisar la [migración del foro](../src/main/resources/db/migration/V2026121502__foro_ariel.sql) y reutilizar sus tablas, claves y visibilidad. Si se necesita modificar el esquema después de aplicarla, añadir una migración posterior.
+1. Revisar la [migración del foro](../src/main/resources/db/migration/V2026121501__foro_ariel.sql) y reutilizar sus tablas, claves y visibilidad. Si se necesita modificar el esquema después de aplicarla, añadir una migración posterior.
 2. Conservar `ForoServicio.publicarTema` como entrada de escritura. Invocar el generador después de que confirme el guardado. Si el método se llama dentro de otra transacción, diferir el llamado hasta que esa transacción confirme. Un rechazo por cupo o validación no debe iniciar una consulta a la IA.
 3. Persistir la respuesta automática con `generada_ia = true` y `autor_id = NULL`. El hilo ya distingue esas filas y coloca la respuesta automática antes de las humanas. Queda por conectar el generador, gestionar el plazo de 20 segundos y mostrar el aviso si falla.
 4. Antes de habilitar el proveedor, verificar con datos sintéticos que los datos del perfil y los datos personales escritos en la consulta no salen de la aplicación, como exige RNF-IA-01.
@@ -36,4 +36,4 @@ Para comprobar el módulo integrado, ejecutar FOR-01 a FOR-10 del [plan de prueb
 
 ## Orden de migración para V2
 
-Eliana usa `2026121501` para retos, racha e insignias. El foro pasa a `2026121502` antes del primer despliegue conjunto. Para un entorno que parte de Develop, aplicar la migración de Eliana antes que la del foro o desplegar ambas en la misma versión. Si un entorno de pruebas desechable ya ejecutó la antigua `2026121501__foro_ariel.sql`, usar un esquema nuevo. Si hay un entorno persistente con esa versión aplicada, acordar la transición con Dylan antes de desplegar.
+En Develop el foro usa `2026121501` y los retos, la racha y las insignias de Eliana usan `2026121502`. Al unir la rama del foro se conservó esa numeración, porque ya estaba aplicada en las bases que parten de Develop; el contenido de ambas migraciones no cambió. Si un entorno de pruebas desechable ejecutó la numeración anterior de esta rama (retos en `2026121501` y foro en `2026121502`), usar un esquema nuevo.

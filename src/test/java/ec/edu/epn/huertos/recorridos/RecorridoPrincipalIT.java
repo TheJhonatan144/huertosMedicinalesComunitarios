@@ -160,13 +160,13 @@ class RecorridoPrincipalIT extends PruebaIntegracion {
                         .andReturn()
                         .getResponse()
                         .getContentAsString();
-        assertThat(panelSeleccionado).contains("Aprendiz").containsPattern("display-6\">10<");
+        assertThat(panelSeleccionado).contains("Aprendiz").containsPattern("Mis puntos individuales</p></div>\\s*<b>10</b>");
         String panelNoSeleccionado =
                 mvc.perform(get("/participante").with(como(e.participanteUsuarios().get(2))))
                         .andReturn()
                         .getResponse()
                         .getContentAsString();
-        assertThat(panelNoSeleccionado).containsPattern("display-6\">0<");
+        assertThat(panelNoSeleccionado).containsPattern("Mis puntos individuales</p></div>\\s*<b>0</b>");
         assertThat(mvc.perform(get("/ranking")).andReturn().getResponse().getContentAsString())
                 .contains(e.comunidad().getNombre());
         assertThat(
