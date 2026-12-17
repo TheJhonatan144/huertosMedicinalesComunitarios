@@ -5,7 +5,7 @@
   th:replace="~{fragmentos/base :: pagina(${ficha.comunidad().nombre}, ~{::section})}"
 >
   <body>
-    <section class="pub-page">
+    <section class="v2 pub-page">
       <link rel="stylesheet" th:href="@{/vendor/leaflet/leaflet.css}" /><link
         rel="stylesheet"
         th:href="@{/css/publico.css}"
@@ -15,30 +15,12 @@
         ><span aria-hidden="true"> / </span
         ><span th:text="${ficha.comunidad().nombre}">Comunidad</span>
       </nav>
-      <header class="pub-community-hero">
-        <div>
-          <p
-            class="pub-eyebrow"
-            th:text="${ficha.comunidad().provincia} + ' · ' + ${ficha.comunidad().canton}"
-          >
-            ECUADOR
-          </p>
+      <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-comunidad')}"></span><div class="v2-cab-texto">
+          <p class="v2-cab-ceja" th:text="${ficha.comunidad().provincia} + ' · ' + ${ficha.comunidad().canton}">ECUADOR</p>
           <h1 th:text="${ficha.comunidad().nombre}">Comunidad</h1>
-          <p class="pub-intro" th:text="${ficha.comunidad().descripcion}">
-            Su historia
-          </p>
-          <span
-            class="pub-stage"
-            th:if="${ficha.comunidad().activa and !ficha.comunidad().eliminacionPendiente}"
-            >● Comunidad activa</span
-          ><span
-            class="pub-stage"
-            th:unless="${ficha.comunidad().activa and !ficha.comunidad().eliminacionPendiente}"
-            >Ficha histórica · fuera del mapa activo</span
-          >
-        </div>
-        <span class="pub-community-seal" aria-hidden="true">✳</span>
-      </header>
+          <p class="v2-cab-bajada" th:text="${ficha.comunidad().descripcion}">Su historia</p>
+          <span class="v2-cab-etiqueta" th:if="${ficha.comunidad().activa and !ficha.comunidad().eliminacionPendiente}">● Comunidad activa</span><span class="v2-cab-etiqueta" th:unless="${ficha.comunidad().activa and !ficha.comunidad().eliminacionPendiente}">Ficha histórica · fuera del mapa activo</span>
+        </div></div></header>
       <div class="pub-metrics">
         <div>
           <strong th:text="${ficha.integrantesActivos()}">0</strong
@@ -49,7 +31,7 @@
           ><span>puntos comunitarios</span>
         </div>
         <div>
-          <strong th:text="${ficha.progreso().etapa()}">Semilla</strong
+          <strong><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${ficha.progreso().etapa()}, null)}"></span></strong
           ><span>etapa del huerto</span>
         </div>
         <div>
@@ -60,7 +42,7 @@
         </div>
       </div>
       <div class="pub-detail-grid">
-        <div>
+        <div class="v2-panel">
           <div class="pub-section-heading">
             <p class="pub-eyebrow">UN ESPACIO PARA CUIDAR</p>
             <h2
@@ -100,7 +82,7 @@
             </ul>
           </div>
         </div>
-        <aside class="pub-location-card">
+        <aside class="pub-location-card v2-panel">
           <p class="pub-eyebrow">AQUÍ ECHAMOS RAÍCES</p>
           <h2>En el mapa</h2>
           <p
@@ -129,7 +111,7 @@
           </p>
         </aside>
       </div>
-      <div class="pub-plants-section">
+      <div class="pub-plants-section v2-panel">
         <div class="pub-section-heading">
           <p class="pub-eyebrow">LA VIDA QUE CUIDAMOS</p>
           <h2>Plantas de esta comunidad</h2>
@@ -139,7 +121,7 @@
           <article class="pub-plant" th:each="p : ${ficha.plantas()}">
             <span class="pub-plant-icon" aria-hidden="true">✳</span>
             <div>
-              <h3 th:text="${p.nombreComun}">Planta</h3>
+              <h3><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${p.nombreComun}, null)}">Planta</span></h3>
               <p
                 class="pub-scientific"
                 th:if="${p.nombreCientifico != null}"

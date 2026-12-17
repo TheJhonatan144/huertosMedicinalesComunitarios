@@ -2,30 +2,56 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Misiones del huerto', ~{::section})}">
 <body>
-<section>
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <div>
-            <h1 class="h3 mb-1">Misiones del huerto</h1>
-            <p class="text-muted mb-0">Los retos vuelven cada día, semana y mes. La ruta de inicio se hace una sola vez y en orden.</p>
-        </div>
-        <a class="btn btn-outline-secondary" th:href="@{/gestor/actividades}">Volver a actividades</a>
-    </div>
+<section class="v2" th:with="rutaTotal=${misiones.?[!periodica()].size()}, rutaHechas=${misiones.?[!periodica() and estado().name() == 'COMPLETADA'].size()}">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-reto')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Huerto · Gestor</p><h1>Misiones del huerto</h1>
+            <p class="v2-cab-bajada">Los retos vuelven cada día, semana y mes. La ruta de inicio se hace una sola vez y en orden.</p>
+        </div><div class="v2-cab-acciones"><span class="v2-cab-mini">Ruta de inicio</span><b class="v2-cab-dato-grande" th:text="${rutaHechas} + ' de ' + ${rutaTotal}">0 de 9</b><div class="v2-barra"><span th:style="'width:' + ${rutaTotal > 0 ? rutaHechas * 100 / rutaTotal : 0} + '%'"></span></div>
+        <a th:href="@{/gestor/actividades}">← <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Volver', 'volver')}">Volver</span></a>
+    </div></div></header>
 
-    <div th:replace="~{fragmentos/componentes :: racha(${racha})}"></div>
+    <section class="v2-panel"><div th:replace="~{fragmentos/componentes :: racha(${racha})}"></div></section>
 
-    <h2 class="h5 rc-seccion">Retos que se repiten</h2>
-    <div class="row g-3">
-        <div class="col-md-6 col-xl-4" th:each="m : ${misiones}" th:if="${m.periodica()}">
-            <div th:replace="~{fragmentos/retos :: tarjeta(${m})}"></div>
+    <section class="v2-panel">
+        <div class="v2-panel-cabeza"><div><p class="v2-ceja">Cada día, semana y mes</p><h2 class="v2-h2 rc-seccion">Retos que se repiten</h2></div></div>
+        <div class="v2-retos">
+            <th:block th:each="m : ${misiones}" th:if="${m.periodica()}">
+                <div th:replace="~{fragmentos/retos :: tarjeta(${m})}"></div>
+            </th:block>
         </div>
-    </div>
+    </section>
 
-    <h2 class="h5 rc-seccion mt-4">Ruta de inicio</h2>
-    <div class="row g-3">
-        <div class="col-md-6 col-xl-4" th:each="m : ${misiones}" th:unless="${m.periodica()}">
-            <div th:replace="~{fragmentos/retos :: tarjeta(${m})}"></div>
+    <section class="v2-panel" th:with="ruta=${misiones.?[!periodica()]}, hechas=${ruta.?[estado().name() == 'COMPLETADA'].size()}">
+        <div class="v2-panel-cabeza"><div><p class="v2-ceja">Una sola vez y en orden</p><h2 class="v2-h2 rc-seccion">Ruta de inicio</h2></div>
+            <span class="v2-panel-resumen" th:text="${hechas} + ' de ' + ${ruta.size()} + ' misiones completadas'">0 de 9</span></div>
+        <ol class="v2-ruta" aria-label="Avance de la ruta de inicio">
+            <li th:each="m, i : ${ruta}" th:with="est=${m.estado().name()}"
+                th:classappend="${est == 'COMPLETADA'} ? 'ok' : (${est == 'BLOQUEADA'} ? 'bloqueada' : 'activa')">
+                <i th:text="${est == 'COMPLETADA'} ? '✓' : ${i.count}">1</i>
+                <span th:text="${i.count} + '. ' + ${m.titulo()}">1. Foto</span>
+                <small th:text="${est == 'COMPLETADA'} ? 'Completada' : (${est == 'BLOQUEADA'} ? 'Bloqueada' : (${est == 'EN_REVISION'} ? 'En revisión' : 'Disponible'))">Disponible</small>
+            </li>
+        </ol>
+        <div class="v2-ruta-detalle" th:with="abiertas=${ruta.?[estado().name() == 'DISPONIBLE' or estado().name() == 'EN_REVISION']}, ultima=${ruta.isEmpty() ? null : ruta[ruta.size() - 1]}">
+            <div>
+                <p class="v2-ceja">Disponibles ahora · se pueden hacer en cualquier orden</p>
+                <p class="v2-nota" th:if="${abiertas.isEmpty()}">No hay misiones de la ruta disponibles por ahora.</p>
+                <ul class="v2-ruta-lista">
+                    <li th:each="m : ${abiertas}" th:with="pos=${ruta.indexOf(m) + 1}">
+                        <span class="v2-dato-icono" th:insert="~{fragmentos/cabecera :: icono('i-reto')}"></span>
+                        <div><p class="v2-ruta-paso" th:text="'Paso ' + ${pos} + ' · ' + (${m.estado().name() == 'EN_REVISION'} ? 'En revisión' : 'Disponible')">Paso 6</p>
+                            <b th:text="${m.titulo()}">Primer riego</b>
+                            <small th:text="${m.descripcion()} + ' +' + ${m.puntosIndividuales()} + ' para ti y +' + ${m.puntosComunitarios()} + ' para la comunidad.'">Descripción</small></div>
+                        <a class="btn btn-huerto btn-sm" th:if="${m.estado().name() == 'DISPONIBLE' and m.actividadId() == null}" th:href="@{/gestor/misiones/{id}/hacer(id=${m.id()})}">Hacer ahora</a>
+                        <a class="btn btn-outline-success btn-sm" th:if="${m.estado().name() == 'DISPONIBLE' and m.actividadId() != null}" th:href="@{/gestor/actividades/{id}(id=${m.actividadId()})}">Corregir y reenviar</a>
+                    </li>
+                </ul>
+            </div>
+            <div th:if="${ultima != null}">
+                <p class="v2-ceja">Última misión</p>
+                <div th:replace="~{fragmentos/retos :: tarjeta(${ultima})}"></div>
+            </div>
         </div>
-    </div>
+    </section>
 </section>
 </body>
 </html>

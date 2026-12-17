@@ -1,11 +1,36 @@
-<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/base :: pagina(titulo='Bodega', contenido=~{::section}, avisosPlantas=true)}"><body><section>
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/base :: pagina(titulo='Bodega', contenido=~{::section}, avisosPlantas=true)}"><body><section class="v2">
 <link rel="stylesheet" th:href="@{/css/plantas.css}">
 <link rel="stylesheet" th:href="@{/css/bodega.css(v='20261113b')}">
-<nav th:replace="~{fragmentos/plantas :: pestanas('bodega')}"></nav>
-<header class="plantas-heroe mb-4"><div><p class="plantas-ceja">Recursos de mi comunidad</p><h1 class="h2">Bodega del huerto</h1><p class="mb-0 text-muted">Un registro sencillo de herramientas, material de siembra y abonos.</p></div><a class="btn btn-huerto" th:href="@{/gestor/bodega/nuevo}">+ Registrar artículo</a></header>
-<p class="small text-muted">Las existencias son independientes de las plantas sembradas.</p>
-<p class="plantas-panel" th:if="${articulos.isEmpty()}">Tu bodega está vacía. Registra el primer artículo.</p>
 
+<header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-bodega')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Recursos de mi comunidad</p><h1>Bodega del huerto</h1><p class="v2-cab-bajada">Un registro sencillo de herramientas, material de siembra y abonos.</p></div><div class="v2-cab-acciones"><span class="v2-cab-mini">Nuevo artículo</span><a class="btn btn-huerto" th:href="@{/gestor/bodega/nuevo}">+ <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Registrar', 'registrar')}">Registrar</span></a></div></div></header>
+<nav th:replace="~{fragmentos/plantas :: pestanas('bodega')}"></nav>
+<p class="v2-nota" th:if="${articulos.isEmpty()}">Tu bodega está vacía. Registra el primer artículo.</p>
+
+<section class="v2-panel" th:unless="${articulos.isEmpty()}">
+    <div class="v2-panel-cabeza"><div><p class="v2-ceja">Existencias</p><h2 class="v2-h2">Artículos en la bodega</h2></div>
+        <span class="v2-panel-resumen" th:text="${#lists.size(articulos)} + ' artículos · ' + ${#aggregates.sum(articulos.![cantidad])} + ' unidades'">0 artículos</span></div>
+    <div class="table-responsive v2-tabla-suelta">
+        <table class="table align-middle">
+            <caption class="visually-hidden">Artículos de la bodega</caption>
+            <thead><tr><th scope="col">Artículo</th><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Categoría', 'categoria')}">Categoría</span></th><th scope="col">Cantidad</th><th scope="col" class="text-end"><span class="visually-hidden">Acciones</span></th></tr></thead>
+            <tbody>
+            <tr th:each="a : ${articulos}">
+                <td><span class="v2-fila-icono"><svg aria-hidden="true"><use th:href="@{/img/huerto/escena-objetos.svg} + '#b-' + ${#strings.toLowerCase(a.categoria.name())}"/></svg></span><strong th:text="${a.nombre}">Pala</strong></td>
+                <td><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${a.categoria.etiqueta()}, null)}"></span></td>
+                <td><span th:text="${a.cantidad} + (${a.cantidad == 1} ? ' unidad' : ' unidades')">3 unidades</span> <span class="badge text-bg-secondary" th:if="${a.cantidad == 0}">Agotado</span></td>
+                <td class="text-end text-nowrap">
+                    <a class="btn btn-sm btn-outline-success" th:href="@{/gestor/bodega/{id}/editar(id=${a.id})}" th:attr="aria-label='Editar ' + ${a.nombre}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Editar', 'editar')}">Editar</span></a>
+                    <form class="d-inline" th:action="@{/gestor/bodega/{id}/eliminar(id=${a.id})}" method="post"><button class="btn btn-sm btn-outline-danger" type="submit" data-confirmar="¿Eliminar este artículo de bodega?" th:attr="aria-label='Eliminar ' + ${a.nombre}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Eliminar', 'eliminar')}">Eliminar</span></button></form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+<p class="v2-nota">Las existencias son independientes de las plantas sembradas.</p>
+
+<details class="v2-panel v2-desplegable" th:unless="${articulos.isEmpty()}">
+<summary>Ver la bodega en 3D</summary>
 <!--
   Bodega como galpón: cada artículo es un objeto sobre su estante, con su cantidad en una moneda.
   Los dibujos están en /img/huerto/escena-objetos.svg (símbolos b-*). Las acciones (editar/eliminar) siguen siendo
@@ -39,6 +64,8 @@
 </div>
     </div>
 </div>
+
+</details>
 
 <th:block th:unless="${articulos.isEmpty()}">
     <script th:src="@{/vendor/three/three.min.js}"></script>

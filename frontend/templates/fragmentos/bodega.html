@@ -3,19 +3,21 @@
 <body>
 <!-- Estante de la bodega con sus objetos; no se dibuja si no tiene artículos. Estilos: css/bodega.css -->
 <div th:fragment="estante(titulo, lista)" th:unless="${lista.isEmpty()}" class="bd-estante">
-    <h2 class="bd-placa" th:text="${titulo}">Herramientas</h2>
+    <h2 class="bd-placa">
+        <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${titulo}, ${titulo == 'Herramientas' ? 'herramienta' : (titulo == 'Semillas' ? 'semilla' : null)})}">Herramientas</span>
+    </h2>
     <ul class="bd-fila">
         <li th:each="a : ${lista}" class="bd-objeto" th:classappend="${a.cantidad == 0} ? 'bd-agotado'" th:attr="data-categoria=${a.categoria.name()}">
             <div class="bd-dibujo">
                 <svg class="bd-icono" aria-hidden="true"><use th:href="@{/img/huerto/escena-objetos.svg} + '#b-' + ${#strings.toLowerCase(a.categoria.name())}"/></svg>
                 <span class="bd-cant" th:attr="aria-label='Cantidad: ' + ${a.cantidad}" th:text="${a.cantidad}">3</span>
             </div>
-            <span class="bd-nombre" th:text="${a.nombre}">Pala</span>
-            <span class="bd-cat" th:text="${a.categoria.etiqueta()}">Herramienta o implemento</span>
+            <span class="bd-nombre"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${a.nombre}, null)}">Pala</span></span>
+            <span class="bd-cat"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${a.categoria.etiqueta()}, null)}"></span></span>
             <span class="bd-sin-existencias" th:if="${a.cantidad == 0}">Agotado</span>
             <div class="bd-acciones">
-                <a class="btn btn-sm btn-outline-success" th:href="@{/gestor/bodega/{id}/editar(id=${a.id})}" th:attr="aria-label='Editar ' + ${a.nombre}">Editar</a>
-                <form class="d-inline" th:action="@{/gestor/bodega/{id}/eliminar(id=${a.id})}" method="post"><button class="btn btn-sm btn-outline-danger" type="submit" data-confirmar="¿Eliminar este artículo de bodega?" th:attr="aria-label='Eliminar ' + ${a.nombre}">Eliminar</button></form>
+                <a class="btn btn-sm btn-outline-success" th:href="@{/gestor/bodega/{id}/editar(id=${a.id})}" th:attr="aria-label='Editar ' + ${a.nombre}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Editar', 'editar')}">Editar</span></a>
+                <form class="d-inline" th:action="@{/gestor/bodega/{id}/eliminar(id=${a.id})}" method="post"><button class="btn btn-sm btn-outline-danger" type="submit" data-confirmar="¿Eliminar este artículo de bodega?" th:attr="aria-label='Eliminar ' + ${a.nombre}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Eliminar', 'eliminar')}">Eliminar</span></button></form>
             </div>
         </li>
     </ul>

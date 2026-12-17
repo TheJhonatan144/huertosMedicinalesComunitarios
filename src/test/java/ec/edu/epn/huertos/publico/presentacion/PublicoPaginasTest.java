@@ -15,6 +15,7 @@ import ec.edu.epn.huertos.huertos.aplicacion.HuertoVirtual;
 import ec.edu.epn.huertos.huertos.dominio.EspacioHuerto;
 import ec.edu.epn.huertos.huertos.dominio.Huerto;
 import ec.edu.epn.huertos.huertos.dominio.Planta;
+import ec.edu.epn.huertos.publico.aplicacion.GlosarioShuar;
 import ec.edu.epn.huertos.publico.aplicacion.PublicoServicio;
 
 import org.junit.jupiter.api.Test;
@@ -31,12 +32,31 @@ import java.nio.file.Path;
 import java.util.List;
 
 /** Renderizado real de Thymeleaf y contratos públicos; no requiere PostgreSQL. */
-@WebMvcTest(PublicoController.class)
-@Import(SeguridadConfig.class)
+@WebMvcTest({PublicoController.class, GlosarioShuarController.class})
+@Import({SeguridadConfig.class, GlosarioShuar.class})
 @org.junit.jupiter.api.Tag("web")
 class PublicoPaginasTest {
     @Autowired MockMvc mvc;
     @MockitoBean PublicoServicio publico;
+
+    @Test
+    void glosarioPublicoBuscaConFuenteYFiltraPorCategoria() throws Exception {
+        String agua = mvc.perform(get("/glosario-shuar").param("q", "agua").param("categoria", "Entorno"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertThat(agua).contains("Agua de guadua", "kenkuyumi", ">68</td>", "lang=\"jiv\"")
+                .doesNotContain("Guayusa");
+
+        String mapa = mvc.perform(get("/glosario-shuar").param("q", " NUNKA-NAKUMKAMU "))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertThat(mapa).contains("nunka-nakúmkamu", ">193</td>", "castellano-shuar F–Z", "Fuentes del glosario", "123456789/24367", "Mostrar shuar", "data-mostrar-shuar", "etiqueta-shuar fw-normal");
+    }
+
+    @Test
+    void glosarioMuestraAvisoSiNoHayCoincidencias() throws Exception {
+        String html = mvc.perform(get("/glosario-shuar").param("q", "xyz-no-existe"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertThat(html).contains("No hay coincidencias.").doesNotContain("kenkuyumi");
+    }
 
     static final ProgresoHuerto PROGRESO =
             new ProgresoHuerto(35, 100, 35, "Planta joven", "Huerto floreciente", 25);
@@ -177,13 +197,16 @@ class PublicoPaginasTest {
                 .contains("Pachamama Wasi", "Jardín del encuentro")
                 .doesNotContain("Sumak Allpa");
         assertThat(tercera)
-                .contains("Semillas del Austro", "Huerto del río")
+                .contains("Semillas del Austro", "Huerto del río", ">arákmatai</small>", ">chikip</small>")
                 .doesNotContain("Sumak Allpa");
         assertThat(inicio)
                 .contains(
                         "Descubrir los huertos",
-                        "huerto-comunitario.jpg",
-                        "sembrando juntos en un huerto comunitario",
+                        "huerto-amazonico-1920.jpg",
+                        "huerto-amazonico-2880.webp 2880w",
+                        "huerto amazónico de Morona Santiago",
+                        "FAO Ecuador",
+                        "CC BY-NC-SA 2.0",
                         "portada.js",
                         "href=\"/mapa\"",
                         "ALLPANA");
@@ -194,7 +217,7 @@ class PublicoPaginasTest {
                         "href=\"/comunidades/2\"",
                         "mapa-filtros");
         assertThat(detalle)
-                .contains("Huerto virtual", "Manzanilla", "Menta", "Jardín de aromáticas")
+                .contains("Huerto virtual</h2>", "Manzanilla", "Menta", "Jardín de aromáticas")
                 .doesNotContain(
                         "099-PRIVADO",
                         "privado@example.test",

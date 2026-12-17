@@ -2,8 +2,8 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina(${existente == null} ? 'Registrar actividad' : 'Editar actividad', ~{::section})}">
 <body>
-<section>
-    <h1 class="h3" th:text="${misionTitulo != null ? 'Misión: ' + misionTitulo : (existente == null ? 'Registrar actividad' : 'Editar actividad')}">Registrar actividad</h1>
+<section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-actividad')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Registro del huerto · Gestor</p><h1 th:text="${misionTitulo != null ? 'Misión: ' + misionTitulo : (existente == null ? 'Registrar actividad' : 'Editar actividad')}">Registrar actividad</h1></div><div class="v2-cab-acciones"><a th:href="@{/gestor/actividades}">← <span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Volver', 'volver')}">Volver</span> a actividades</a></div></div></header>
     <form th:object="${form}" method="post" enctype="multipart/form-data"
       data-una-vez novalidate
       th:action="${existente == null} ? @{/gestor/actividades} : @{/gestor/actividades/{id}/editar(id=${existente.id()})}">
@@ -16,15 +16,18 @@
             <div th:each="e : ${#fields.globalErrors()}" th:text="${e}">Error</div>
         </div>
         <div class="row g-3">
-            <div class="col-md-6">
-                <label for="tipo" class="form-label">Tipo de actividad</label>
-                <select id="tipo" class="form-select" th:field="*{tipo}" th:errorclass="is-invalid" th:disabled="${misionHuertoId != null or misionVinculada == true}" required>
-                    <option value="">Selecciona…</option>
-                    <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta()}">Riego manual</option>
-                </select>
-                <input type="hidden" th:if="${misionHuertoId != null or misionVinculada == true}" name="tipo" th:value="*{tipo}">
-                <div class="invalid-feedback" th:errors="*{tipo}"></div>
-            </div>
+            <fieldset class="col-12" th:with="bloqueado=${misionHuertoId != null or misionVinculada == true}">
+                <legend class="form-label"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Tipo de actividad', null)}">Tipo de actividad</span></legend>
+                <div class="v2-chips" th:classappend="${#fields.hasErrors('tipo')} ? 'is-invalid'">
+                    <div class="form-check" th:each="t, it : ${tipos}">
+                        <input class="form-check-input" type="radio" th:id="'tipo' + ${it.index}" th:name="${bloqueado} ? 'tipoVista' : 'tipo'" th:value="${t}"
+                               th:checked="${form.tipo != null and form.tipo.name() == t.name()}" th:disabled="${bloqueado}" th:attr="required=${it.first and !bloqueado} ? 'required' : null">
+                        <label class="form-check-label" th:for="'tipo' + ${it.index}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${t.etiqueta()}, null)}">Riego manual</span></label>
+                    </div>
+                </div>
+                <input type="hidden" th:if="${bloqueado}" name="tipo" th:value="*{tipo}">
+                <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}"></div>
+            </fieldset>
             <div class="col-md-6">
                 <label for="fecha" class="form-label">Fecha de la actividad</label>
                 <input type="date" id="fecha" class="form-control" th:field="*{fecha}" th:errorclass="is-invalid" th:max="${hoy}" required>
@@ -67,8 +70,8 @@
             </div>
         </div>
         <div class="mt-4">
-            <button class="btn btn-huerto" type="submit" th:text="${existente == null} ? 'Registrar y enviar a revisión' : 'Guardar cambios'">Guardar</button>
-            <a class="btn btn-link" th:href="${existente == null} ? @{/gestor/actividades} : @{/gestor/actividades/{id}(id=${existente.id()})}">Cancelar</a>
+            <button class="btn btn-huerto" type="submit"><span th:if="${existente == null}">Registrar y enviar a revisión</span><th:block th:unless="${existente == null}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Guardar', 'guardar')}">Guardar</span></th:block></button>
+            <a class="btn btn-link" th:href="${existente == null} ? @{/gestor/actividades} : @{/gestor/actividades/{id}(id=${existente.id()})}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Volver', 'volver')}">Volver</span></a>
         </div>
     </form>
 </section>

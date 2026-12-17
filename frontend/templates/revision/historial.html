@@ -2,26 +2,27 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Mis revisiones', ~{::section})}">
 <body>
-<section class="revision">
+<section class="v2 revision">
   <link rel="stylesheet" th:href="@{/css/revision.css}">
-    <h1 class="h3">Mis revisiones</h1>
-    <p class="text-muted" th:if="${items.isEmpty()}">Todavía no has revisado evidencias.</p>
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-en-espera')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Ministerio de Salud · Revisor</p><h1>Mis revisiones</h1></div><div class="v2-cab-acciones"><a th:href="@{/revision}">← Volver a evidencias</a></div></div></header>
+    <p class="v2-nota" th:if="${items.isEmpty()}">Todavía no has revisado evidencias.</p>
+    <section class="v2-panel"><div><p class="v2-ceja">Este mes</p><h2 class="v2-h2">Historial de decisiones</h2></div>
     <div class="table-responsive" th:unless="${items.isEmpty()}">
-        <table class="table align-middle">
+        <table class="table align-middle v2-tabla-suelta">
             <caption class="visually-hidden">Historial de revisiones</caption>
-            <thead><tr><th scope="col">Fecha</th><th scope="col">Comunidad</th><th scope="col">Actividad</th><th scope="col">Envío</th><th scope="col">Decisión</th><th scope="col">Observaciones</th></tr></thead>
+            <thead><tr><th scope="col">Fecha</th><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th scope="col">Actividad</th><th scope="col">Envío</th><th scope="col">Decisión</th><th scope="col">Observaciones</th></tr></thead>
             <tbody>
             <tr th:each="i : ${items}">
                 <td th:text="${i.revisadaEn()}">fecha</td>
                 <td th:text="${i.comunidad()}">Comunidad</td>
-                <td th:text="${i.tipo()}">Riego manual</td>
+                <td><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${i.tipo()}, null)}"></span></td>
                 <td th:text="${i.numeroEnvio()}">1</td>
                 <td><span th:replace="~{fragmentos/componentes :: estado(${i.decision()})}"></span></td>
                 <td th:text="${i.observaciones()}">—</td>
             </tr>
             </tbody>
         </table>
-    </div>
+    </div></section>
 </section>
 </body>
 </html>

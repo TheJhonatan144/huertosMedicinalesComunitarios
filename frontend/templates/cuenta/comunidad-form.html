@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/base :: pagina('Crear comunidad y huerta', ~{::section})}">
-<body><section>
-    <h1 class="h3">Crear comunidad y huerta</h1>
-    <p class="text-muted">Al guardar, tu cuenta quedará como gestora de esta comunidad. Solo las cuentas sin comunidad pueden crearla.</p>
+<body><section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-comunidad')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Nueva comunidad</p><h1>Crear comunidad y huerta</h1><p class="v2-cab-bajada">Al guardar, tu cuenta quedará como gestora de esta comunidad. Solo las cuentas sin comunidad pueden crearla.</p></div></div></header>
     <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
-    <form th:action="@{/cuenta/comunidad}" th:object="${formulario}" method="post" class="row g-4">
+    <div class="v2-panel v2-panel-bloque"><form th:action="@{/cuenta/comunidad}" th:object="${formulario}" method="post" class="row g-3 v2-form-huerto">
         <div class="col-12" th:if="${#fields.hasAnyErrors()}"><div class="alert alert-danger" role="alert"><p class="mb-1">Revisa estos campos:</p><ul class="mb-0"><li th:each="err : ${#fields.allErrors()}" th:text="${err}">Campo inválido</li></ul></div></div>
         <fieldset class="col-12"><legend class="h5">Comunidad y responsable</legend>
             <div class="row g-3">
@@ -19,9 +18,9 @@
 
         <fieldset class="col-12"><legend class="h5">Ubicación del huerto</legend>
             <div class="row g-3">
-                <div class="col-md-3"><label class="form-label" for="provincia">Provincia</label><input class="form-control" id="provincia" th:field="*{provincia}" maxlength="60" required></div>
-                <div class="col-md-3"><label class="form-label" for="canton">Cantón</label><input class="form-control" id="canton" th:field="*{canton}" maxlength="60" required></div>
-                <div class="col-md-3"><label class="form-label" for="parroquia">Parroquia</label><input class="form-control" id="parroquia" th:field="*{parroquia}" maxlength="100" required></div>
+                <div class="col-md-3"><label class="form-label" for="provincia"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Provincia', 'provincia')}">Provincia</span></label><input class="form-control" id="provincia" th:field="*{provincia}" maxlength="60" required></div>
+                <div class="col-md-3"><label class="form-label" for="canton"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Cantón', 'canton')}">Cantón</span></label><input class="form-control" id="canton" th:field="*{canton}" maxlength="60" required></div>
+                <div class="col-md-3"><label class="form-label" for="parroquia"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Parroquia', 'parroquia')}">Parroquia</span></label><input class="form-control" id="parroquia" th:field="*{parroquia}" maxlength="100" required></div>
                 <div class="col-md-3"><label class="form-label" for="direccion">Dirección o referencia</label><input class="form-control" id="direccion" th:field="*{direccion}" maxlength="250" required></div>
                 <div class="col-md-6"><label class="form-label" for="latitud">Latitud</label><input class="form-control" id="latitud" type="number" step="any" th:field="*{latitud}" min="-5.1" max="1.8" placeholder="Ej.: -0.2" required><div class="form-text">Ecuador: entre -5.1 y 1.8.</div></div>
                 <div class="col-md-6"><label class="form-label" for="longitud">Longitud</label><input class="form-control" id="longitud" type="number" step="any" th:field="*{longitud}" min="-92.5" max="-75" placeholder="Ej.: -78.5" required><div class="form-text">Debe ser negativa en Ecuador, entre -92.5 y -75.</div></div>
@@ -50,6 +49,6 @@
         <fieldset class="col-12"><legend class="h5">Tipo de cerca de seguridad</legend><p class="small text-muted">Selecciona uno o varios tipos si la cerca combina materiales. Si ninguno corresponde, déjalos sin marcar.</p><div class="row g-3">
             <div class="col-12 col-md-4" th:each="op : ${cerramientos}"><input class="btn-check" type="checkbox" th:field="*{gruposCerramiento}" th:value="${op[0]}"><label class="card h-100 huerto-opcion" th:for="${#ids.prev('gruposCerramiento')}"><img class="card-img-top ilustracion-opcion" th:src="@{|/img/huerto/cerramientos/${op[3]}|}" th:alt="${op[1]}"><span class="opcion-seleccionada">✓ Seleccionado</span><span class="card-body py-2"><strong th:text="${op[1]}">Natural</strong><span class="d-block small text-muted" th:text="${op[2]}">Tipos representativos</span></span></label></div>
         </div></fieldset>
-        <div class="col-12"><button class="btn btn-huerto" type="submit">Crear comunidad y huerta</button> <a class="btn btn-link" th:href="@{/cuenta}">Cancelar</a></div>
-    </form>
+        <div class="col-12"><button class="btn btn-huerto" type="submit">Crear comunidad y huerta</button> <a class="btn btn-link" th:href="@{/cuenta}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Volver', 'volver')}">Volver</span></a></div>
+    </form></div>
 </section></body></html>

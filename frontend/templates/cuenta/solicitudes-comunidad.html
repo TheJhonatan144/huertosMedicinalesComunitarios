@@ -1,21 +1,20 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/base :: pagina('Mis solicitudes', ~{::section})}">
-<body><section>
-    <h1 class="h3">Mis solicitudes comunitarias</h1>
-    <p class="text-muted">El Ministerio de Salud revisará las solicitudes antes de ejecutar la creación o eliminación.</p>
+<body><section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-en-revision')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Ministerio de Salud</p><h1>Mis solicitudes comunitarias</h1><p class="v2-cab-bajada">El Ministerio de Salud revisará las solicitudes antes de ejecutar la creación o eliminación.</p></div><div class="v2-cab-acciones"><a th:href="@{/cuenta}">← Volver a mi cuenta</a></div></div></header>
     <div th:if="${param.creacionEnviada}" class="alert alert-success">Tu solicitud de creación fue enviada. La comunidad se creará después de su aprobación.</div>
-    <div th:if="${solicitudes.isEmpty()}" class="alert alert-info">Todavía no tienes solicitudes.</div>
-    <div class="table-responsive" th:unless="${solicitudes.isEmpty()}">
-        <table class="table align-middle">
-            <thead><tr><th>Tipo</th><th>Comunidad</th><th>Fecha</th><th>Estado</th><th>Respuesta</th></tr></thead>
+    <div th:if="${solicitudes.isEmpty()}" class="v2-nota">Todavía no tienes solicitudes.</div>
+    <section class="v2-panel" th:unless="${solicitudes.isEmpty()}"><div><p class="v2-ceja">Historial</p><h2 class="v2-h2">Solicitudes enviadas</h2></div>
+    <div class="table-responsive">
+        <table class="table align-middle v2-tabla-suelta">
+            <thead><tr><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Tipo', 'tipo')}">Tipo</span></th><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th>Fecha</th><th>Estado</th><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Respuesta', 'respuesta')}">Respuesta</span></th></tr></thead>
             <tbody><tr th:each="s : ${solicitudes}">
                 <td th:text="${s.tipo().name() == 'CREAR' ? 'Creación' : 'Eliminación'}">Creación</td>
                 <td th:text="${s.nombreComunidad()}">Comunidad</td>
                 <td th:text="${#temporals.format(s.creadaEn(), 'dd/MM/yyyy HH:mm')}">Fecha</td>
-                <td th:text="${s.estado().name() == 'PENDIENTE' ? 'Pendiente' : (s.estado().name() == 'APROBADA' ? 'Aprobada' : 'Rechazada')}">Pendiente</td>
+                <td><span class="v2-rol" th:classappend="${s.estado().name() == 'PENDIENTE'} ? 'v2-rol-gestor' : (${s.estado().name() == 'RECHAZADA'} ? 'v2-rol-rechazo')" th:text="${s.estado().name() == 'PENDIENTE' ? 'Pendiente' : (s.estado().name() == 'APROBADA' ? 'Aprobada' : 'Rechazada')}">Pendiente</span></td>
                 <td th:text="${s.motivoRechazo() != null ? s.motivoRechazo() : (s.estado().name() == 'APROBADA' ? 'Aprobada por el Ministerio' : '—')}">Respuesta</td>
             </tr></tbody>
         </table>
-    </div>
-    <a class="btn btn-outline-success" th:href="@{/cuenta}">Volver a mi cuenta</a>
+    </div></section>
 </section></body></html>

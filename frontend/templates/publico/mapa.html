@@ -5,22 +5,16 @@
   th:replace="~{fragmentos/base :: pagina('Explora los huertos', ~{::section})}"
 >
   <body>
-    <section class="pub-page" id="explorador">
+    <section class="v2 pub-page" id="explorador">
       <link rel="stylesheet" th:href="@{/vendor/leaflet/leaflet.css}" /><link
         rel="stylesheet"
         th:href="@{/css/publico.css}"
       />
-      <header class="pub-heading">
-        <div>
-          <p class="pub-eyebrow">ECUADOR · TERRITORIOS QUE CUIDAN</p>
+      <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-mapa')}"></span><div class="v2-cab-texto">
+          <p class="v2-cab-ceja">Ecuador · Territorios que cuidan</p>
           <h1>Un país de pequeños <em>grandes huertos.</em></h1>
-          <p class="pub-intro">
-            Cada punto es una comunidad que cultiva, comparte y crece. Encuentra
-            su historia.
-          </p>
-        </div>
-        <a class="pub-text-link" th:href="@{/}">Conoce el proyecto ↗</a>
-      </header>
+          <p class="v2-cab-bajada">Cada punto es una comunidad que cultiva, comparte y crece. Encuentra su historia.</p>
+        </div><div class="v2-cab-acciones"><span class="v2-cab-mini">¿Primera vez aquí?</span><a th:href="@{/}">Conoce el proyecto ↗</a></div></div></header>
       <div class="pub-explorer">
         <aside class="pub-sidebar" aria-labelledby="lista-titulo">
           <div class="pub-sidebar-top">
@@ -55,7 +49,7 @@
               <div class="pub-filter-grid">
                 <div>
                   <label class="pub-field-label" for="provincia"
-                    >Provincia</label
+                    ><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Provincia', 'provincia')}">Provincia</span></label
                   ><select id="provincia">
                     <option value="">Todas las provincias</option>
                   </select>
@@ -96,7 +90,7 @@
                 <span class="pub-place" th:text="${h.provincia()}"
                   >Provincia</span
                 ><span class="pub-stage"
-                  >● <span th:text="${h.etapa()}">Semilla</span></span
+                  >● <span><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${h.etapa()}, null)}"></span></span></span
                 >
               </div>
               <h3>
@@ -104,7 +98,7 @@
                   class="pub-garden-link"
                   th:href="@{/comunidades/{id}(id=${h.comunidadId()})}"
                   th:text="${h.comunidad()}"
-                  >Comunidad</a
+                  ><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></a
                 >
               </h3>
               <p

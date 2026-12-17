@@ -2,23 +2,34 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Ranking comunitario', ~{::section})}">
 <body>
-<section>
-    <h1 class="h3">Ranking comunitario</h1>
-    <p class="text-muted">Se ordena únicamente por puntos comunitarios, que se generan solo con actividades aprobadas.
-        Las comunidades con los mismos puntos comparten posición.</p>
-    <p class="text-muted" th:if="${ranking.isEmpty()}">Todavía no hay comunidades registradas.</p>
-    <div class="e3d-zona" th:unless="${ranking.isEmpty()}">
+<section class="v2 v2-ranking">
+  <div class="v2-panel v2-ranking-general">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-ranking')}"></span><div class="v2-cab-texto">
+        <p class="v2-cab-ceja" th:text="'Puntos acumulados · ' + ${totalComunidades} + (${totalComunidades == 1} ? ' comunidad' : ' comunidades')">Puntos acumulados</p>
+        <h1>Ranking comunitario</h1>
+        <p class="v2-cab-bajada">Las comunidades con más puntos por actividades aprobadas del huerto.</p>
+      </div>
+      <div class="v2-cab-acciones v2-tu-comunidad" th:if="${miFilaGeneral != null}">
+        <span class="v2-tu-puesto" th:text="${miFilaGeneral.posicion()} + '.º'">1.º</span>
+        <div><span class="v2-cab-mini">Tu comunidad</span>
+          <b th:text="${miFilaGeneral.nombre()}">Comunidad</b>
+          <small th:text="${miFilaGeneral.puntos()} + ' pts acumulados'">0 pts</small></div>
+      </div>
+    </div></header>
+
+    <p class="text-muted mb-0" th:if="${!hayComunidades}">Todavía no hay comunidades registradas.</p>
+    <div class="e3d-zona v2-podio-marco" th:if="${hayComunidades}">
         <div class="e3d-marco">
             <div class="e3d-host" data-e3d="podio"></div>
-            <p class="e3d-pista">Arrastra para girar el podio. Toca una mascota o un tronco.</p>
-            <div class="gp-ficha" id="gp-ficha" aria-live="polite"><p>Toca una figura para ver los detalles.</p></div>
+            <p class="e3d-pista visually-hidden">Arrastra para girar el podio. Toca una mascota o un tronco.</p>
+            <div class="gp-ficha" id="gp-ficha" aria-live="polite"></div>
         </div>
         <!-- Podio sin WebGL: los tres primeros puestos -->
         <div class="e3d-respaldo">
             <div class="jg-podio">
                 <span class="jg-cinta">Podio</span>
                 <div class="jg-puestos">
-                    <div class="jg-puesto" th:each="f, st : ${ranking}" th:if="${st.index < 3}">
+                    <div class="jg-puesto" th:each="f : ${podio}">
                         <div class="jg-ficha">
                             <img th:src="@{/img/juego/estrella.svg}" alt="" width="40" height="40">
                             <a th:href="@{/comunidades/{id}(id=${f.comunidadId()})}" th:text="${f.nombre()}">Comunidad</a>
@@ -32,25 +43,88 @@
         </div>
     </div>
 
-    <div class="table-responsive jg-tabla" th:unless="${ranking.isEmpty()}">
-        <table class="table align-middle">
+    <div class="v2-ranking-barra" th:if="${hayComunidades}">
+        <h2 class="v2-ranking-titulo">Tabla completa</h2>
+        <form method="get" th:action="@{/ranking}" class="v2-ranking-filtros" aria-label="Filtrar ranking comunitario">
+            <label for="provincia" class="visually-hidden">Provincia</label>
+            <span class="v2-chip-filtro"><span th:replace="~{fragmentos/cabecera :: icono('i-filtrar')}"></span>
+            <select id="provincia" name="provincia" onchange="this.form.submit()">
+                <option value="">Todas las provincias</option>
+                <option th:each="p : ${provincias}" th:value="${p}" th:text="${p}" th:selected="${p == provincia}"></option>
+            </select></span>
+            <label for="nombre" class="visually-hidden">Buscar comunidad</label>
+            <span class="v2-buscador"><span th:replace="~{fragmentos/cabecera :: icono('i-buscar')}"></span>
+            <input id="nombre" name="nombre" type="search" th:value="${nombre}" placeholder="Buscar comunidad"></span>
+            <button class="visually-hidden" type="submit">Filtrar</button>
+            <a th:if="${!provincia.isEmpty() or !nombre.isEmpty()}" th:href="@{/ranking}" class="v2-enlace">Limpiar</a>
+        </form>
+    </div>
+    <p class="text-muted mb-0" th:if="${hayComunidades and ranking.isEmpty()}">No hay coincidencias para estos filtros.</p>
+
+    <div class="v2-tabla-rk" th:unless="${ranking.isEmpty()}">
+        <table class="table align-middle mb-0">
             <caption class="visually-hidden">Ranking de comunidades por puntos comunitarios</caption>
-            <thead><tr><th scope="col">Posición</th><th scope="col">Comunidad</th><th scope="col">Provincia</th><th scope="col" class="text-end">Puntos</th></tr></thead>
+            <thead><tr><th scope="col" class="text-center">Puesto</th><th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th scope="col" class="d-none d-sm-table-cell"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Provincia', 'provincia')}">Provincia</span></th><th scope="col" class="d-none d-md-table-cell">Avance frente al primero</th><th scope="col" class="text-end">Puntos</th></tr></thead>
             <tbody>
             <tr th:each="f : ${ranking}" data-fila-ranking
-                th:attr="data-posicion=${f.posicion()},data-nombre=${f.nombre()},data-provincia=${f.provincia()},data-puntos=${f.puntos()},data-url=@{/comunidades/{id}(id=${f.comunidadId()})}">
-                <td><span class="jg-medalla" th:text="${f.posicion()}">1</span></td>
-                <td><a th:href="@{/comunidades/{id}(id=${f.comunidadId()})}" th:text="${f.nombre()}">Comunidad</a></td>
-                <td th:text="${f.provincia()}">Provincia</td>
-                <td class="text-end fw-semibold" th:text="${f.puntos()}">0</td>
+                th:with="esMia=${miRanking != null and f.comunidadId() == miRanking.comunidadId()}"
+                th:classappend="${esMia} ? 'v2-fila-yo'"
+                th:attr="data-posicion=${f.posicion()},data-nombre=${f.nombre()},data-provincia=${f.provincia()},data-puntos=${f.puntos()},data-url=@{/comunidades/{id}(id=${f.comunidadId()})},aria-current=${esMia} ? 'true' : null">
+                <td class="v2-rk-n" th:text="${f.posicion()}">1</td>
+                <td><a th:href="@{/comunidades/{id}(id=${f.comunidadId()})}" th:text="${f.nombre()}">Comunidad</a>
+                    <span class="v2-niv v2-niv-yo" th:if="${esMia}">Tu comunidad</span></td>
+                <td class="v2-rk-prov d-none d-sm-table-cell" th:text="${f.provincia()}">Provincia</td>
+                <td class="d-none d-md-table-cell"><div class="v2-prog" aria-hidden="true"><span th:style="'width:' + ${f.puntos() * 100 / maximoPuntos} + '%'"></span></div></td>
+                <td class="v2-rk-p" th:text="${f.puntos()}">0</td>
             </tr>
             </tbody>
         </table>
     </div>
-    <th:block th:unless="${ranking.isEmpty()}">
+    <p class="v2-rk-nota">Se ordena por los puntos comunitarios acumulados de actividades aprobadas. Las comunidades con los mismos puntos comparten puesto.</p>
+  </div>
+
+  <section class="v2-panel v2-ranking-mio" th:if="${miRanking != null}"
+           th:with="r=${miRanking.ranking()}, yo=${miRanking.miFila()}, res=${miRanking.resumen()}, top=${miRanking.ranking().filas().size() > 3 ? miRanking.ranking().filas().subList(0, 3) : miRanking.ranking().filas()}, maxInt=${miRanking.ranking().filas().isEmpty() or miRanking.ranking().filas()[0].puntos() == 0 ? 1 : miRanking.ranking().filas()[0].puntos()}">
+    <h2 class="v2-ranking-subtitulo">Ranking de mi comunidad · <span th:text="${r.comunidad()}">Comunidad</span></h2>
+    <div class="v2-mi-avance" th:if="${yo != null}">
+        <span class="v2-av" th:text="${#strings.substring(yo.nombre(), 0, 1)}">A</span>
+        <div><b th:text="'Vas ' + ${yo.posicion()} + '.º con ' + ${yo.puntos()} + ' puntos · nivel ' + ${yo.nivel()}">Vas 1.º</b>
+            <p class="mb-0" th:if="${res.siguiente() != null}">Te faltan <b th:text="${res.faltan()} + ' puntos'">0 puntos</b> para llegar a <span th:text="${res.siguiente().etiqueta()}">Oficial</span>.</p>
+            <p class="mb-0" th:if="${res.siguiente() == null}">Alcanzaste el nivel más alto.</p></div>
+    </div>
+    <div class="v2-mio-grid">
+      <div class="v2-podio2" th:if="${!top.isEmpty()}">
+        <img th:src="@{/img/juego/podio-comunidad.svg}" alt="" width="1100" height="490">
+        <div class="v2-pban" th:text="'Top 3 de ' + ${r.comunidad()}">Top 3</div>
+        <th:block th:each="f, it : ${top}" th:with="lugar=${it.index == 0 ? 1 : (it.index == 1 ? 2 : 3)}">
+          <span class="v2-pnum" th:classappend="|v2-l${lugar}|" th:text="${f.posicion()}">1</span>
+          <div class="v2-pav" th:classappend="|v2-l${lugar}|" aria-hidden="true" th:text="${#strings.toUpperCase(#strings.substring(f.nombre(), 0, 1))}">A</div>
+          <span class="v2-ptu" th:if="${f.esMiFila()}" th:classappend="|v2-l${lugar}|">tú</span>
+          <div class="v2-pl" th:classappend="|v2-l${lugar} ${f.esMiFila() ? 'v2-pl-yo' : ''}|">
+            <b th:text="${f.esMiFila()} ? 'Tú' : ${f.nombre()}">Nombre</b><span th:text="${f.nivel()}">Aprendiz</span><strong th:text="${f.puntos()}">0</strong><small>pts</small>
+          </div>
+        </th:block>
+      </div>
+      <div class="v2-tabla-rk">
+        <table class="table align-middle mb-0">
+          <caption class="visually-hidden">Ranking interno por puntos individuales</caption>
+          <thead><tr><th scope="col" class="text-center">#</th><th scope="col">Integrante</th><th scope="col" class="d-none d-sm-table-cell">Nivel</th><th scope="col" class="d-none d-sm-table-cell">Avance</th><th scope="col" class="text-end">Puntos</th></tr></thead>
+          <tbody><tr th:each="f : ${r.filas()}" th:classappend="${f.esMiFila()} ? 'v2-fila-yo'" th:attr="aria-current=${f.esMiFila()} ? 'true' : null">
+            <td class="v2-rk-n" th:text="${f.posicion()}">1</td>
+            <td><b th:text="${f.nombre()} + (${f.esMiFila()} ? ' (tú)' : '')">Nombre</b><span class="v2-niv d-sm-none ms-1" th:text="${f.nivel()}">Aprendiz</span></td>
+            <td class="d-none d-sm-table-cell"><span class="v2-niv" th:text="${f.nivel()}">Aprendiz</span></td>
+            <td class="d-none d-sm-table-cell"><div class="v2-prog" aria-hidden="true"><span th:style="'width:' + ${f.puntos() * 100 / maxInt} + '%'"></span></div></td>
+            <td class="v2-rk-p" th:text="${f.puntos()}">0</td>
+          </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <th:block th:if="${hayComunidades}">
     <script th:src="@{/vendor/three/three.min.js}"></script>
     <script th:src="@{/js/juego3d.js(v='7')}"></script>
-    </th:block>
+  </th:block>
 </section>
 </body>
 </html>

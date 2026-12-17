@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import ec.edu.epn.huertos.compartido.configuracion.SeguridadConfig;
 import ec.edu.epn.huertos.lunar.aplicacion.FasesLunaresServicio;
+import ec.edu.epn.huertos.publico.aplicacion.GlosarioShuar;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -19,7 +20,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 /** Página pública de fases lunares con Thymeleaf real y la configuración de seguridad del proyecto. */
 @WebMvcTest(FasesLunaresController.class)
-@Import({SeguridadConfig.class, FasesLunaresServicio.class})
+@Import({SeguridadConfig.class, FasesLunaresServicio.class, GlosarioShuar.class})
 @Tag("web")
 class FasesLunaresPaginaTest {
 
@@ -30,6 +31,7 @@ class FasesLunaresPaginaTest {
         mvc.perform(get("/fases-lunares").param("mes", "2026-12").param("dia", "2026-12-24"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Diciembre 2026")))
+                .andExpect(content().string(containsString("Yankuam")))
                 .andExpect(content().string(containsString("role=\"grid\"")))
                 .andExpect(content().string(containsString("data-fecha=\"2026-12-24\"")))
                 .andExpect(content().string(containsString("id=\"lunar-deslizador\"")))
@@ -37,6 +39,16 @@ class FasesLunaresPaginaTest {
                 .andExpect(content().string(containsString("saber tradicional")))
                 .andExpect(content().string(containsString("UNIANDES EPISTEME")))
                 .andExpect(content().string(containsString("href=\"/fases-lunares\"")));
+    }
+
+    @Test
+    void muestraElMesYLosDiasEnShuarCuandoEstanDocumentados() throws Exception {
+        String html = mvc.perform(get("/fases-lunares").param("mes", "2026-02"))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        org.assertj.core.api.Assertions.assertThat(html)
+                .contains("Febrero 2026", "Yurank-nantu")
+                .containsSubsequence(">achu<", ">ampakái<", ">tintiúk<", ">kúunt<", ">kunkuk’<", ">saké<", ">ayámtai<");
     }
 
     @Test

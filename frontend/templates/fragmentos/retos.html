@@ -3,34 +3,43 @@
 <body>
 <!-- Tarjeta de una misión o reto: m = MisionServicio.MisionVista -->
 <th:block th:fragment="tarjeta(m)">
-        <article class="card h-100 shadow-sm rc-reto"
-                 th:classappend="${m.estado().name() == 'ENFRIAMIENTO'} ? 'en-espera' : (${m.estado().name() == 'COMPLETADA'} ? 'completada')">
-            <div class="card-body d-flex flex-column">
-                <div class="d-flex justify-content-between gap-2 mb-2">
-                    <span class="badge text-bg-light" th:text="${m.tipo()}">Mantenimiento</span>
-                    <span class="badge" th:switch="${m.estado().name()}"
-                          th:classappend="${m.estado().name() == 'DISPONIBLE' ? ' text-bg-success' : (m.estado().name() == 'COMPLETADA' ? ' text-bg-primary' : (m.estado().name() == 'EN_REVISION' ? ' text-bg-warning' : ' text-bg-secondary'))}">
-                        <span th:case="'DISPONIBLE'">Disponible</span>
-                        <span th:case="'EN_REVISION'">En revisión</span>
-                        <span th:case="'COMPLETADA'">Completado</span>
-                        <span th:case="'ENFRIAMIENTO'">En espera</span>
-                        <span th:case="*">Bloqueado</span>
-                    </span>
+        <article class="v2-reto rc-reto"
+                 th:with="est=${m.estado().name()},
+                          t=${#strings.toLowerCase(m.tipo())},
+                          icono=${#strings.contains(t, 'riego') ? 'i-riego' : (#strings.contains(t, 'deshierb') ? 'i-deshierbe' : (#strings.contains(t, 'abono') ? 'i-abono' : (#strings.contains(t, 'siembra') ? 'i-siembra' : (#strings.contains(t, 'cosecha') ? 'i-cosecha' : (#strings.contains(t, 'plaga') ? 'i-plaga' : 'i-mantenimiento')))))}"
+                 th:classappend="${est == 'ENFRIAMIENTO'} ? 'en-espera' : (${est == 'COMPLETADA'} ? 'completada' : (${est == 'EN_REVISION'} ? 'en-revision' : (${est == 'BLOQUEADA'} ? 'bloqueada' : 'disponible')))">
+            <div class="v2-reto-cabeza">
+                <span class="v2-reto-ilustracion" th:insert="~{fragmentos/cabecera :: icono(${icono})}"></span>
+                <span class="v2-reto-chip" th:switch="${est}">
+                    <span th:case="'DISPONIBLE'">Disponible</span>
+                    <span th:case="'EN_REVISION'">En revisión</span>
+                    <span th:case="'COMPLETADA'">Completado</span>
+                    <span th:case="'ENFRIAMIENTO'">En espera</span>
+                    <span th:case="*">Bloqueado</span>
+                </span>
+                <span class="v2-reto-tipo"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${m.tipo()}, null)}">Mantenimiento</span></span>
+            </div>
+            <span class="v2-reto-sello" th:if="${est == 'COMPLETADA'}">¡Cumplido!</span>
+            <div class="v2-reto-cuerpo">
+                <p class="v2-reto-periodo" th:if="${m.periodica()}" th:text="${m.periodo()}">Hoy</p>
+                <h3 th:text="${m.titulo()}">Título</h3>
+                <p class="v2-reto-desc" th:text="${m.descripcion()}">Descripción</p>
+                <div class="v2-monedas">
+                    <span class="v2-moneda"><img th:src="@{/img/juego/moneda.svg}" alt="" width="22" height="22">+<span th:text="${m.puntosIndividuales()}">5</span><small> tuyos</small><span class="visually-hidden">Puntos individuales: <strong th:text="${m.puntosIndividuales()}">5</strong></span></span>
+                    <span class="v2-moneda"><img th:src="@{/img/juego/moneda.svg}" alt="" width="22" height="22">+<span th:text="${m.puntosComunitarios()}">5</span><small> comunidad</small><span class="visually-hidden">Puntos comunitarios: <strong th:text="${m.puntosComunitarios()}">5</strong></span></span>
                 </div>
-                <div class="rc-periodo" th:if="${m.periodica()}" th:text="${m.periodo()}">Hoy</div>
-                <h3 class="h5" th:text="${m.titulo()}">Título</h3>
-                <p class="text-muted" th:text="${m.descripcion()}">Descripción</p>
-                <p class="small mb-3">Puntos individuales: <strong th:text="${m.puntosIndividuales()}">5</strong><br>
-                    Puntos comunitarios: <strong th:text="${m.puntosComunitarios()}">5</strong></p>
-                <div class="mt-auto">
-                    <a class="btn btn-sm btn-huerto" th:if="${m.estado().name() == 'DISPONIBLE' and m.actividadId() == null}"
+                <div class="v2-reto-pie">
+                    <a class="btn btn-huerto" th:if="${est == 'DISPONIBLE' and m.actividadId() == null}"
                        th:href="@{/gestor/misiones/{id}/hacer(id=${m.id()})}">Hacer ahora</a>
-                    <a class="btn btn-sm btn-outline-success" th:if="${m.estado().name() == 'DISPONIBLE' and m.actividadId() != null}"
+                    <a class="btn btn-outline-success" th:if="${est == 'DISPONIBLE' and m.actividadId() != null}"
                        th:href="@{/gestor/actividades/{id}(id=${m.actividadId()})}">Corregir y reenviar</a>
-                    <span class="text-muted small" th:if="${m.estado().name() == 'BLOQUEADA'}">Completa primero las misiones anteriores.</span>
-                    <span class="text-success small" th:if="${m.estado().name() == 'COMPLETADA'}">Misión completada.</span>
-                    <span class="text-muted small" th:if="${m.estado().name() == 'EN_REVISION'}">Evidencia pendiente de revisión.</span>
-                    <span class="text-muted small" th:if="${m.estado().name() == 'ENFRIAMIENTO'}">Reto cumplido. Vuelve a abrirse el <strong th:text="${m.vuelveEl()}">16/12/2026</strong>.</span>
+                    <span th:if="${est == 'BLOQUEADA'}">Completa primero las misiones anteriores.</span>
+                    <span th:if="${est == 'COMPLETADA'}">Misión completada. Suma a tu racha y a tu nivel.</span>
+                    <ol class="v2-reto-pasos" th:if="${est == 'EN_REVISION'}" aria-label="Estado de la evidencia">
+                        <li class="ok"><i>✓</i>Enviado</li><li class="ahora"><i>2</i>En revisión</li><li><i>3</i>Aprobado</li>
+                    </ol>
+                    <span class="visually-hidden" th:if="${est == 'EN_REVISION'}">Evidencia pendiente de revisión.</span>
+                    <span th:if="${est == 'ENFRIAMIENTO'}">Reto cumplido. Vuelve a abrirse el <strong th:text="${m.vuelveEl()}">16/12/2026</strong>.</span>
                 </div>
             </div>
         </article>

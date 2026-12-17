@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<span th:fragment="etiqueta(espanol, clave)"
+      th:with="termino=${@glosarioShuar.paraEtiqueta(espanol, clave)}">
+    <span class="etiqueta-espanol" th:text="${espanol}">Etiqueta</span>
+    <small th:if="${termino != null}" class="etiqueta-shuar fw-normal" lang="jiv"
+           th:text="${termino.shuar()}"></small>
+</span>
+<div th:fragment="preferencia(id)" class="form-check form-switch mb-0" data-preferencia-shuar hidden>
+    <input class="form-check-input" type="checkbox" role="switch" th:id="${id}" data-mostrar-shuar checked>
+    <label class="form-check-label" th:for="${id}">Mostrar shuar</label>
+</div>
+</body>
+</html>

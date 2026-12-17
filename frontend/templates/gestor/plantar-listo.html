@@ -2,11 +2,12 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina(titulo='Plantar: listo', contenido=~{::#asistente}, avisosPlantas=true)}">
 <body>
-<section id="asistente" class="as-caja as-angosta">
+<section id="asistente" class="v2 as-caja as-angosta">
     <ol th:replace="~{fragmentos/asistente :: pasos(3)}"></ol>
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-aprobado')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Plantar · Paso 3 de 3</p><h1>¡Listo!</h1><p class="v2-cab-bajada" th:text="|${planta.nombreComun} · ${planta.cantidad} ${planta.cantidad == 1 ? 'planta quedó' : 'plantas quedaron'} en tu huerto.|"></p></div></div></header>
     <div class="plantas-panel text-center">
         <img class="as-estrella" th:src="@{/img/juego/estrella.svg}" alt="" width="72" height="72">
-        <h1 class="h2" th:text="${planta.plantada} ? '¡' + ${planta.nombreComun} + ' ya está en tu huerto!' : ${planta.nombreComun} + ' quedó en tu lista'">Listo</h1>
+        <h2 class="v2-h2" th:text="${planta.plantada} ? '¡' + ${planta.nombreComun} + ' ya está en tu huerto!' : ${planta.nombreComun} + ' quedó en tu lista'">Listo</h2>
         <p th:text="|${planta.cantidad} ${planta.cantidad == 1 ? 'planta' : 'plantas'}|"></p>
         <p class="text-muted" th:if="${planta.plantada and planta.estadoRevision.name() == 'PENDIENTE'}">
             El Ministerio de Salud revisará la siembra. Mientras tanto se ve en tu huerto como «En revisión».

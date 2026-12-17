@@ -474,7 +474,6 @@ textarea.form-control { min-height: 6rem; }
     pointer-events: none;
 }
 .al-ola-nav .al-ola-fondo { fill: var(--al-cafe); opacity: .35; }
-body:has(.al-portada) .al-ola-nav { display: none; }
 .app-navbar { box-shadow: none; }
 .app-main { padding-top: 1.25rem !important; }
 

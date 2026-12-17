@@ -2,19 +2,19 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina(titulo='Plantar: cantidad', contenido=~{::#asistente}, avisosPlantas=true)}">
 <body>
-<section id="asistente" class="as-caja as-angosta" th:with="sembrada=${registrada != null and registrada.plantada}">
+<section id="asistente" class="v2 as-caja as-angosta" th:with="sembrada=${registrada != null and registrada.plantada}">
     <ol th:replace="~{fragmentos/asistente :: pasos(2)}"></ol>
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-siembra')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Plantar · Paso 2 de 3</p><h1><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${especie.nombreComun}, null)}"></span></h1><p class="v2-cab-bajada"><em th:text="${especie.nombreCientifico}"></em> · Indica cuántas plantas vas a sembrar.</p></div><div class="v2-cab-acciones"><a th:href="@{/gestor/plantar}">← Elegir otra planta</a></div></div></header>
+    <div class="v2-panel v2-plantar">
     <div class="as-elegida">
         <img alt="" width="320" height="220"
              th:src="${especie.fotoClave != null} ? @{/gestor/plantas/catalogo/{id}/foto(id=${especie.id})} : @{/img/planta-referencia.svg}">
         <div>
-            <h1 class="h2 mb-1" th:text="${especie.nombreComun}">Planta</h1>
-            <p class="fst-italic text-muted mb-1" th:text="${especie.nombreCientifico}"></p>
             <a th:href="@{/gestor/plantas/catalogo/{id}(id=${especie.id})}">Ver ficha</a>
         </div>
     </div>
 
-    <form class="plantas-panel" method="post" th:action="@{/gestor/plantar/{id}(id=${especie.id})}" th:object="${form}" data-una-vez novalidate>
+    <form method="post" th:action="@{/gestor/plantar/{id}(id=${especie.id})}" th:object="${form}" data-una-vez novalidate>
         <div class="alert alert-danger" th:if="${#fields.hasAnyErrors()}" role="alert">
             <p class="mb-0" th:each="err : ${#fields.allErrors()}" th:text="${err}"></p>
         </div>
@@ -32,7 +32,7 @@
                     th:unless="${sembrada}">Todavía no, guardar en mi lista</button>
         </div>
     </form>
-    <a class="btn btn-link" th:href="@{/gestor/plantar}">← Elegir otra planta</a>
+    </div>
 </section>
 </body>
 </html>

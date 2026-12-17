@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Huertas archivadas', ~{::section})}">
-<body><section>
-    <h1 class="h3">Huertas archivadas</h1>
-    <p class="text-muted">Consulta las comunidades que archivaste o a las que perteneciste. Sus datos históricos se conservan; aquí no se pueden registrar cambios ni nuevas actividades.</p>
-    <div th:if="${archivadas.isEmpty()}" class="alert alert-info" role="status">Todavía no tienes comunidades archivadas.</div>
+<body><section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-bodega')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Historial</p><h1>Huertas archivadas</h1><p class="v2-cab-bajada">Consulta las comunidades que archivaste o a las que perteneciste. Sus datos históricos se conservan; aquí no se pueden registrar cambios ni nuevas actividades.</p></div><div class="v2-cab-acciones"><a th:href="@{/cuenta/comunidad/nueva}">+ Crear otra comunidad ↗</a><a th:href="@{/cuenta}">← Volver a mi cuenta</a></div></div></header>
+    <div th:if="${archivadas.isEmpty()}" class="v2-nota" role="status">Todavía no tienes comunidades archivadas.</div>
     <div class="row g-3" th:unless="${archivadas.isEmpty()}">
-        <div class="col-md-6 col-xl-4" th:each="archivo : ${archivadas}">
+        <div class="col-12" th:each="archivo : ${archivadas}">
             <article class="card tarjeta-huerto h-100">
                 <div class="card-body">
                     <span class="badge text-bg-secondary mb-2">Archivada</span>
@@ -31,9 +30,5 @@
                 </div>
             </article>
         </div>
-    </div>
-    <div class="d-flex flex-wrap gap-2 mt-4">
-        <a class="btn btn-huerto" th:href="@{/cuenta/comunidad/nueva}">Crear otra comunidad</a>
-        <a class="btn btn-outline-success" th:href="@{/cuenta}">Volver a mi cuenta</a>
     </div>
 </section></body></html>

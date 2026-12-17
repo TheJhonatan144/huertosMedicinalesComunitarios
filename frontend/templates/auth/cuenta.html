@@ -1,15 +1,14 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/base :: pagina('Mi cuenta', ~{::section})}">
-<body><section class="mx-auto" style="max-width: 48rem">
-    <h1 class="h3">Tu cuenta está lista</h1>
-    <p>Tu perfil está guardado y actualmente no está vinculado a una comunidad.</p>
-    <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-huerto" th:href="@{/cuenta/comunidad/nueva}">Crear comunidad y huerta</a>
-        <a class="btn btn-outline-success" th:href="@{/cuenta/invitaciones}">Unirme a una comunidad</a>
-        <a class="btn btn-outline-success" th:href="@{/cuenta/archivadas}">Ver huertas archivadas</a>
-        <a class="btn btn-outline-success" th:href="@{/cuenta/solicitudes-comunidad}">Mis solicitudes</a>
-        <a class="btn btn-outline-success" th:href="@{/mapa}">Explorar el mapa</a>
-    </div>
-    <p class="form-text mt-2" id="unirse-pendiente">Para unirte, acepta una invitación enviada por el gestor de la comunidad.</p>
-    <p th:if="${mensaje}" class="small mt-3">Tu permiso se actualizó; cierra sesión y vuelve a entrar para abrir el panel de gestor.</p>
+<body><section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-usuario')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Bienvenida a Allpana</p><h1>Tu cuenta está lista</h1><p class="v2-cab-bajada">Tu perfil está guardado y actualmente no está vinculado a una comunidad.</p></div></div></header>
+    <nav class="v2-atajos-cuenta" aria-label="Qué puedes hacer ahora">
+        <a class="v2-atajo-cuenta v2-atajo-principal" th:href="@{/cuenta/comunidad/nueva}"><span class="v2-atajo-icono" th:insert="~{fragmentos/cabecera :: icono('i-agregar')}"></span><span><b>Crear comunidad y huerta ↗</b><small>Registra tu comunidad y tu huerta; quedarás como gestora o gestor.</small></span></a>
+        <a class="v2-atajo-cuenta" th:href="@{/cuenta/invitaciones}"><span class="v2-atajo-icono" th:insert="~{fragmentos/cabecera :: icono('i-comunidad')}"></span><span><b>Unirme a una comunidad ↗</b><small>Acepta una invitación enviada por el gestor de la comunidad.</small></span></a>
+        <a class="v2-atajo-cuenta" th:href="@{/cuenta/solicitudes-comunidad}"><span class="v2-atajo-icono" th:insert="~{fragmentos/cabecera :: icono('i-enviar')}"></span><span><b>Mis solicitudes ↗</b><small>Sigue el estado de tus solicitudes al Ministerio de Salud.</small></span></a>
+        <a class="v2-atajo-cuenta" th:href="@{/cuenta/archivadas}"><span class="v2-atajo-icono" th:insert="~{fragmentos/cabecera :: icono('i-bodega')}"></span><span><b>Ver huertas archivadas ↗</b><small>Consulta comunidades archivadas y su historial.</small></span></a>
+        <a class="v2-atajo-cuenta" th:href="@{/mapa}"><span class="v2-atajo-icono" th:insert="~{fragmentos/cabecera :: icono('i-mapa')}"></span><span><b>Explorar el mapa ↗</b><small>Conoce los huertos de otras comunidades.</small></span></a>
+    </nav>
+    <p class="v2-nota" id="unirse-pendiente">Para unirte, acepta una invitación enviada por el gestor de la comunidad.</p>
+    <p th:if="${mensaje}" class="v2-nota">Cuando te aprueben como gestor: tu permiso se actualizó; cierra sesión y vuelve a entrar para abrir el panel de gestor.</p>
 </section></body></html>
