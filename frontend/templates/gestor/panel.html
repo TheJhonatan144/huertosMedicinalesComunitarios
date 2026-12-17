@@ -2,7 +2,7 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Mi comunidad', ~{::section})}">
 <body>
-<section class="v2">
+<section class="v2 v2-gestor-panel">
     <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-comunidad')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Panel del gestor de huerto</p><h1 th:text="${comunidad.nombre}">Comunidad</h1><p class="v2-cab-bajada"><span th:text="${huerto.nombre}">Huerto</span><span th:if="${comunidad.provincia != null}" th:text="' · ' + ${comunidad.provincia} + (${comunidad.canton != null} ? ', ' + ${comunidad.canton} : '')"></span></p></div><div class="v2-cab-acciones"><span class="v2-cab-mini">Mi rol</span><b class="v2-cab-dato-grande">Gestor de huerto</b><a th:href="@{/cuenta/solicitudes-comunidad}">Ver mis solicitudes ↗</a></div></div></header>
     <div th:if="${eliminacionPendiente}" class="alert alert-warning" role="status">
         La solicitud de eliminación espera la aprobación del Ministerio. La comunidad está en modo de solo lectura; si la solicitud se rechaza, podrás volver a administrarla.

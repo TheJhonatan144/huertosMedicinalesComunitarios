@@ -2,79 +2,63 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Foro comunitario', ~{::section})}">
 <body>
-<section class="foro-page">
-    <header class="foro-hero">
-        <span class="foro-hero-icon" aria-hidden="true">✉</span>
-        <div class="foro-hero-copy">
-            <p class="foro-eyebrow">COMUNIDADES · CULTIVO Y CUIDADO</p>
-            <h1>Foro comunitario</h1>
-            <p>Pregunta, comparte lo que te funcionó y aprende de otras comunidades.</p>
-        </div>
-        <div class="foro-hero-stat">
-            <span>CONVERSACIONES</span>
-            <strong th:text="${pagina.elementos().size()}">0</strong>
-            <small>en esta página</small>
-        </div>
-    </header>
+<section class="v2 foro-page foro-lista-page">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-foro')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Comunidades · Cultivo y cuidado</p><h1>Foro comunitario</h1><p class="v2-cab-bajada">Pregunta, comparte lo que te funcionó y aprende de otras comunidades.</p></div></div></header>
 
     <div class="foro-layout">
-        <section class="foro-panel foro-topics" aria-labelledby="foro-temas-titulo">
+        <section class="v2-panel foro-topics" aria-labelledby="foro-temas-titulo">
             <div class="foro-panel-heading">
-                <div>
-                    <p class="foro-eyebrow foro-eyebrow-dark">COMUNIDAD</p>
-                    <h2 id="foro-temas-titulo">Temas recientes</h2>
-                </div>
-                <a class="foro-button foro-button-primary" th:if="${usuarioActual != null}" th:href="@{/foro/nuevo}">＋ Publicar un tema</a>
+                <h2 class="v2-h2" id="foro-temas-titulo">Temas recientes</h2>
+                <a class="foro-button foro-button-primary" th:if="${usuarioActual != null}" href="#foro-titulo"><span th:replace="~{fragmentos/cabecera :: icono('i-agregar')}"></span> Publicar un tema</a>
                 <a class="foro-button foro-button-primary" th:if="${usuarioActual == null}" th:href="@{/login}">Inicia sesión para publicar</a>
             </div>
 
-            <form method="get" th:action="@{/foro}" class="foro-search">
+            <form method="get" th:action="@{/foro}" class="foro-search m-0" role="search">
                 <label class="visually-hidden" for="q">Buscar en títulos y consultas</label>
-                <span aria-hidden="true">⌕</span>
-                <input id="q" name="q" type="search" maxlength="200" placeholder="Buscar en títulos y consultas…" th:value="${q}">
-                <button type="submit">Buscar</button>
-                <a th:if="${!q.isBlank()}" th:href="@{/foro}" aria-label="Limpiar búsqueda">Limpiar</a>
+                <span class="v2-buscador foro-buscador"><span th:replace="~{fragmentos/cabecera :: icono('i-buscar')}"></span><input id="q" name="q" type="search" maxlength="200" placeholder="Buscar en títulos y consultas…" th:value="${q}"></span>
+                <a th:if="${!q.isBlank()}" th:href="@{/foro}" class="foro-limpiar">Limpiar búsqueda</a>
             </form>
 
             <p class="foro-empty" th:if="${pagina.elementos().isEmpty()}"
                th:text="${q.isBlank() ? 'Todavía no hay temas publicados. ¡Inicia una conversación!' : 'No hay coincidencias. Prueba otra búsqueda.'}"></p>
             <div class="foro-topic-list" th:unless="${pagina.elementos().isEmpty()}">
                 <article class="foro-topic" th:each="tema : ${pagina.elementos()}">
-                    <a class="foro-topic-count" th:href="@{/foro/temas/{id}(id=${tema.id()})}" aria-label="Abrir tema">
+                    <a class="foro-topic-count" th:classappend="${tema.respuestas() == 0} ? 'foro-topic-count-cero'" th:href="@{/foro/temas/{id}(id=${tema.id()})}" aria-label="Abrir tema">
                         <strong th:text="${tema.respuestas()}">0</strong><small>resp.</small>
                     </a>
                     <div class="foro-topic-body">
                         <a class="foro-topic-title" th:href="@{/foro/temas/{id}(id=${tema.id()})}" th:text="${tema.titulo()}">Tema</a>
                         <p class="foro-topic-meta"><span th:text="${tema.autor()}">Autor</span><span aria-hidden="true"> · </span><time th:datetime="${tema.creadoEn()}" th:text="${tema.fecha()}">Fecha</time></p>
                     </div>
-                    <span class="foro-badge foro-badge-ai" th:if="${tema.respuestaIa()}">✧ IA respondió</span>
-                    <span class="foro-badge foro-badge-open" th:if="${tema.respuestas() == 0}">Sin respuestas</span>
-                    <span class="foro-badge foro-badge-done" th:if="${!tema.respuestaIa() and tema.respuestas() > 0}">Con respuestas</span>
+                    <span class="foro-badge foro-badge-ai" th:if="${tema.respuestaIa()}"><span th:replace="~{fragmentos/cabecera :: icono('i-respuesta-ia')}"></span> IA respondió</span>
+                    <span class="foro-badge foro-badge-open" th:if="${tema.respuestas() == 0}"><span th:replace="~{fragmentos/cabecera :: icono('i-foro')}"></span> Sin respuestas</span>
+                    <span class="foro-badge foro-badge-done" th:if="${!tema.respuestaIa() and tema.respuestas() > 0}"><span th:replace="~{fragmentos/cabecera :: icono('i-aprobado')}"></span> Con respuestas</span>
                 </article>
             </div>
 
-            <p class="foro-pagination-note" th:if="${!pagina.elementos().isEmpty()}" th:text="'Mostrando ' + ${pagina.elementos().size()} + ' temas'">Temas</p>
-            <nav th:if="${pagina.numero() > 0 or pagina.siguiente()}" aria-label="Páginas del foro" class="foro-pagination">
-                <a th:if="${pagina.numero() > 0}" th:href="@{/foro(q=${q},pagina=${pagina.numero() - 1})}">← Anterior</a>
-                <span th:text="'Página ' + ${pagina.numero() + 1}">Página 1</span>
-                <a th:if="${pagina.siguiente()}" th:href="@{/foro(q=${q},pagina=${pagina.numero() + 1})}">Ver más →</a>
+            <nav class="foro-pagination" aria-label="Páginas del foro" th:if="${!pagina.elementos().isEmpty()}">
+                <a th:if="${pagina.numero() > 0}" th:href="@{/foro(q=${q},pagina=${pagina.numero() - 1})}" aria-label="Página anterior">← Anterior</a>
+                <span th:text="'Mostrando ' + ${pagina.elementos().size()} + (${pagina.elementos().size() == 1} ? ' tema' : ' temas') + (${pagina.numero() > 0} ? ' · página ' + ${pagina.numero() + 1} : '')">Mostrando temas</span>
+                <th:block th:if="${pagina.siguiente()}"><span aria-hidden="true">·</span> <a th:href="@{/foro(q=${q},pagina=${pagina.numero() + 1})}" aria-label="Siguiente página">Ver más</a></th:block>
             </nav>
         </section>
 
-        <aside class="foro-panel foro-compose" aria-labelledby="foro-publicar-titulo">
-            <p class="foro-eyebrow foro-eyebrow-dark">COMPARTE CON TU COMUNIDAD</p>
-            <h2 id="foro-publicar-titulo">Publicar un tema</h2>
-            <form method="post" th:action="@{/foro/temas}" th:if="${usuarioActual != null}">
+        <aside class="v2-panel foro-compose" aria-labelledby="foro-publicar-titulo">
+            <h2 class="v2-h2" id="foro-publicar-titulo">Publicar un tema</h2>
+            <form method="post" th:action="@{/foro/temas}" th:if="${usuarioActual != null}" class="m-0">
                 <label for="foro-titulo">Título</label>
-                <input id="foro-titulo" name="titulo" minlength="10" maxlength="120" required placeholder="¿Qué te gustaría consultar?">
-                <small>Escribe la pregunta en una frase. (10–120 caracteres)</small>
+                <input id="foro-titulo" name="titulo" minlength="10" maxlength="120" required placeholder="¿Cada cuánto riego la hierbaluisa?">
+                <small class="foro-ayuda"><span>Escribe la pregunta en una frase.</span><span>10 a 120 caracteres</span></small>
 
                 <label for="foro-texto">Consulta</label>
                 <textarea id="foro-texto" name="texto" rows="5" minlength="20" maxlength="2000" required placeholder="Cuéntale a la comunidad qué está pasando…"></textarea>
-                <small>Mínimo 20 caracteres · Máximo 2000</small>
+                <small class="foro-ayuda"><span>Mínimo 20 caracteres.</span><span>Máximo 2000</span></small>
 
-                <p class="foro-privacy"><span aria-hidden="true">ⓘ</span> El tema es público. Evita incluir datos personales. La IA puede responder primero; la comunidad también puede ayudarte.</p>
-                <button class="foro-button foro-button-primary" type="submit">Publicar</button>
+                <p class="foro-privacy"><span th:replace="~{fragmentos/cabecera :: icono('i-info')}"></span><span>El tema es público. No escribas datos personales. La IA puede responder primero; una persona de la comunidad también puede hacerlo.</span></p>
+                <div class="foro-compose-acciones">
+                    <button class="foro-button foro-button-primary" type="submit">Publicar</button>
+                    <button class="foro-button foro-button-secondary" type="reset">Cancelar</button>
+                </div>
             </form>
             <div th:if="${usuarioActual == null}" class="foro-login-prompt">
                 <p>Inicia sesión para compartir una pregunta con la comunidad.</p>

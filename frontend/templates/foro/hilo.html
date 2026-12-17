@@ -2,27 +2,19 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina(${hilo.tema().titulo()}, ~{::section})}">
 <body>
-<section class="foro-page foro-thread-page">
-    <header class="foro-hero">
-        <span class="foro-hero-icon" aria-hidden="true">✉</span>
-        <div class="foro-hero-copy">
-            <p class="foro-eyebrow">CONSULTA · TEMA ABIERTO</p>
-            <h1>Foro comunitario</h1>
-            <p>Pregunta, comparte lo que te funcionó y aprende de otras comunidades.</p>
-        </div>
-        <div class="foro-hero-stat">
-            <span>RESPUESTAS</span>
-            <strong th:text="${hilo.respuestas().size()}">0</strong>
-            <small>en este tema</small>
-        </div>
-    </header>
+<section class="v2 foro-page foro-thread-page"
+         th:with="totalIa=${#lists.size(hilo.respuestas().?[generadaIa()])}, totalRes=${hilo.respuestas().size()}">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-foro')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Consulta · Tema abierto</p><h1>Foro comunitario</h1><p class="v2-cab-bajada">Pregunta, comparte lo que te funcionó y aprende de otras comunidades.</p></div>
+        <div class="v2-gl-cifra foro-cifra"><strong th:text="${totalRes}">0</strong><div><small>Respuestas</small><b>En este tema</b><span th:if="${totalRes > 0}" th:text="${totalIa} + ' de la IA · ' + ${totalRes - totalIa} + ' de la comunidad'">1 de la IA · 1 de la comunidad</span></div></div>
+    </div></header>
 
+    <div class="foro-hilo-cuerpo">
     <a class="foro-back" th:href="@{/foro}">← Volver al foro</a>
     <article class="foro-original-post">
-        <div class="foro-post-tags"><span>Consulta comunitaria</span></div>
+        <div class="foro-post-tags" th:if="${totalIa > 0}"><span class="foro-tag-ia"><span th:replace="~{fragmentos/cabecera :: icono('i-respuesta-ia')}"></span>IA respondió</span></div>
         <h2 th:text="${hilo.tema().titulo()}">Tema</h2>
-        <p class="foro-author"><span class="foro-avatar" aria-hidden="true" th:text="${#strings.substring(hilo.tema().autor(), 0, 1)}">A</span>
-            <strong th:text="${hilo.tema().autor()}">Autor</strong><span aria-hidden="true"> · </span>
+        <p class="foro-author"><span class="foro-avatar" aria-hidden="true" th:text="${#strings.toUpperCase(#strings.substring(hilo.tema().autor(), 0, 1))}">A</span>
+            <strong th:text="${hilo.tema().autor()}">Autor</strong>
             <time th:datetime="${hilo.tema().creadoEn()}" th:text="${hilo.tema().fecha()}">Fecha</time></p>
         <p class="foro-post-text" th:text="${hilo.tema().texto()}">Consulta</p>
         <th:block th:replace="~{foro/hilo :: formularioReporte(${hilo.tema().id()}, ${null})}"></th:block>
@@ -31,20 +23,20 @@
     <p class="foro-notice foro-notice-success" th:if="${confirmacion != null}" role="status" th:text="${confirmacion}"></p>
     <p class="foro-notice foro-notice-warning" th:if="${avisoIa != null}" role="status" th:text="${avisoIa}"></p>
     <div class="foro-replies-heading">
-        <h2 th:text="${hilo.respuestas().size() + ' respuestas'}">Respuestas</h2>
+        <h2 th:text="${totalRes == 1 ? '1 respuesta' : totalRes + ' respuestas'}">Respuestas</h2>
     </div>
     <p class="foro-empty" th:if="${hilo.respuestas().isEmpty()}">Este tema aún no tiene respuestas.</p>
 
     <article class="foro-reply" th:each="r : ${hilo.respuestas()}" th:classappend="${r.generadaIa()} ? ' foro-reply-ai' : ''">
-        <div class="foro-reply-avatar" aria-hidden="true" th:text="${r.generadaIa() ? '✧' : #strings.substring(r.autor(), 0, 1)}">R</div>
+        <div class="foro-reply-avatar" aria-hidden="true"><th:block th:if="${r.generadaIa()}"><span th:replace="~{fragmentos/cabecera :: icono('i-respuesta-ia')}"></span></th:block><th:block th:unless="${r.generadaIa()}" th:text="${#strings.toUpperCase(#strings.substring(r.autor(), 0, 1))}">R</th:block></div>
         <div class="foro-reply-content">
             <p class="foro-reply-meta">
                 <strong th:text="${r.generadaIa() ? 'Respuesta generada por IA' : r.autor()}">Autor</strong>
                 <span class="foro-ai-pill" th:if="${r.generadaIa()}">Generada por inteligencia artificial</span>
                 <time th:datetime="${r.creadoEn()}" th:text="${r.fecha()}">Fecha</time>
             </p>
-            <p class="foro-ai-disclaimer" th:if="${r.generadaIa()}">ⓘ Es una orientación general sobre el cultivo. Si tu consulta es sobre la salud de una persona, acude al personal de salud.</p>
             <p class="foro-post-text" th:text="${r.texto()}">Respuesta</p>
+            <p class="foro-ai-disclaimer" th:if="${r.generadaIa()}"><span th:replace="~{fragmentos/cabecera :: icono('i-salud')}"></span>Es una orientación general sobre el cultivo. Si tu consulta es sobre la salud de una persona, acude al personal de salud.</p>
             <th:block th:replace="~{foro/hilo :: formularioReporte(${hilo.tema().id()}, ${r.id()})}"></th:block>
         </div>
     </article>
@@ -52,14 +44,15 @@
     <form class="foro-reply-form" th:if="${usuarioActual != null}" method="post" th:action="@{/foro/temas/{id}/respuestas(id=${hilo.tema().id()})}">
         <label for="respuesta">Tu respuesta</label>
         <p class="foro-form-error" id="error-respuesta" role="alert" th:if="${errorRespuesta != null}" th:text="${errorRespuesta}"></p>
-        <textarea id="respuesta" name="texto" minlength="2" maxlength="2000" rows="5" required
-                  placeholder="Cuéntale a la comunidad qué les ha funcionado…"
+        <textarea id="respuesta" name="texto" minlength="2" maxlength="2000" rows="4" required
+                  th:placeholder="'Cuéntale a ' + ${hilo.tema().autor()} + ' qué les ha funcionado…'"
                   th:attr="aria-describedby=${errorRespuesta != null ? 'error-respuesta' : null}, aria-invalid=${errorRespuesta != null ? 'true' : null}"
                   th:text="${textoRespuesta}"></textarea>
         <div class="foro-form-foot"><span>Sé amable y concreto. Evita datos personales.</span><span>Máximo 2000 caracteres</span></div>
         <button class="foro-button foro-button-primary" type="submit">Responder</button>
     </form>
     <p class="foro-login-prompt" th:if="${usuarioActual == null}"><a th:href="@{/login}">Inicia sesión</a> para responder o reportar.</p>
+    </div>
 </section>
 
 <th:block th:fragment="formularioReporte(temaId, respuestaId)">
@@ -67,7 +60,7 @@
              th:with="campo=${respuestaId == null ? 'motivo-tema' : 'motivo-' + respuestaId},
                       tieneError=${errorReporte != null and respuestaId == respuestaReportada}"
              th:open="${tieneError}">
-        <summary th:text="${respuestaId == null ? '⚑ Reportar tema' : '⚑ Reportar respuesta'}">Reportar</summary>
+        <summary th:attr="aria-label=${respuestaId == null ? 'Reportar tema' : 'Reportar respuesta'}"><span th:replace="~{fragmentos/cabecera :: icono('i-reportar')}"></span>Reportar</summary>
         <form method="post" th:action="@{/foro/temas/{id}/reportes(id=${temaId})}">
             <input th:if="${respuestaId != null}" type="hidden" name="respuestaId" th:value="${respuestaId}">
             <label th:for="${campo}">Motivo del reporte</label>
