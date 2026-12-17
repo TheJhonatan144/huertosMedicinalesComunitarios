@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Ranking de mi comunidad', ~{::section})}">
-<body><section>
-    <h1 class="h3">Ranking de mi comunidad</h1>
-    <p class="text-muted" th:text="${rankingInterno.comunidad()}">Comunidad</p>
+<body><section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-ranking')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Ranking interno</p><h1>Ranking de mi comunidad</h1><p class="v2-cab-bajada" th:text="${rankingInterno.comunidad()}">Comunidad</p></div></div></header>
     <p class="text-muted">Puntos individuales de integrantes activos. Los empates comparten puesto.</p>
     <div class="table-responsive"><table class="table align-middle">
         <caption class="visually-hidden">Ranking interno por puntos individuales</caption>

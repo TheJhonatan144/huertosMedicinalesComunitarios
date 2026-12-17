@@ -2,10 +2,12 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('No encontrado', ~{::section})}">
 <body>
-<section>
-    <h1 class="h3">No encontramos lo que buscas</h1>
+<section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-buscar')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Mensaje del sistema</p><h1>No encontramos lo que buscas</h1></div></div></header>
+    <div class="v2-panel v2-error"><span class="v2-error-icono" th:insert="~{fragmentos/cabecera :: icono('i-buscar')}"></span><p class="v2-ceja">Error 404</p>
     <p th:text="${mensaje} ?: 'La página o el recurso no existe.'">La página no existe.</p>
     <a class="btn btn-huerto" th:href="@{/}">Volver al inicio</a>
+    </div>
 </section>
 </body>
 </html>

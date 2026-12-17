@@ -30,7 +30,6 @@ h1,h2,h3,h4,h5,h6,.al-marca-texto strong,.al-pie-marca strong{font-family:var(--
 .app-navbar.bg-huerto{background:var(--j-madera) 0 0/320px 96px !important;border-bottom:6px solid var(--j-sombra);box-shadow:inset 0 3px 0 #c9812f,0 6px 14px rgb(40 20 0/.3);position:relative;z-index:20}
 .al-ola-nav{fill:none!important;height:46px!important;margin-top:-6px;background:var(--j-guirnalda) 0 0/240px 46px repeat-x;position:relative;z-index:10}
 .al-ola-nav path{display:none}
-body:has(.al-portada) .al-ola-nav{display:none}
 .al-marca{background:linear-gradient(#a9631f,#7a3d10);border:3px solid var(--j-sombra);border-radius:16px;padding:.25rem .9rem .25rem .35rem!important;box-shadow:inset 0 2px 0 #e0a055,0 4px 0 var(--j-sombra)}
 .al-marca-texto{color:var(--j-crema)} .al-marca-texto strong{text-shadow:0 2px 0 var(--j-sombra)}
 .al-marca-emblema{border:3px solid var(--j-oro)}
@@ -165,28 +164,6 @@ body:not(:has(.al-portada)) .app-main .pub-community-hero h1::before,body:not(:h
 .pub-metrics span{font-weight:900;color:var(--j-tinta)}
 .pub-spaces li{border-top:2px dashed #d9a85c;font-weight:800}
 
-/* ===== Portada ===== */
-.al-titulo{font-family:var(--j-titulo)!important;font-weight:400!important;text-shadow:0 5px 0 var(--j-sombra),0 10px 24px rgb(0 0 0/.55)}
-.al-titulo em{color:#ffd93b!important;font-family:var(--j-titulo)!important;font-style:normal!important}
-.al-indice a{font-family:var(--j-titulo)}
-.al-acciones .al-boton{font-size:1.2rem;padding:.8rem 1.6rem}
-.al-acciones .al-enlace{font-family:var(--j-titulo);background:linear-gradient(#d28a35,#99531a);border:3px solid var(--j-sombra);border-radius:14px;box-shadow:0 5px 0 var(--j-sombra);padding:.7rem 1.2rem;color:var(--j-crema)!important;text-decoration:none}
-.al-dato,.al-nota{background:var(--j-madera) 0 0/320px 96px;border:4px solid var(--j-sombra);border-radius:18px;box-shadow:inset 0 0 0 3px var(--j-claro),0 6px 0 var(--j-sombra);padding:.6rem 1.1rem;color:var(--j-crema)!important;text-shadow:0 2px 0 var(--j-sombra)}
-.al-dato-numero{font-family:var(--j-titulo)!important;color:#ffd93b!important}
-.al-tarjeta,.al-comunidades-lista li,.al-paso{background:linear-gradient(var(--j-perg),var(--j-perg2))!important;border:7px solid var(--j-tabla)!important;border-radius:24px!important;box-shadow:0 0 0 3px var(--j-sombra),0 10px 0 3px var(--j-sombra),0 20px 30px rgb(30 15 0/.3)!important;color:var(--j-tinta)!important}
-.al-tarjeta{position:relative;text-align:center;padding:1.6rem 1.3rem!important}
-.al-tarjeta::after{content:"";position:absolute;left:-30px;top:-30px;width:90px;height:72px;background:var(--j-hojas) 0 0/contain no-repeat;pointer-events:none}
-.al-tarjeta h3,.al-tarjeta p,.al-paso h3,.al-paso p,.al-comunidades-lista a,.al-comunidades-lista strong{color:var(--j-tinta)!important}
-.al-tarjeta-icono{background:linear-gradient(#a4e444,#3f9a22)!important;border:4px solid #1d5a10;border-radius:20px!important;box-shadow:0 5px 0 #1d5a10;margin-inline:auto}
-.al-tarjeta-icono svg{stroke:#fff!important}
-.al-paso{padding:1.2rem!important;position:relative}
-.al-paso-num{font-family:var(--j-titulo)!important;display:inline-grid;place-items:center;width:58px;height:58px;background:linear-gradient(#ffd54a,#e48a00);border:4px solid var(--j-sombra);border-radius:16px;box-shadow:0 5px 0 var(--j-sombra);color:#fff!important;text-shadow:0 2px 0 var(--j-sombra);font-size:1.5rem!important;opacity:1!important}
-.al-paso::after{content:"";position:absolute;right:12px;top:12px;width:30px;height:30px;background:var(--j-star) center/contain no-repeat}
-.al-comunidades-lista ol{display:grid;gap:1.3rem;padding:0}
-.al-comunidades-lista li{list-style:none;padding:.7rem 1.1rem!important}
-.al-rank-pos{display:grid!important;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(#ffe57a,#f2a900);border:4px solid var(--j-sombra);font-family:var(--j-titulo)!important;color:#fff!important;text-shadow:0 2px 0 var(--j-sombra);font-size:1.4rem!important}
-.al-enlace-flecha{font-family:var(--j-titulo)}
-
 /* ===== Hojas en formularios principales ===== */
 .app-main section>form:has(.form-control),.app-main .row.justify-content-center>[class*="col-"]>form{position:relative}
 .app-main section>form:has(.form-control)::after,.app-main .row.justify-content-center>[class*="col-"]>form::after{content:"";position:absolute;right:-34px;top:-38px;width:120px;height:96px;background:var(--j-hojas) 0 0/contain no-repeat;transform:scaleX(-1);pointer-events:none}
@@ -291,19 +268,6 @@ body:not(:has(.al-portada)) .app-main section>h1+form{margin-top:1.8rem!importan
 .hv-camino-de{font-size:.6rem;max-width:4.8rem;line-height:1.15}
 .pub-metrics{margin-bottom:2.6rem}
 .pub-community-hero .pub-stage{text-shadow:none;padding:.3rem .8rem}
-.pub-page .al-titulo{text-shadow:0 5px 0 var(--j-sombra),0 10px 24px rgb(0 0 0/.55)}
-.al-portada .al-indice a{color:#fff}
-body:has(.al-portada) .app-navbar.bg-huerto{box-shadow:none}
-body.al-nav-solida:has(.al-portada) .app-navbar.bg-huerto{background:var(--j-madera) 0 0/320px 96px !important;border-bottom:6px solid var(--j-sombra)}
-.al-s-valores,.al-s-comunidades{background:var(--j-fondo) 0 0/360px,#eef9d0}
-.al-tarjeta{overflow:visible}
-.al-tarjeta::after{inset:-30px auto auto -30px;width:90px;aspect-ratio:auto;border-radius:0;opacity:1;transform:none;z-index:1;background-color:transparent}
-.al-tarjeta:hover::after{transform:none}
-.al-linea-tiempo::before,.al-linea-tiempo::after,.al-paso-nodo{display:none}
-.al-linea-tiempo{padding-left:0}
-.al-comunidades-lista li{grid-template-columns:3.4rem minmax(0,1fr) auto 1.5rem}
-.al-sumate-boton{font-family:var(--j-titulo);font-weight:400;border-radius:18px;border:4px solid #1d5a10;background:linear-gradient(#a4e444,#3f9a22);color:#fff;text-shadow:0 2px 0 #1d5a10;box-shadow:inset 0 2px 0 #dbff9c,0 7px 0 #1d5a10}
-.al-sumate-boton:hover{color:#fff;background:linear-gradient(#b8f455,#4aad28)}
 
 /* ===== Vistas 3D (huerto, bodega y podio) ===== */
 .e3d-marco{display:none}
@@ -349,32 +313,6 @@ body.al-nav-solida:has(.al-portada) .app-navbar.bg-huerto{background:var(--j-mad
 .jg-estrellas{margin-top:.4rem;position:relative;z-index:10}
 .hv-huerto .e3d-pista{color:var(--j-crema);text-shadow:0 2px 0 var(--j-sombra)}
 
-/* ===== Portada: texto y fotografía del huerto lado a lado ===== */
-body:has(.al-portada) .app-navbar.bg-huerto{position:relative!important;background:var(--j-madera) 0 0/320px 96px!important;border-bottom:5px solid var(--j-sombra)!important;box-shadow:none!important}
-body:has(.al-portada) .app-main{padding-top:0!important;padding-bottom:0!important}
-body .al-portada{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-content:center;align-items:center;column-gap:3.5rem;row-gap:3rem;min-height:0!important;overflow:visible!important;padding:104px max(1.5rem,calc(50vw - 570px)) 64px!important;background:url("../img/juego/guirnalda.svg") 0 0/360px auto repeat-x,#f4fae3!important;color:#4a2508!important}
-.al-portada .al-indice,.al-portada .al-desliza,.al-portada>.al-ola,.al-portada>.al-velo,.al-seccion>.al-ola,.al-portada .al-linea{display:none!important}
-body .al-portada .al-portada-texto{grid-column:1;grid-row:1;max-width:none}
-body .al-portada .al-antetitulo{color:#2f7a1d;letter-spacing:.14em}
-body .al-portada h1.al-titulo{font-family:'Lilita One','Nunito',sans-serif!important;font-weight:400!important;font-size:3.9rem!important;line-height:1.08!important;color:#4a2508!important;text-shadow:none!important;background:none;border:0;box-shadow:none;padding:0!important;margin:0 0 1.2rem!important}
-body .al-portada h1.al-titulo em{font-family:inherit!important;font-style:normal!important;color:#3f8f22!important}
-body .al-portada .al-bajada{color:#5a3a1c!important;font-size:1.1rem}
-body .al-portada .al-escena{position:relative!important;inset:auto!important;z-index:1!important;grid-column:2;grid-row:1;overflow:visible!important;aspect-ratio:512/380;background:#fff0c9!important;border:6px solid #3b1d07;border-radius:28px;padding:12px;box-shadow:inset 0 0 0 6px #b9772f,0 10px 0 #3b1d07;transform:rotate(1.4deg)}
-body .al-portada .al-foto{position:static!important;display:block;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 50%;border-radius:12px;border:3px solid #3b1d07;transform:none!important;animation:none!important}
-.al-portada .al-escena::before,.al-portada .al-escena::after{content:"";position:absolute;width:120px;height:120px;background:url("../img/juego/hojas.svg") center/contain no-repeat;pointer-events:none;z-index:2}
-.al-portada .al-escena::before{left:-50px;top:-50px}
-.al-portada .al-escena::after{right:-50px;bottom:-50px;transform:rotate(180deg)}
-body .al-portada .al-portada-pie{grid-column:1/-1;grid-row:2;margin:0!important;justify-content:center;gap:1.25rem}
-body .al-portada .al-dato,body .al-portada .al-nota{background:#fff!important;border:2px solid #d9c394!important;border-radius:16px!important;box-shadow:0 4px 0 #d9c394!important;color:#5a3a1c!important;text-shadow:none!important}
-body .al-portada .al-dato *,body .al-portada .al-nota *{color:#4a2508!important;text-shadow:none!important}
-body .al-s-valores,body .al-s-crecemos,body .al-s-comunidades{min-height:0!important;padding:72px 0!important;background:#fdf6e3!important}
-body .al-s-crecemos{background:#f4fae3!important}
-body .al-s-sumate{min-height:0!important;padding:88px 0!important}
-.al-inicio .al-seccion h2{font-family:'Lilita One','Nunito',sans-serif!important;font-weight:400!important;letter-spacing:0}
-.al-inicio .al-enlace-flecha{color:#2f7a1d!important}
-.al-inicio .al-tarjeta::after{display:none}
-body:has(.al-portada) .al-pie{margin-top:0!important}
-@media(max-width:991px){body .al-portada{grid-template-columns:minmax(0,1fr)}body .al-portada .al-escena{grid-column:1;grid-row:2;transform:none}body .al-portada .al-portada-pie{grid-row:3;flex-wrap:wrap}}
 
 /* ===== Iconos de los marcadores del huerto ===== */
 .jg-marcador>span.jg-icono-planta{background:url("../img/juego/icono-planta.svg") center/24px no-repeat,linear-gradient(#a4e444,#3f9a22)}

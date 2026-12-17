@@ -2,61 +2,64 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Mi comunidad', ~{::section})}">
 <body>
-<section>
-    <h1 class="h3" th:text="${comunidad.nombre}">Comunidad</h1>
-    <p class="text-muted">Panel del gestor de huerto · <span th:text="${huerto.nombre}">Huerto</span></p>
+<section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-comunidad')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Panel del gestor de huerto</p><h1 th:text="${comunidad.nombre}">Comunidad</h1><p class="v2-cab-bajada"><span th:text="${huerto.nombre}">Huerto</span><span th:if="${comunidad.provincia != null}" th:text="' · ' + ${comunidad.provincia} + (${comunidad.canton != null} ? ', ' + ${comunidad.canton} : '')"></span></p></div><div class="v2-cab-acciones"><span class="v2-cab-mini">Mi rol</span><b class="v2-cab-dato-grande">Gestor de huerto</b><a th:href="@{/cuenta/solicitudes-comunidad}">Ver mis solicitudes ↗</a></div></div></header>
     <div th:if="${eliminacionPendiente}" class="alert alert-warning" role="status">
         La solicitud de eliminación espera la aprobación del Ministerio. La comunidad está en modo de solo lectura; si la solicitud se rechaza, podrás volver a administrarla.
         <a th:href="@{/cuenta/solicitudes-comunidad}">Ver mis solicitudes</a>
     </div>
 
-    <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3"><div class="card tarjeta-huerto h-100"><img class="jg-emblema" width="52" height="52" th:src="@{/img/juego/estrella.svg}" alt=""><div class="card-body">
-            <div class="small text-muted">Integrantes activos · <span th:text="${comunidad.tipoComunidad}">BARRIO</span></div>
-            <div class="fs-3" th:text="${activos} + ' / ' + ${cupo}">1 / 25</div>
-            <a th:href="@{/gestor/integrantes}">Administrar</a>
-        </div></div></div>
-        <div class="col-6 col-lg-3"><div class="card tarjeta-huerto h-100"><img class="jg-emblema" width="52" height="52" th:src="@{/img/juego/estrella.svg}" alt=""><div class="card-body">
-            <div class="small text-muted">Puntos comunitarios</div>
-            <div class="fs-3" th:text="${puntosComunitarios}">0</div>
-            <a th:href="@{/ranking}">Ver ranking</a>
-        </div></div></div>
-        <div class="col-6 col-lg-3"><div class="card tarjeta-huerto h-100"><img class="jg-emblema" width="52" height="52" th:src="@{/img/juego/estrella.svg}" alt=""><div class="card-body">
-            <div class="small text-muted">Mis puntos individuales</div>
-            <div class="fs-3" th:text="${misPuntos.puntos()}">0</div>
-            <span class="small">Nivel <strong th:text="${misPuntos.nivel().etiqueta()}">Aprendiz</strong></span>
-            <div th:replace="~{fragmentos/componentes :: progresoNivel(${misPuntos})}"></div>
-        </div></div></div>
-        <div class="col-6 col-lg-3"><div class="card tarjeta-huerto h-100"><img class="jg-emblema" width="52" height="52" th:src="@{/img/juego/estrella.svg}" alt=""><div class="card-body">
-            <div class="small text-muted"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Actividades', 'actividades')}">Actividades</span></div>
-            <div class="small">Pendientes: <strong th:text="${pendientes}">0</strong></div>
-            <div class="small">Rechazadas: <strong th:text="${rechazadas}">0</strong></div>
-            <div class="small">Aprobadas: <strong th:text="${aprobadas}">0</strong></div>
-        </div></div></div>
+    <div class="v2-datos">
+        <div class="v2-dato"><div class="v2-dato-cabeza"><span class="v2-dato-icono" th:insert="~{fragmentos/cabecera :: icono('i-comunidad')}"></span><p class="v2-ceja">Integrantes · <span th:text="${comunidad.tipoComunidad}">BARRIO</span></p></div>
+            <b th:text="${activos} + '/' + ${cupo}">1/25</b>
+            <a th:href="@{/gestor/integrantes}">Administrar ↗</a></div>
+        <div class="v2-dato"><div class="v2-dato-cabeza"><span class="v2-dato-icono" th:insert="~{fragmentos/cabecera :: icono('i-puntos')}"></span><p class="v2-ceja">Puntos comunitarios</p></div>
+            <b th:text="${puntosComunitarios}">0</b>
+            <span th:if="${huertoVirtual.ranking() != null}" th:text="'#' + ${huertoVirtual.ranking().posicion()} + ' de ' + ${huertoVirtual.ranking().total()} + ' comunidades'">#1 de 6 comunidades</span>
+            <a th:href="@{/ranking}">Ver ranking ↗</a></div>
+        <div class="v2-dato"><div class="v2-dato-cabeza"><span class="v2-dato-icono" th:insert="~{fragmentos/cabecera :: icono('i-nivel')}"></span><p class="v2-ceja">Mis puntos individuales</p></div>
+            <b th:text="${misPuntos.puntos()}">0</b>
+            <span>Nivel <strong th:text="${misPuntos.nivel().etiqueta()}">Aprendiz</strong></span>
+            <div th:replace="~{fragmentos/componentes :: progresoNivel(${misPuntos})}"></div></div>
+        <div class="v2-dato"><div class="v2-dato-cabeza"><span class="v2-dato-icono" th:insert="~{fragmentos/cabecera :: icono('i-actividad')}"></span><p class="v2-ceja"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Actividades', 'actividades')}">Actividades</span></p></div>
+            <b th:text="${aprobadas + pendientes + rechazadas}">0</b>
+            <span><span th:text="${aprobadas}">0</span> aprobadas · <span th:text="${pendientes}">0</span> pendientes · <span th:text="${rechazadas}">0</span> rechazadas</span>
+            <span class="visually-hidden">Pendientes: <strong th:text="${pendientes}">0</strong> Rechazadas: <strong th:text="${rechazadas}">0</strong> Aprobadas: <strong th:text="${aprobadas}">0</strong></span>
+            <a th:href="@{/gestor/actividades}">Ver actividades ↗</a></div>
     </div>
 
     <div th:replace="~{fragmentos/componentes :: avisoInsignias(${insignias})}"></div>
     <div th:replace="~{fragmentos/componentes :: avisoInsignias(${insigniasComunidad})}"></div>
-    <div class="mt-4" th:replace="~{fragmentos/huerto-virtual :: parcela(${huertoVirtual}, ${activos})}"></div>
 
-    <div class="jg-acciones" th:if="${!eliminacionPendiente}">
-        <a class="btn btn-huerto" th:href="@{/gestor/plantar}"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Plantar', 'plantar')}">Plantar</span></a>
-        <a class="btn btn-huerto" th:href="@{/gestor/actividades/nueva}"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar actividad</a>
-        <a class="btn btn-outline-success" th:href="@{/gestor/actividades}"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Ver actividades</a>
-        <a class="btn btn-huerto" th:href="@{/gestor/plantas}"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 9 11 5 20 5c0 9-5 14-13 13M5 19l8-8"/></svg><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mis plantas', 'mis-plantas')}">Mis plantas</span></a>
-        <a class="btn btn-outline-success" th:href="@{/gestor/huerto}"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16zM14 7l3 3"/></svg>Editar datos del huerto</a>
+    <div class="v2-dos-columnas">
+        <div class="v2-huerto-panel" th:replace="~{fragmentos/huerto-virtual :: parcela(${huertoVirtual}, ${activos})}"></div>
+        <div class="v2-columna">
+            <section class="v2-panel" th:if="${!eliminacionPendiente}">
+                <div class="v2-panel-cabeza"><div><p class="v2-ceja">Atajos</p><h2 class="v2-h2">Acciones rápidas</h2></div></div>
+                <div class="v2-atajos">
+                    <a class="btn btn-huerto" th:href="@{/gestor/actividades/nueva}"><span th:replace="~{fragmentos/cabecera :: icono('i-agregar')}"></span>Registrar actividad</a>
+                    <a class="btn btn-outline-success" th:href="@{/gestor/plantar}"><span th:replace="~{fragmentos/cabecera :: icono('i-siembra')}"></span><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Plantar', 'plantar')}">Plantar</span></a>
+                    <a class="btn btn-outline-success" th:href="@{/gestor/actividades}"><span th:replace="~{fragmentos/cabecera :: icono('i-ver')}"></span>Ver actividades</a>
+                    <a class="btn btn-outline-success" th:href="@{/gestor/plantas}"><span th:replace="~{fragmentos/cabecera :: icono('i-planta')}"></span><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mis plantas', 'mis-plantas')}">Mis plantas</span></a>
+                    <a class="btn btn-outline-success" th:href="@{/gestor/huerto}"><span th:replace="~{fragmentos/cabecera :: icono('i-editar')}"></span>Editar datos del huerto</a>
+                    <a class="btn btn-outline-success" th:href="@{/gestor/misiones}"><span th:replace="~{fragmentos/cabecera :: icono('i-reto')}"></span>Retos y misiones</a>
+                </div>
+            </section>
+            <!-- Espacios del huerto (modelo de Mayerli: varios diseños por huerto). -->
+            <section class="v2-panel">
+                <div class="v2-panel-cabeza"><div><p class="v2-ceja" th:text="${huerto.areaM2} + ' m² · área total'">1 m² · área total</p><h2 class="v2-h2">Espacios del huerto</h2></div></div>
+                <ul class="v2-lista-espacios"><li th:each="espacio : ${espaciosHuerto}"><span th:text="${espacio.nombre}">Tierra</span><b th:text="${espacio.areaM2} + ' m²'">1 m²</b></li></ul>
+            </section>
+        </div>
     </div>
 
-    <h2 class="h5 mt-4">Constancia e insignias</h2>
-    <div th:replace="~{fragmentos/componentes :: racha(${racha})}"></div>
-    <div th:replace="~{fragmentos/componentes :: vitrina('Mis insignias', ${insignias})}"></div>
-    <div th:replace="~{fragmentos/componentes :: vitrina('Insignias de la comunidad', ${insigniasComunidad})}"></div>
-    <p class="small"><a th:href="@{/gestor/misiones}">Ver los retos y las misiones del huerto</a></p>
-
-    <!-- Espacios del huerto (modelo de Mayerli: varios diseños por huerto). El suelo y las plantas ya los muestra el huerto virtual. -->
-    <h2 class="h5 mt-4">Espacios del huerto</h2>
-    <p class="small mb-2 fw-bold" th:text="${huerto.areaM2} + ' m² · área total'">1 m² · área total</p>
-    <ul class="jg-espacios"><li th:each="espacio : ${espaciosHuerto}" th:text="${espacio.nombre} + ' · ' + ${espacio.areaM2} + ' m²'"></li></ul>
+    <section class="v2-panel">
+        <div class="v2-panel-cabeza"><div><p class="v2-ceja">Racha e insignias</p><h2 class="v2-h2">Constancia e insignias</h2></div>
+            <a class="v2-enlace" th:href="@{/gestor/misiones}">Ver los retos y las misiones del huerto ↗</a></div>
+        <div th:replace="~{fragmentos/componentes :: racha(${racha})}"></div>
+        <div th:replace="~{fragmentos/componentes :: vitrina('Mis insignias', ${insignias})}"></div>
+        <div th:replace="~{fragmentos/componentes :: vitrina('Insignias de la comunidad', ${insigniasComunidad})}"></div>
+    </section>
 </section>
 </body>
 </html>

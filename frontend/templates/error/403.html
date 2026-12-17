@@ -2,10 +2,12 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Acceso denegado', ~{::section})}">
 <body>
-<section>
-    <h1 class="h3">Acceso denegado</h1>
+<section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-bloqueado')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Mensaje del sistema</p><h1>Acceso denegado</h1></div></div></header>
+    <div class="v2-panel v2-error"><span class="v2-error-icono" th:insert="~{fragmentos/cabecera :: icono('i-bloqueado')}"></span><p class="v2-ceja">Error 403</p>
     <p>No tienes permiso para ver este contenido o realizar esta acción. Si crees que es un error, inicia sesión con la cuenta correspondiente.</p>
     <a class="btn btn-huerto" th:href="@{/}">Volver al inicio</a>
+    </div>
 </section>
 </body>
 </html>

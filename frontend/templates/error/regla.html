@@ -2,10 +2,12 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('No se pudo completar', ~{::section})}">
 <body>
-<section>
-    <h1 class="h3">No se pudo completar la acción</h1>
-    <div class="alert alert-warning" role="alert" th:text="${mensaje}">Mensaje</div>
+<section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-info')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Mensaje del sistema</p><h1>No se pudo completar la acción</h1></div></div></header>
+    <div class="v2-panel v2-error"><span class="v2-error-icono" th:insert="~{fragmentos/cabecera :: icono('i-info')}"></span><p class="v2-ceja">Aviso</p>
+    <p role="alert" th:text="${mensaje}">Mensaje</p>
     <a class="btn btn-huerto" th:href="@{/panel}">Ir a mi panel</a>
+    </div>
 </section>
 </body>
 </html>

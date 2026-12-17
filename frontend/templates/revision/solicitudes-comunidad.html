@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/base :: pagina('Solicitudes comunitarias', ~{::section})}">
-<body><section>
-    <h1 class="h3">Solicitudes comunitarias</h1>
-    <p class="text-muted">Revisa solicitudes de creación y eliminación enviadas por gestores. El rechazo requiere una explicación.</p>
-    <div th:if="${solicitudes.isEmpty()}" class="alert alert-info">No hay solicitudes pendientes.</div>
+<body><section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-comunidad')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Ministerio de Salud · Revisor</p><h1>Solicitudes comunitarias</h1><p class="v2-cab-bajada">Revisa solicitudes de creación y eliminación enviadas por gestores. El rechazo requiere una explicación.</p></div></div></header>
+    <div th:if="${solicitudes.isEmpty()}" class="v2-nota">No hay solicitudes pendientes.</div>
     <article class="card mb-3" th:each="s : ${solicitudes}">
         <div class="card-body">
             <div class="d-flex justify-content-between flex-wrap gap-2">

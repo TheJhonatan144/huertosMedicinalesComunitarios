@@ -62,9 +62,14 @@
                     <li class="nav-item"><a class="nav-link" th:href="@{/participante}">Mi progreso</a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/mapa}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Mapa', 'mapa')}">Mapa</span></a></li>
                     <li class="nav-item"><a class="nav-link" th:href="@{/ranking}">Ranking</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/participante/ranking}">Ranking de mi comunidad</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/fases-lunares}">Fases lunares</a></li>
-                    <li class="nav-item"><a class="nav-link" th:href="@{/glosario-shuar}">Glosario shuar</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Más</a>
+                        <ul class="dropdown-menu al-menu">
+                            <li><a class="dropdown-item" th:href="@{/participante/ranking}">Ranking de mi comunidad</a></li>
+                            <li><a class="dropdown-item" th:href="@{/fases-lunares}">Fases lunares</a></li>
+                            <li><a class="dropdown-item" th:href="@{/glosario-shuar}">Glosario shuar</a></li>
+                        </ul>
+                    </li>
                 </th:block>
                 <th:block th:if="${usuarioActual != null and usuarioActual.rol.name() == 'SIN_ASIGNAR'}">
                     <li class="nav-item"><a class="nav-link" th:href="@{/cuenta}">Mi cuenta</a></li>
@@ -199,6 +204,7 @@
     </div>
 </footer>
 <link rel="stylesheet" th:href="@{/css/juego.css(v='7')}">
+<link rel="stylesheet" th:href="@{/css/v2.css(v='2')}">
 <script th:src="@{/vendor/bootstrap/bootstrap.bundle.min.js}"></script>
 <script th:src="@{/js/app.js(v='2')}"></script>
 <script th:src="@{/js/interior.js(v='20261111')}"></script>

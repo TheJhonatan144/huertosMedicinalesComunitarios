@@ -25,6 +25,30 @@ public class RankingInternoServicio {
 
     public record RankingComunidad(String comunidad, List<FilaRankingInterno> filas) { }
 
+    /** Ranking interno de la comunidad del usuario y su propio avance, para mostrarlo junto al ranking general. */
+    public record MiRanking(Long comunidadId, RankingComunidad ranking, ResumenPuntos resumen, FilaRankingInterno miFila) { }
+
+    /** Vacío si el usuario no gestiona ni participa activamente en una comunidad. */
+    public java.util.Optional<MiRanking> paraUsuario(Long usuarioId, ec.edu.epn.huertos.autenticacion.dominio.Rol rol) {
+        try {
+            Integrante integrante;
+            if (rol == ec.edu.epn.huertos.autenticacion.dominio.Rol.GESTOR_HUERTO) {
+                integrante = comunidades.gestorDe(usuarioId);
+            } else if (rol == ec.edu.epn.huertos.autenticacion.dominio.Rol.PARTICIPANTE) {
+                integrante = comunidades.participanteDe(usuarioId);
+                if (!integrante.isActivo()) return java.util.Optional.empty();
+            } else {
+                return java.util.Optional.empty();
+            }
+            RankingComunidad ranking = crear(integrante);
+            FilaRankingInterno mia = ranking.filas().stream().filter(FilaRankingInterno::esMiFila).findFirst().orElse(null);
+            return java.util.Optional.of(new MiRanking(integrante.getComunidadId(), ranking,
+                    gamificacion.resumenIndividual(integrante.getId()), mia));
+        } catch (AccessDeniedException e) {
+            return java.util.Optional.empty();
+        }
+    }
+
     public RankingComunidad paraGestor(Long usuarioId) {
         return crear(comunidades.gestorDe(usuarioId));
     }

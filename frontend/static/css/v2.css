@@ -1,0 +1,1118 @@
+/*
+ * ALLPANA · estilo V2 de las pantallas internas («Mockup completo V2», lienzo de diseño).
+ * Se aplica a las plantillas cuyo <section> raíz lleva la clase .v2 (todas menos foro y calendario lunar).
+ * Se carga al final, después de juego.css: la barra y el pie de madera no cambian; dentro de la página
+ * el encabezado pasa a una banda verde y los paneles, tablas, formularios y estados pasan a tarjetas claras.
+ * Prefijo v2-. Diseño adaptable: computador, tableta (≤ 991 px) y celular (≤ 575 px).
+ */
+
+:root {
+    --v2-papel: #fffdf6;
+    --v2-borde: #d9c7a3;
+    --v2-borde-suave: #e5dccb;
+    --v2-raya: #eadfc8;
+    --v2-cabeza-tabla: #f6eedb;
+    --v2-verde: #2f5e1f;
+    --v2-verde-medio: #4e8f2b;
+    --v2-verde-boton: #5da332;
+    --v2-verde-claro: #eaf4d9;
+    --v2-verde-ok: #e3f1d2;
+    --v2-ceja: #3e7a24;
+    --v2-tinta: #3a2e1f;
+    --v2-cafe: #5a3414;
+    --v2-cafe-suave: #7a5a3a;
+    --v2-gris: #8a7f6e;
+    --v2-oro: #ffe08a;
+    --v2-sombra-verde: #1e4012;
+    --v2-rojo: #b84a2e;
+}
+
+/* ---------- Contenedor de la página ---------- */
+.app-main > .v2,
+.app-main .v2 { display: flex; flex-direction: column; gap: 20px; color: var(--v2-tinta); }
+.v2 > * { margin-top: 0; margin-bottom: 0; }
+.v2 p { margin-bottom: 0; }
+.v2 .row { --bs-gutter-y: 1rem; }
+
+/* ---------- Encabezado: banda verde con icono, ceja, título, bajada y acciones ---------- */
+.v2-cab { position: relative; width: 100%; margin: 4px 0 0; }
+.v2-cab::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: -25px;
+    z-index: 3;
+    width: 110px;
+    height: 88px;
+    background: url("../img/juego/hojas.svg") 0 0/contain no-repeat;
+    pointer-events: none;
+}
+.v2-cab-banda {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    border-radius: 18px;
+    background: linear-gradient(115deg, var(--v2-verde), var(--v2-verde-medio) 60%, #6baa3a);
+    box-shadow: 0 5px 0 var(--v2-sombra-verde);
+}
+/* Hojas grandes y suaves de fondo, como en el mockup */
+.v2-cab-banda::after {
+    content: "";
+    position: absolute;
+    right: 180px;
+    top: -12px;
+    width: 220px;
+    height: 140px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140'%3E%3Cg fill='%23fff'%3E%3Cpath d='M20 130C40 60 90 20 160 10c-10 70-60 115-140 120z'/%3E%3Cpath d='M120 140c10-40 40-70 90-80-5 45-40 75-90 80z'/%3E%3C/g%3E%3C/svg%3E") 0 0/contain no-repeat;
+    opacity: .14;
+    pointer-events: none;
+}
+.v2-cab-icono {
+    flex: none;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #fff6cf, #f2c94c 70%, #d9a22a);
+    border: 4px solid #fff1c9;
+    box-shadow: 0 4px 0 var(--v2-sombra-verde);
+    color: var(--v2-cafe);
+    box-sizing: border-box;
+}
+.v2-cab-icono svg { width: 32px; height: 32px; }
+.v2-cab-texto { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.v2-cab-ceja { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--v2-oro); }
+html body .app-main .v2 .v2-cab h1,
+html body .app-main .v2 .v2-cab .v2-titulo {
+    display: block !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-family: "Lilita One", sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 36px !important;
+    line-height: 1.05 !important;
+    color: #fff !important;
+    text-shadow: 0 3px 0 var(--v2-sombra-verde) !important;
+    animation: none !important;
+}
+html body .app-main .v2 .v2-cab h1::before,
+html body .app-main .v2 .v2-cab h1::after { display: none !important; content: none !important; }
+.v2 .v2-cab h1 small,
+.v2 .v2-cab h1 .sh-par small { color: #e3f0cf !important; text-shadow: none !important; }
+.v2-cab-bajada { margin: 0; font-size: 15px; font-weight: 700; color: #e3f0cf; }
+.v2-cab-bajada a, .v2-cab-bajada strong { color: #fff !important; }
+.v2-cab-acciones {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 210px;
+    max-width: 300px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: #fff8e6;
+    border: 3px solid var(--v2-oro);
+    box-sizing: border-box;
+}
+.v2-cab-acciones .v2-cab-dato { font-size: 13px; font-weight: 800; color: var(--v2-cafe); }
+.v2-cab-acciones .v2-cab-dato strong { display: block; font: 400 22px/1.1 "Lilita One", sans-serif; color: var(--v2-verde); }
+.v2-cab-acciones form { margin: 0; }
+.v2-cab-acciones .btn { width: 100%; }
+.v2-cab-acciones a:not(.btn) { color: var(--v2-verde) !important; font-weight: 800; text-decoration: none; }
+.v2-cab-acciones a:not(.btn):hover { text-decoration: underline; }
+.v2-volver { align-self: flex-start; font-size: 14px; font-weight: 800; color: #2f7a1d !important; text-decoration: none; }
+.v2-volver:hover { text-decoration: underline; }
+
+/* ---------- Paneles claros ---------- */
+.v2-panel,
+.v2 .card:not(.hv-huerto):not(.jg-ficha):not(.huerto-opcion),
+.v2 .table-responsive,
+.v2 .plantas-panel,
+.v2 .pub-info-box,
+.v2 .pub-location-card,
+.v2 .pub-explorer,
+html body:not(:has(.al-portada)) .app-main .v2 section > form:not(.d-inline):not(.m-0):not([class*="d-flex"]):has(.form-control, .form-select),
+html body:not(:has(.al-portada)) .app-main .v2 > form:not(.d-inline):not(.m-0):not([class*="d-flex"]):has(.form-control, .form-select),
+html body:not(:has(.al-portada)) .app-main .v2 .row.justify-content-center > [class*="col-"] > form {
+    background: var(--v2-papel) !important;
+    border: 2px solid var(--v2-borde) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 3px 0 var(--v2-borde) !important;
+    margin-bottom: 0;
+}
+.v2-panel { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.v2 .table-responsive { padding: 14px 16px; }
+html body:not(:has(.al-portada)) .app-main .v2 > form:has(.form-control, .form-select),
+html body:not(:has(.al-portada)) .app-main .v2 section > form:has(.form-control, .form-select) { padding: 18px 20px !important; }
+.v2 .card-header {
+    background: var(--v2-cabeza-tabla) !important;
+    color: var(--v2-verde) !important;
+    text-shadow: none !important;
+    border-bottom: 1px solid var(--v2-raya) !important;
+    border-radius: 16px 16px 0 0 !important;
+    font-family: "Lilita One", sans-serif;
+}
+.v2 .card-img-top { border-bottom: 2px solid var(--v2-borde-suave); border-radius: 16px 16px 0 0; }
+.v2 .card .card { box-shadow: none !important; border-color: var(--v2-borde-suave) !important; }
+.v2 .tarjeta-huerto::after, .v2 .card::after { display: none; }
+.v2 .jg-emblema { display: none; }
+.v2-panel-cabeza { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.v2-panel-cabeza > div { flex: 1; min-width: 0; }
+.v2-panel-resumen { font-size: 13.5px; font-weight: 800; color: var(--v2-cafe); }
+
+/* Ceja (texto pequeño en mayúsculas) y títulos de sección */
+.v2-ceja, .v2 .pub-eyebrow, .v2 .plantas-ceja {
+    margin: 0;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--v2-ceja) !important;
+}
+html body .app-main .v2 h2.h5,
+html body .app-main .v2 h3.h5,
+html body .app-main .v2 .h5:is(h2, h3),
+html body .app-main .v2 form > h2,
+html body .app-main .v2 fieldset > legend.h5,
+html body .app-main .v2 .plantas-panel > legend,
+html body .app-main .v2 .v2-h2,
+html body .app-main .v2 .pub-section-heading h2,
+html body .app-main .v2 .pub-plants-section h2,
+html body .app-main .v2 .pub-info-box h3 {
+    display: block;
+    width: auto !important;
+    margin: 0 0 .5rem !important;
+    padding: 0 !important;
+    float: none;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    font-family: "Lilita One", sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 24px !important;
+    line-height: 1.1;
+    color: var(--v2-verde) !important;
+}
+.v2 h2::before, .v2 h2::after { content: none; }
+.v2 .card h2.h5, .v2 .card h3.h5 { font-size: 20px !important; }
+.v2 .text-muted { color: #7a6a55 !important; }
+
+/* ---------- Tablas ---------- */
+.v2 .table { --bs-table-bg: transparent; margin-bottom: 0; font-size: 14px; border-collapse: separate; border-spacing: 0; }
+.v2 .table thead th {
+    background: var(--v2-cabeza-tabla) !important;
+    color: var(--v2-cafe-suave) !important;
+    font-family: "Nunito", system-ui, sans-serif !important;
+    font-weight: 900 !important;
+    font-size: 12px !important;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-shadow: none !important;
+    border: 0 !important;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+.v2 .table thead th:first-child { border-radius: 10px 0 0 10px; }
+.v2 .table thead th:last-child { border-radius: 0 10px 10px 0; }
+.v2 .table thead th small { color: var(--v2-gris); text-transform: none; letter-spacing: 0; }
+.v2 .table > :not(caption) > * > * { border-bottom: 0 !important; }
+.v2 .table tbody td, .v2 .table tbody th { padding: 10px 12px; border-top: 1px solid var(--v2-raya) !important; color: var(--v2-cafe); vertical-align: middle; }
+.v2 .table tbody tr:first-child > * { border-top: 0 !important; }
+.v2 .table tbody tr:hover > * { background: #fbf6e8; }
+
+/* ---------- Estados (píldoras) ---------- */
+.v2 .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    font-family: "Nunito", system-ui, sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    white-space: nowrap;
+    text-shadow: none;
+}
+.v2 .text-bg-success, .v2 .bg-success { background: var(--v2-verde-ok) !important; color: var(--v2-verde) !important; }
+.v2 .text-bg-warning, .v2 .bg-warning { background: #fff1cc !important; color: #8a5a1a !important; }
+.v2 .text-bg-danger, .v2 .bg-danger { background: #fbe1da !important; color: #9a3a22 !important; }
+.v2 .text-bg-secondary, .v2 .bg-secondary, .v2 .text-bg-light { background: #eeeae2 !important; color: #6e6457 !important; }
+.v2 .text-bg-info, .v2 .text-bg-primary { background: var(--v2-verde-claro) !important; color: var(--v2-verde) !important; }
+.v2 .text-bg-success::before { content: "✓"; font-size: 11px; }
+.v2 .text-bg-danger::before { content: "✕"; font-size: 10px; }
+
+/* ---------- Botones ---------- */
+html body .v2 .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 8px 15px !important;
+    border-radius: 12px !important;
+    font-family: "Lilita One", sans-serif !important;
+    font-weight: 400 !important;
+    font-size: 16px;
+    letter-spacing: .01em;
+    text-shadow: none !important;
+    transform: none;
+}
+html body .v2 .btn-huerto, html body .v2 .btn-success, html body .v2 .btn-primary {
+    background: var(--v2-verde-boton) !important;
+    border: 2px solid var(--v2-verde) !important;
+    box-shadow: 0 3px 0 var(--v2-verde) !important;
+    color: #fff !important;
+}
+html body .v2 .btn-outline-success, html body .v2 .btn-outline-primary, html body .v2 .btn-outline-secondary,
+html body .v2 .btn-secondary, html body .v2 .btn-light, html body .v2 .btn-outline-dark {
+    background: #fff !important;
+    border: 2px solid var(--v2-verde-boton) !important;
+    box-shadow: none !important;
+    color: var(--v2-verde) !important;
+    font-family: "Nunito", system-ui, sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 14px;
+}
+html body .v2 .btn-outline-danger, html body .v2 .btn-danger {
+    background: #fff !important;
+    border: 2px solid var(--v2-rojo) !important;
+    box-shadow: none !important;
+    color: var(--v2-rojo) !important;
+    font-family: "Nunito", system-ui, sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 14px;
+}
+html body .v2 .btn-danger { background: var(--v2-rojo) !important; color: #fff !important; }
+html body .v2 .btn-sm { min-height: 34px; padding: 6px 12px !important; font-size: 13.5px; border-radius: 10px !important; }
+html body .v2 .btn-link { background: none !important; border-color: transparent !important; color: #2f7a1d !important; font-family: "Nunito", system-ui, sans-serif !important; font-weight: 800 !important; }
+html body .v2 .btn small { color: inherit; opacity: .8; }
+.v2 .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.v2 .btn:active { transform: translateY(2px); }
+.v2 .btn:focus-visible, .v2 a:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+.v2 a:not([class]) { color: #2f7a1d; font-weight: 800; }
+
+/* ---------- Formularios ---------- */
+.v2 .form-label, .v2 legend:not(.h5) { font-size: 13.5px; font-weight: 800; color: var(--v2-cafe); }
+html body .v2 .form-control, html body .v2 .form-select {
+    background-color: #fff !important;
+    border: 2px solid var(--v2-borde) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    font-weight: 600;
+    font-size: 14.5px;
+    color: var(--v2-tinta);
+    min-height: 42px;
+}
+html body .v2 .form-control:focus, html body .v2 .form-select:focus { border-color: var(--v2-verde-boton) !important; box-shadow: 0 0 0 4px rgb(93 163 50 / .2) !important; }
+.v2 .form-text { font-size: 12.5px; color: #7a6a55; }
+html body .app-main .v2 form .form-check:not(.form-switch) {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 12px 8px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--v2-borde-suave);
+    background: #fff;
+    box-shadow: none;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--v2-tinta);
+}
+html body .app-main .v2 form .form-check:not(.form-switch) .form-check-input { float: none; margin: 0; flex: none; }
+html body .app-main .v2 form .form-check:not(.form-switch):has(.form-check-input:checked) { border-color: #9bc873; background: #f1f7e6; box-shadow: none; }
+.v2 .form-check-input { border: 2px solid #c9bba2; }
+.v2 .form-check-input:checked { background-color: var(--v2-verde-boton); border-color: var(--v2-verde); }
+.v2 .invalid-feedback { font-weight: 700; }
+
+/* ---------- Avisos ---------- */
+html body .v2 .alert {
+    background: var(--v2-papel) !important;
+    border: 2px solid var(--v2-borde) !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    padding: 12px 16px;
+    font-weight: 700;
+    color: var(--v2-tinta);
+}
+html body .v2 .alert-success { background: #f1f7e6 !important; border-color: #9bc873 !important; }
+html body .v2 .alert-warning { background: #fff8e6 !important; border-color: #f2c94c !important; }
+html body .v2 .alert-danger { background: #fdf0ec !important; border-color: #e3a08d !important; color: #7a2a16; }
+html body .v2 .alert-info { background: #f4f9ee !important; border-color: #c5dca0 !important; }
+.v2-nota {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--v2-papel);
+    border: 2px dashed var(--v2-borde);
+    border-radius: 18px;
+    font-size: 13.5px;
+    color: var(--v2-cafe);
+}
+.v2-vacio { padding: 18px; text-align: center; color: #7a6a55; font-weight: 700; }
+
+/* ---------- Cifras (tarjetas de datos) ---------- */
+.v2 .tarjeta-huerto:not(.hv-huerto) { background: var(--v2-papel) !important; }
+html body .v2 .tarjeta-huerto .fs-3,
+html body .v2 .tarjeta-huerto .display-6 {
+    font-family: "Lilita One", sans-serif;
+    font-size: 30px !important;
+    line-height: 1.1;
+    color: var(--v2-verde) !important;
+    -webkit-text-stroke: 0;
+}
+.v2 .tarjeta-huerto .card-body > .small.text-muted:first-child {
+    font-size: 11.5px;
+    font-weight: 900 !important;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--v2-ceja) !important;
+}
+
+/* ---------- Barras de progreso ---------- */
+html body .v2 .progress {
+    height: 12px !important;
+    padding: 0;
+    background: #ede2cc !important;
+    border: 0;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+}
+html body .v2 .progress-bar { background: linear-gradient(90deg, #7ed43a, #3f9a22) !important; box-shadow: none; border-radius: 999px; }
+
+/* ---------- Pestañas (plantas, catálogo, bodega) ---------- */
+.v2 .plantas-pestanas { display: flex; flex-wrap: wrap; gap: 8px; border: 0; }
+html body .v2 .plantas-pestanas a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 2px solid var(--v2-borde) !important;
+    background: var(--v2-papel) !important;
+    box-shadow: none;
+    text-shadow: none;
+    color: var(--v2-verde) !important;
+    font-family: "Nunito", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+}
+html body .v2 .plantas-pestanas a[aria-current="page"] { background: var(--v2-verde-boton) !important; border-color: var(--v2-verde) !important; color: #fff !important; box-shadow: 0 3px 0 var(--v2-verde); }
+.v2 .mis-plantas-resumen > div {
+    background: var(--v2-papel) !important;
+    border: 2px solid var(--v2-borde);
+    border-radius: 18px;
+    box-shadow: 0 3px 0 var(--v2-borde);
+    color: var(--v2-tinta);
+}
+.v2 .mis-plantas-resumen dt { color: var(--v2-ceja) !important; }
+.v2 .mis-plantas-resumen dd { color: var(--v2-verde); text-shadow: none; }
+
+/* El viejo encabezado «plantas-heroe» se reemplaza por .v2-cab; si queda alguno, se ve como panel claro */
+.v2 .plantas-heroe { background: var(--v2-papel) !important; border: 2px solid var(--v2-borde); border-radius: 18px !important; box-shadow: 0 3px 0 var(--v2-borde); }
+.v2 .plantas-heroe::after { display: none; }
+
+/* ---------- Pantalla de acceso: formulario centrado ---------- */
+.v2-acceso { width: 100%; max-width: 760px; align-self: center; }
+.v2-acceso .row > .v2-panel { max-width: 460px; margin: 0 auto; }
+
+/* ===== Tableta ===== */
+
+/* Piezas extra de la cabecera */
+.v2-cab-acciones:not(:has(*)) { display: none; }
+.v2-cab-acciones .v2-cab-mini { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8A5A1A; }
+.v2-cab-etiqueta { display: inline-block; margin-top: 8px; padding: 3px 12px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,224,138,.6); color: #FFE08A; font-size: 12.5px; font-weight: 800; }
+html body .app-main .v2 .v2-cab h1 em { font-style: normal; color: #FFE08A; }
+.v2-cab-acciones .badge { align-self: flex-start; }
+/* Acceso: login centrado y angosto */
+.v2 .v2-acceso { margin: 0 auto; }
+.v2 .v2-acceso .v2-panel { padding: 22px; }
+/* Ficha de especie: foto bajo la cabecera */
+.v2 .v2-foto { margin: 0 0 18px; display: flex; justify-content: center; }
+.v2 .v2-foto img { max-width: 100%; max-height: 320px; height: auto; border-radius: 12px; object-fit: contain; }
+/* Asistente de plantar: la cabecera ocupa todo el ancho de la caja */
+.v2.as-caja .v2-cab { margin-top: 12px; }
+
+@media (max-width: 991.98px) {
+    .v2-cab-banda { flex-wrap: wrap; }
+    .v2-cab-texto { flex-basis: calc(100% - 90px); }
+    .v2-cab-acciones { flex: 1 1 100%; max-width: none; flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .v2-cab-acciones .btn { width: auto; }
+    .v2-cab-banda::after { right: 20px; }
+}
+
+/* ===== Celular ===== */
+@media (max-width: 575.98px) {
+    .app-main .v2 { gap: 16px; }
+    .v2-cab::before { width: 76px; height: 61px; left: -12px; top: -16px; }
+    .v2-cab-banda { padding: 16px; gap: 12px; }
+    .v2-cab-icono { width: 52px; height: 52px; border-width: 3px; }
+    .v2-cab-icono svg { width: 24px; height: 24px; }
+    .v2-cab-texto { flex-basis: calc(100% - 64px); }
+    html body .app-main .v2 .v2-cab h1 { font-size: 27px !important; }
+    .v2-cab-bajada { font-size: 14px; }
+    .v2-cab-acciones .btn { flex: 1 1 auto; }
+    .v2-panel { padding: 14px; }
+    .v2 .table-responsive { padding: 10px; }
+    html body .app-main .v2 h2.h5, html body .app-main .v2 .v2-h2 { font-size: 21px !important; }
+    /* Tablas: se desplazan de lado dentro de su panel, nunca la página entera */
+    .v2 .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .v2 .table thead th, .v2 .table tbody td { white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .v2 .btn:hover, .v2 .btn:active { transform: none; }
+}
+
+/* Barra superior: en pantallas grandes nunca se sale del ancho; si no caben los botones, bajan a otra fila */
+@media (min-width: 992px) {
+    .app-navbar .navbar-collapse { min-width: 0; }
+    .app-navbar .al-nav-principal { flex-wrap: wrap; min-width: 0; row-gap: 2px; }
+    .app-navbar .al-nav-cuenta { flex-shrink: 0; }
+    .app-navbar .al-cuenta-texto { max-width: 9rem; overflow: hidden; }
+    .app-navbar .al-cuenta-texto strong, .app-navbar .al-cuenta-texto small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* Nada se sale a lo ancho: las hojas decorativas y los textos ocultos de las tablas quedan dentro */
+html body:not(:has(.al-portada)) .app-main { overflow-x: clip; }
+.v2 .table-responsive { position: relative; }
+
+/* ===================== Contenido V2: piezas reutilizables ===================== */
+.v2 .v2-cab-dato-grande { font: 400 20px/1 "Lilita One", sans-serif; color: var(--v2-verde); }
+.v2 .v2-enlace { font-size: 13.5px; font-weight: 800; color: #2f7a1d !important; }
+
+/* Tarjetas de datos (4 en fila) */
+.v2 .v2-datos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.v2 .v2-dato { background: var(--v2-papel); border: 2px solid var(--v2-borde); border-radius: 18px; box-shadow: 0 3px 0 var(--v2-borde); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.v2 .v2-dato-cabeza { display: flex; align-items: center; gap: 10px; }
+.v2 .v2-dato-cabeza .v2-ceja { font-size: 11px; margin: 0; }
+.v2 .v2-dato-icono { flex: none; width: 36px; height: 36px; border-radius: 11px; background: #EAF4D9; display: grid; place-items: center; color: #3E7A24; }
+.v2 .v2-dato-icono svg { width: 20px; height: 20px; }
+.v2 .v2-dato > b { font: 400 30px/1 "Lilita One", sans-serif; color: #2F3B1F; }
+.v2 .v2-dato > span, .v2 .v2-dato .small { font-size: 13px; color: var(--v2-cafe); }
+.v2 .v2-dato > a { font-size: 13.5px; font-weight: 800; color: #2f7a1d !important; }
+.v2 .v2-dato .progress { height: 8px; }
+
+/* Dos columnas: principal + lateral */
+.v2 .v2-dos-columnas { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.v2 .v2-columna { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.v2 .v2-atajos { display: flex; flex-direction: column; gap: 8px; }
+.v2 .v2-atajos .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.v2 .v2-atajos .btn svg { width: 18px; height: 18px; }
+.v2 .v2-lista-espacios { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.v2 .v2-lista-espacios li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 10px; background: #F6EEDB; font-size: 13.5px; font-weight: 700; color: var(--v2-cafe); }
+
+/* Barras de avance */
+.v2 .v2-barra { width: 100%; height: 10px; border-radius: 99px; background: #EFE6D2; overflow: hidden; }
+.v2 .v2-barra span { display: block; height: 100%; background: #6BAA3A; border-radius: 99px; }
+.v2 .v2-barra-oro { height: 8px; background: #F0E2BC; }
+.v2 .v2-barra-oro span { background: #E3A92B; }
+
+/* Racha de riego */
+.v2 .v2-racha { background: var(--v2-papel); border: 2px solid var(--v2-borde); border-radius: 18px; padding: 14px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr) 210px; gap: 20px; align-items: center; margin-bottom: 6px; }
+.v2 .v2-racha-cifra { display: flex; align-items: center; gap: 12px; }
+.v2 .v2-racha-cifra .v2-ceja { margin: 0; }
+.v2 .v2-racha-dias { margin: 2px 0 0; font: 400 26px/1.05 "Lilita One", sans-serif; color: var(--v2-verde); }
+.v2 .v2-racha-centro { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.v2 .v2-macetas { list-style: none; margin: 0; display: flex; justify-content: space-between; gap: 6px; padding: 8px 14px 4px; border-radius: 14px; background: #F1F7E6; border: 1px solid #D5E6BE; overflow-x: auto; }
+.v2 .v2-maceta { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; font-weight: 900; color: #6E5A45; flex: none; }
+.v2 .v2-maceta.hoy { color: #C98A1B; }
+.v2 .v2-racha-nota { margin: 0; font-size: 13.5px; color: var(--v2-cafe); }
+.v2 .v2-racha-bono { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #FFF4D6; border: 2px solid #F2C94C; }
+.v2 .v2-racha-moneda { display: flex; align-items: center; gap: 10px; }
+.v2 .v2-racha-moneda b { display: block; font: 400 22px/1 "Lilita One", sans-serif; color: #8A5A1A; }
+.v2 .v2-racha-moneda span { font-size: 12px; font-weight: 800; color: #8A5A1A; }
+.v2 .v2-racha-falta { font-size: 13px; font-weight: 700; color: var(--v2-cafe); }
+.v2 .v2-racha-mejor { align-self: flex-start; padding: 2px 9px; border-radius: 999px; background: #fff; border: 1px solid #E8D3A0; font-size: 12px; font-weight: 800; color: var(--v2-cafe); }
+
+/* Vitrina de insignias */
+.v2 .v2-vitrina-titulo { margin: 14px 0 10px; font: 400 22px/1.15 "Lilita One", sans-serif; color: var(--v2-verde); background: none; border: 0; box-shadow: none; padding: 0; text-shadow: none; }
+.v2 .v2-vitrina { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.v2 .v2-insignia { position: relative; background: #FFF8E6; border: 3px solid #7A4A1E; border-radius: 18px; box-shadow: 0 5px 0 #5A3414; padding: 12px 12px 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.v2 .v2-insignia strong { font: 400 18px/1.15 "Lilita One", sans-serif; color: #3B2614; }
+.v2 .v2-insignia small { font-size: 13px; line-height: 1.35; color: #5B4632; font-weight: 700; }
+.v2 .v2-insignia-ambito { font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: #8A7558; }
+.v2 .v2-insignia-estado { font-size: 12px; font-weight: 900; border-radius: 999px; padding: 3px 10px; background: #DDEFC8; color: var(--v2-verde); }
+.v2 .v2-insignia.bloqueada { background: #F6F2EA; border-color: #B9A988; box-shadow: 0 5px 0 #B9A988; }
+.v2 .v2-insignia.bloqueada strong { color: #6E6457; }
+.v2 .v2-insignia.bloqueada img { filter: grayscale(1) opacity(.6); }
+.v2 .v2-insignia.bloqueada .v2-insignia-estado { background: #ECE6DA; color: #6E6457; }
+.v2 .v2-insignia .v2-barra { height: 10px; border: 2px solid #CFC3AE; background: #E6DCC6; }
+.v2 .v2-insignia .v2-barra span { background: #8DBB5A; }
+
+/* Huerto virtual dentro de un panel claro (sin el marco de madera) */
+html body .app-main .v2 .hv-huerto.card { background: var(--v2-papel) !important; border: 2px solid var(--v2-borde) !important; border-radius: 18px !important; box-shadow: 0 3px 0 var(--v2-borde) !important; margin: 0 !important; }
+.v2 .hv-huerto > .card-body { padding: 18px 20px; }
+.v2 .hv-huerto .jg-rama, .v2 .hv-huerto .jg-estrellas, .v2 .hv-huerto .jg-marcadores { display: none !important; }
+html body .app-main .v2 .hv-huerto .jg-cartel { width: auto; max-width: none; margin: 0 0 12px; text-align: left; background: none; border: 0; box-shadow: none; padding: 0; }
+html body .app-main .v2 .hv-huerto .jg-cartel h2 { font: 900 12px/1.4 Nunito, sans-serif !important; letter-spacing: .12em; text-transform: uppercase; color: #3E7A24 !important; text-shadow: none !important; }
+html body .app-main .v2 .hv-huerto .jg-cartel small { font: 400 24px/1.1 "Lilita One", sans-serif; color: var(--v2-verde); }
+.v2 .hv-huerto .e3d-marco { border-radius: 14px; overflow: hidden; border: 2px solid #E5DCCB; }
+html body .app-main .v2 .hv-huerto .e3d-pista { color: var(--v2-verde); text-shadow: none; font-weight: 800; }
+
+
+/* Huerto virtual: escena 3D en marco claro, ruta y pie en tonos del panel */
+html body .app-main .v2 .hv-huerto .e3d-host { border: 2px solid #E5DCCB; border-radius: 14px; box-shadow: none; height: 440px; }
+.v2 .hv-huerto .e3d-marco { border: 0; }
+.v2 .hv-huerto .e3d-zona::before { border-width: 2px !important; border-color: #E5DCCB !important; box-shadow: none !important; border-radius: 14px !important; height: 440px !important; }
+html body .app-main .v2 .hv-huerto .e3d-ficha { background: #F6EEDB; border: 2px solid #E5DCCB; box-shadow: none; border-radius: 14px; margin: .2rem 0 .8rem; padding: .7rem 1rem; }
+html body .app-main .v2 .hv-huerto .e3d-ficha h2 { color: var(--v2-verde); }
+html body .app-main .v2 .hv-huerto .e3d-botones button { background: #5DA332; border: 2px solid #2F5E1F; box-shadow: 0 3px 0 #2F5E1F; border-radius: 12px; }
+html body .app-main .v2 .hv-huerto .jg-ruta { background: none; border: 0; box-shadow: none; padding: 0; margin-top: .6rem; }
+.v2 .hv-huerto .jg-ruta ol { display: none; }
+html body .app-main .v2 .hv-huerto .jg-ruta p { order: -1; font-size: 13px; font-weight: 700; color: var(--v2-cafe); margin: 0 0 6px; text-shadow: none; }
+.v2 .hv-huerto .jg-ruta { display: flex; flex-direction: column; }
+html body .app-main .v2 .hv-huerto .jg-ruta .progress { height: 10px; background: #EFE6D2; border: 0; box-shadow: none; padding: 0; }
+html body .app-main .v2 .hv-huerto .jg-ruta .progress-bar { background: #6BAA3A !important; }
+.v2 .hv-huerto .hv-camino { display: none; }
+html body .app-main .v2 .hv-huerto .hv-vacia { background: #F1F7E6; border: 1px dashed #9BC873; box-shadow: none; border-radius: 14px; color: var(--v2-cafe); }
+html body .app-main .v2 .hv-huerto .jg-pie { color: var(--v2-cafe); text-shadow: none; font-size: 13px; }
+@media (max-width: 575.98px) { html body .app-main .v2 .hv-huerto .e3d-host { height: 340px; } }
+
+.v2 .v2-datos-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.v2 .v2-dato small { color: #7A6A55; font-size: 12.5px; }
+.v2 .v2-panel-fila { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+html body .app-main .v2 .v2-panel .table-responsive.v2-tabla-suelta { border: 0 !important; box-shadow: none !important; padding: 0; background: transparent !important; }
+
+/* Aviso de insignia nueva y celebración */
+html body .app-main .v2 .v2-aviso-insignia { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 14px; background: #FFF4D6; border: 2px solid #F2C94C; box-shadow: 0 3px 0 #E3B341; font-weight: 700; color: var(--v2-cafe); margin: 0; }
+.v2-celebracion { position: fixed; inset: 0; z-index: 2000; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: rgb(40 60 20 / .45); display: grid; place-items: center; }
+.v2-celebracion:not([open]) { display: none; }
+.v2-celebracion-tarjeta { width: min(640px, 100%); background: #FFFDF4; border: 3px solid #7A4A1E; border-radius: 20px; box-shadow: 0 6px 0 #5A3414, 0 18px 40px rgb(60 40 10 / .18); overflow: hidden; text-align: center; }
+.v2-celebracion-cielo { position: relative; height: 190px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(#EAF6D9, #FFF3CF); border-bottom: 3px solid #7A4A1E; }
+.v2-celebracion-rayos { position: absolute; inset: -40%; background: repeating-conic-gradient(from 0deg, rgb(255 225 140 / .55) 0 9deg, transparent 9deg 22deg); border-radius: 50%; }
+.v2-celebracion-cielo img { position: relative; filter: drop-shadow(0 6px 0 rgb(90 52 20 / .25)); }
+.v2-celebracion-cinta { display: inline-block; margin: -20px auto 0; position: relative; z-index: 2; padding: 6px 40px; background: #4E8F2B; border: 3px solid #2F5E1F; color: #fff; font: 400 21px/1.1 "Lilita One", sans-serif; border-radius: 6px; }
+.v2-celebracion-cuerpo { padding: 12px 24px 22px; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #5B4632; }
+.v2-celebracion-cuerpo p { margin: 0; max-width: 380px; }
+p.v2-celebracion-titulo { font: 400 30px/1.1 "Lilita One", sans-serif; color: var(--v2-verde); max-width: none; }
+.v2-celebracion-botones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 6px 0 0; }
+@media (prefers-reduced-motion: no-preference) { .v2-celebracion-rayos { animation: v2-gira 18s linear infinite; } @keyframes v2-gira { to { transform: rotate(360deg); } } }
+@media (max-width: 991.98px) { .v2 .v2-datos-3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 575.98px) { .v2 .v2-datos-3 { grid-template-columns: 1fr; } }
+
+/* Retos y misiones */
+.v2 .v2-retos { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; padding-top: 4px; }
+.v2 .v2-reto { position: relative; background: #FFF8E6; border: 3px solid #5A3414; border-radius: 20px; box-shadow: inset 0 0 0 3px #E8C98F, 0 6px 0 #5A3414; overflow: hidden; display: flex; flex-direction: column; height: 100%; }
+.v2 .v2-reto-cabeza { position: relative; height: 92px; border-bottom: 2px solid rgb(90 52 20 / .25); background: radial-gradient(circle, rgb(255 255 255 / .55) 0 3px, transparent 4px) 0 0/46px 46px, linear-gradient(160deg, #E3F0CF, #C5E0A5); }
+.v2 .v2-reto.en-revision .v2-reto-cabeza { background: radial-gradient(circle, rgb(255 255 255 / .55) 0 3px, transparent 4px) 0 0/46px 46px, linear-gradient(160deg, #FBEFCF, #F2DCA0); }
+.v2 .v2-reto.completada { background: #F7F3FC; }
+.v2 .v2-reto.completada .v2-reto-cabeza { background: radial-gradient(circle, rgb(255 255 255 / .55) 0 3px, transparent 4px) 0 0/46px 46px, linear-gradient(160deg, #EFE8F8, #DACDEE); }
+.v2 .v2-reto.en-espera, .v2 .v2-reto.bloqueada { background: #F4F1EA; }
+.v2 .v2-reto.en-espera .v2-reto-cabeza, .v2 .v2-reto.bloqueada .v2-reto-cabeza { background: repeating-linear-gradient(135deg, #E9E4DA 0 10px, #DED7CA 10px 20px); }
+.v2 .v2-reto-ilustracion { position: absolute; left: 16px; bottom: -38px; width: 86px; height: 86px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFFDF4, #F3E3B5); border: 3px solid #5A3414; box-shadow: 0 4px 0 #5A3414; display: grid; place-items: center; z-index: 2; color: #2F6B4A; }
+.v2 .v2-reto-ilustracion svg { width: 46px; height: 46px; }
+.v2 .v2-reto.bloqueada .v2-reto-ilustracion, .v2 .v2-reto.en-espera .v2-reto-ilustracion { background: #EEE9DF; border-style: dashed; color: #8A8172; }
+.v2 .v2-reto-chip { position: absolute; right: 12px; top: 12px; padding: 5px 12px; border-radius: 999px; font-weight: 900; font-size: 13px; color: #fff; border: 2px solid rgb(0 0 0 / .25); box-shadow: 0 3px 0 rgb(40 20 0 / .45); background: #4E8F2B; }
+.v2 .v2-reto.en-revision .v2-reto-chip { background: #C98A1B; }
+.v2 .v2-reto.completada .v2-reto-chip { background: #7A5FA8; }
+.v2 .v2-reto.en-espera .v2-reto-chip, .v2 .v2-reto.bloqueada .v2-reto-chip { background: #7D7466; }
+.v2 .v2-reto-tipo { position: absolute; right: 12px; bottom: 10px; font: 400 14px "Lilita One", sans-serif; color: #3B2614; text-align: right; }
+.v2 .v2-reto-sello { position: absolute; right: 14px; top: 104px; transform: rotate(-10deg); border: 3px double #7A5FA8; color: #7A5FA8; border-radius: 12px; padding: 3px 12px; font: 400 20px "Lilita One", sans-serif; background: rgb(247 243 252 / .95); z-index: 3; }
+.v2 .v2-reto-cuerpo { padding: 44px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.v2 .v2-reto-periodo { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #6E5A45; }
+html body .app-main .v2 .v2-reto h3 { margin: 0; font: 400 22px/1.15 "Lilita One", sans-serif; color: #3B2614; background: none; border: 0; box-shadow: none; padding: 0; text-shadow: none; }
+.v2 .v2-reto.bloqueada h3, .v2 .v2-reto.en-espera h3 { color: #6E6457 !important; }
+.v2 .v2-reto-desc { margin: 0; font-size: 14px; line-height: 1.45; color: #5B4632; }
+.v2 .v2-monedas { display: flex; gap: 8px; flex-wrap: wrap; }
+.v2 .v2-moneda { display: inline-flex; align-items: center; gap: 4px; background: linear-gradient(#FFF1C9, #F6DE9C); border: 2px solid #C9A227; border-radius: 999px; padding: 3px 10px 3px 4px; font-weight: 900; font-size: 13px; color: #5A3414; }
+.v2 .v2-moneda small { font-weight: 700; color: #7A5A2A; }
+.v2 .v2-reto.bloqueada .v2-moneda { filter: grayscale(1); opacity: .7; }
+.v2 .v2-reto-pie { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 700; color: #5B4632; display: flex; align-items: center; gap: 8px; }
+.v2 .v2-reto-pie .btn { flex: 1; }
+.v2 .v2-reto-pasos { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; width: 100%; justify-content: space-between; }
+.v2 .v2-reto-pasos li { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #6E5A45; }
+.v2 .v2-reto-pasos i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 13px; border: 2px solid #C98A1B; background: #fff; color: #C98A1B; }
+.v2 .v2-reto-pasos .ok i { background: #4E8F2B; border-color: #2F5E1F; color: #fff; }
+.v2 .v2-reto-pasos .ahora i { background: #FFE7A6; box-shadow: 0 0 0 4px rgb(201 138 27 / .22); }
+/* Ruta de inicio: pasos en fila */
+.v2 .v2-ruta { list-style: none; margin: 4px 0 8px; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(84px, 1fr); gap: 0; overflow-x: auto; }
+.v2 .v2-ruta li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; font-size: 11.5px; font-weight: 700; color: var(--v2-cafe); padding: 0 4px; }
+.v2 .v2-ruta li::before { content: ""; position: absolute; top: 17px; left: -50%; right: 50%; height: 4px; background: #E6D3AA; z-index: 0; }
+.v2 .v2-ruta li:first-child::before { display: none; }
+.v2 .v2-ruta li.ok::before, .v2 .v2-ruta li.activa::before { background: #4E8F2B; }
+.v2 .v2-ruta i { position: relative; z-index: 1; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font: 400 16px "Lilita One", sans-serif; border: 3px solid #C98A1B; background: #FFE7A6; color: #8A5A1A; }
+.v2 .v2-ruta li.ok i { background: #4E8F2B; border-color: #2F5E1F; color: #fff; }
+.v2 .v2-ruta li.bloqueada i { background: #EEE9DF; border-color: #B9A988; color: #8A8172; }
+.v2 .v2-ruta small { font-size: 11px; font-weight: 800; color: #3E7A24; }
+.v2 .v2-ruta li.activa small { color: #C98A1B; }
+.v2 .v2-ruta li.bloqueada small { color: #8A8172; }
+.v2 .v2-reto-tipo { max-width: 55%; line-height: 1.1; }
+.v2 .v2-ruta-detalle { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.v2 .v2-ruta-lista { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.v2 .v2-ruta-lista li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: #FFF8E6; border: 2px solid #F2C94C; }
+.v2 .v2-ruta-lista li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.v2 .v2-ruta-lista b { font: 400 16px/1.2 "Lilita One", sans-serif; color: var(--v2-verde); }
+.v2 .v2-ruta-lista small { font-size: 12.5px; color: var(--v2-cafe); }
+.v2 .v2-ruta-paso { margin: 0; font-size: 11px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #C98A1B; }
+@media (max-width: 991.98px) { .v2 .v2-ruta-detalle { grid-template-columns: 1fr; } }
+@media (max-width: 575.98px) { .v2 .v2-ruta-lista li { flex-wrap: wrap; } .v2 .v2-ruta-lista li .btn { width: 100%; } }
+@media (max-width: 991.98px) {
+    .v2 .v2-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v2 .v2-dos-columnas { grid-template-columns: 1fr; }
+    .v2 .v2-racha { grid-template-columns: 1fr; }
+    .v2 .v2-racha-bono { max-width: 360px; }
+}
+@media (max-width: 575.98px) {
+    .v2 .v2-datos { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .v2 .v2-dato > b { font-size: 24px; }
+    .v2 .v2-vitrina { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .v2 .v2-insignia img { width: 64px; height: 64px; }
+    .v2 .v2-maceta svg { width: 36px; height: 45px; }
+}
+
+/* Formularios: opciones en fichas y zona de archivo */
+.v2 .v2-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+html body .app-main .v2 form .v2-chips .form-check { margin: 0; }
+html body .v2 input[type=file].form-control { border: 2px dashed #9BC873 !important; background: #F1F7E6 !important; padding: 16px !important; min-height: 64px; }
+.v2 .plantas-pestanas { margin: 0; }
+
+/* Mis plantas: grupos uno debajo del otro, fichas en dos columnas */
+html body .app-main .v2 .mis-plantas-grupos { display: flex !important; flex-direction: column; gap: 20px; }
+html body .app-main .v2 .mis-plantas-grupos > section > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+html body .app-main .v2 .mis-plantas-fila { background: #fff; border: 2px solid #E5DCCB; border-radius: 14px; padding: 12px; margin: 0; }
+@media (max-width: 767.98px) { html body .app-main .v2 .mis-plantas-grupos > section > ul { grid-template-columns: 1fr; } }
+.v2 .v2-fila-icono { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 10px; border-radius: 10px; background: #EAF4D9; vertical-align: middle; }
+.v2 .v2-fila-icono svg { width: 24px; height: 24px; }
+.v2 .v2-desplegable > summary { cursor: pointer; font: 400 18px "Lilita One", sans-serif; color: var(--v2-verde); }
+.v2 .v2-desplegable[open] > summary { margin-bottom: 10px; }
+.v2 .v2-ident { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 16px; align-items: start; }
+.v2 .v2-foto-ficha { margin: 0; border-radius: 14px; overflow: hidden; border: 2px solid #E5DCCB; background: #F1F7E6; }
+.v2 .v2-foto-ficha img { display: block; width: 100%; height: 150px; object-fit: cover; }
+.v2 .v2-foto-ficha img.ficha-ilustracion { object-fit: contain; padding: 8px; }
+@media (max-width: 575.98px) { .v2 .v2-ident { grid-template-columns: 1fr; } }
+
+/* Ficha de especie: datos en filas etiqueta / valor, como en el mockup */
+html body .app-main .v2 .ficha-datos { display: grid; grid-template-columns: minmax(120px, 170px) 1fr; gap: 8px 14px; font-size: 14px; }
+html body .app-main .v2 .ficha-datos > div { display: contents; }
+html body .app-main .v2 .ficha-datos dt { font-weight: 800; color: #7A5A3A; font-size: 14px; margin: 0; }
+html body .app-main .v2 .ficha-datos dd { margin: 0; color: #3A2E1F; }
+html body .app-main .v2 .ficha-datos dd + dt { margin-top: 0; }
+.v2 .v2-ident { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
+.v2 .v2-foto-ficha img { height: 160px; }
+.v2 .ficha-indice { display: flex; flex-wrap: wrap; gap: 8px; }
+html body .app-main .v2 .ficha-indice a { padding: 6px 13px; border-radius: 999px; background: #FFFDF6; border: 2px solid #D9C7A3; font-weight: 800; font-size: 13.5px; color: #2F5E1F; text-decoration: none; }
+.v2 .v2-chip-estado { display: inline-flex; align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #E3F1D2; color: #2F5E1F; font-size: 12.5px; font-weight: 800; }
+@media (max-width: 575.98px) {
+  .v2 .v2-ident { grid-template-columns: 1fr; }
+  html body .app-main .v2 .ficha-datos { grid-template-columns: 1fr; gap: 2px; }
+  html body .app-main .v2 .ficha-datos dd { margin-bottom: 8px; }
+}
+html body .app-main .v2 .v2-foto-ficha { height: auto; min-height: 0; aspect-ratio: auto; align-self: start; }
+html body .app-main .v2 #usos h3, html body .app-main .v2 #fuentes h3 { color: #3E7A24; font-size: 14px; font-weight: 800; margin: 6px 0 4px; }
+/* Pestañas de Plantas: píldoras con icono y texto en una sola línea */
+html body .v2 .plantas-pestanas a > span { display: inline-flex; align-items: baseline; gap: 6px; }
+html body .v2 .plantas-pestanas a small { font-size: 11.5px; font-weight: 600; opacity: .85; }
+html body .v2 .plantas-pestanas a svg { width: 16px; height: 16px; flex: none; }
+html body .v2 .plantas-pestanas a[aria-current="page"] { background: #2F5E1F !important; border-color: #2F5E1F !important; box-shadow: none; }
+/* Catálogo: resultados dentro de un panel, tarjetas más compactas */
+.v2 .v2-resultados .catalogo-barra { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+html body .app-main .v2 .v2-resultados .planta-imagen { height: 120px; object-fit: cover; }
+html body .app-main .v2 .v2-resultados .planta-tarjeta { box-shadow: none; border: 2px solid #E5DCCB; }
+/* Integrantes */
+.v2 .v2-dos-iguales { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.v2 .v2-persona { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; color: #3A2E1F; }
+.v2 .v2-avatar { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #E3F1D2; color: #2F5E1F; font-weight: 900; font-size: 13px; text-transform: uppercase; }
+.v2 .v2-rol { display: inline-flex; padding: 3px 10px; border-radius: 999px; background: #E3F1D2; color: #2F5E1F; font-size: 12.5px; font-weight: 800; }
+.v2 .v2-rol-gestor { background: #FFF1C9; color: #8A5A1A; }
+.v2 .v2-rol-baja { background: #EEE7DA; color: #7A5A3A; }
+.v2 .v2-enlace { font-weight: 800; color: #2F7A1D; text-decoration: none; font-size: 14px; }
+.v2 .v2-pendiente { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; border-radius: 12px; background: #FFF8E6; border: 1px dashed #D9C7A3; font-size: 13.5px; }
+.v2 .v2-panel-peligro { border-color: #E8C2B5 !important; }
+.v2 .v2-eliminar summary { list-style: none; }
+.v2 .v2-eliminar summary::-webkit-details-marker { display: none; }
+.v2 .v2-eliminar[open] { flex-basis: 100%; max-width: 42rem; }
+@media (max-width: 767.98px) { .v2 .v2-dos-iguales { grid-template-columns: 1fr; } }
+/* Botones con traducción shuar: texto y traducción en una línea */
+html body .app-main .v2 .btn > span:has(> .etiqueta-espanol) { display: inline-flex; align-items: baseline; gap: 5px; }
+html body .app-main .v2 .btn .etiqueta-shuar { display: inline; font-size: 11px; opacity: .85; }
+.v2 code { color: #7A5A3A; font-size: 12.5px; }
+/* Huerto: opciones como fichas compactas de texto (sin fotos), como en el mockup */
+html body .app-main .v2 .huerto-opcion img, html body .app-main .v2 .th-tarjeta img { display: none; }
+html body .app-main .v2 .v2-form-huerto fieldset .row { --bs-gutter-y: .5rem; --bs-gutter-x: .5rem; }
+html body .app-main .v2 .v2-form-huerto fieldset .row > [class*="col-"] { flex: 0 0 auto; width: auto; max-width: 100%; }
+html body .app-main .v2 .huerto-opcion { flex-direction: row; align-items: center; gap: 6px; border: 2px solid #D9C7A3 !important; border-radius: 12px; background: #FFFDF6 !important; box-shadow: none !important; transform: none !important; padding: 0 4px; }
+html body .app-main .v2 .huerto-opcion .card-body { padding: 6px 10px !important; font-family: "Nunito", system-ui, sans-serif; font-weight: 800; font-size: 13.5px; text-align: left; color: #3A2E1F; }
+html body .app-main .v2 .huerto-opcion .card-body .small { font-weight: 600; font-size: 12px; }
+html body .app-main .v2 .btn-check:checked ~ .huerto-opcion { border-color: #2F5E1F !important; background: #E3F1D2 !important; box-shadow: none !important; }
+html body .app-main .v2 .huerto-opcion .opcion-seleccionada { position: static; order: 2; margin-right: 6px; padding: 2px 8px; border-radius: 999px; background: #5DA332; color: #fff; font-size: 11px; }
+html body .app-main .v2 .v2-form-huerto > h2, html body .app-main .v2 .v2-form-huerto legend { width: 100%; font: 400 20px/1.1 "Lilita One", sans-serif !important; color: #2F5E1F !important; margin-top: .5rem !important; }
+html body .app-main .v2 .v2-form-huerto > h2 > span { display: inline-flex; gap: 8px; align-items: baseline; }
+html body .app-main .v2 .th-rejilla { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-bottom: 1rem; }
+html body .app-main .v2 .th-tarjeta { padding: 8px 12px; border: 2px solid #D9C7A3; border-radius: 12px; background: #FFFDF6; box-shadow: none; gap: 2px; }
+html body .app-main .v2 .th-tarjeta strong { font-family: "Nunito", system-ui, sans-serif; font-weight: 800; font-size: 14px; color: #3A2E1F; }
+html body .app-main .v2 .th-tarjeta small { font-size: 12px; color: #7A5A3A; }
+html body .app-main .v2 .th-opcion input:checked + .th-tarjeta { border-color: #2F5E1F; background: #E3F1D2; box-shadow: none; transform: none; }
+html body .app-main .v2 .th-opcion input:focus-visible + .th-tarjeta { outline: 3px solid #1b5e8a; outline-offset: 2px; }
+html body .app-main .v2 .v2-previa .th-previa { max-width: none; margin: 0; }
+html body .app-main .v2 .v2-previa .th-previa:not(.e3d-activa):not(.e3d-fallo)::before { height: 300px; }
+html body .app-main .v2 form[data-tipo-form] legend { font: 400 18px/1.1 "Lilita One", sans-serif !important; color: #2F5E1F !important; }
+html body .app-main .v2 .th-guardar { position: static; display: flex; gap: 8px; flex-wrap: wrap; background: none; border: 0; box-shadow: none; padding: 0; }
+html body .app-main .v2 .th-opcion input:checked + .th-tarjeta::after { width: 20px; height: 20px; top: -6px; right: -4px; border-width: 2px; font-size: 11px; border-color: #2F5E1F; background: #5DA332; }
+html body .app-main .v2 .v2-panel-bloque { display: block; }
+html body .app-main .v2 .huerto-opcion::before, html body .app-main .v2 .huerto-opcion::after { display: none !important; }
+html body .app-main .v2 .v2-form-huerto > h2.h5 { flex: 0 0 100%; width: 100% !important; max-width: 100%; margin-top: .75rem !important; padding: 0 calc(var(--bs-gutter-x) * .5) !important; }
+html body .app-main .v2 .huerto-opcion .opcion-seleccionada { display: none !important; }
+/* Plantar paso a paso: el paso ya se indica en la cabecera */
+html body .app-main .v2 .as-pasos { display: none; }
+html body .app-main .v2.as-caja, html body .app-main .v2.as-angosta { max-width: none; }
+html body .app-main .v2 .as-buscar { display: flex; gap: 8px; align-items: center; margin: 0; }
+html body .app-main .v2 .as-buscar input { flex: 1; min-width: 0; }
+html body .app-main .v2 .as-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+html body .app-main .v2 .as-planta { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 8px 8px 10px; border: 2px solid #E5DCCB; border-radius: 14px; background: #fff; box-shadow: none; text-decoration: none; color: #3A2E1F; transform: none; }
+html body .app-main .v2 .as-planta:hover { border-color: #5DA332; }
+html body .app-main .v2 .as-planta img { width: 100%; height: 100px; object-fit: cover; border-radius: 10px; border: 0; background: #F1F7E6; }
+html body .app-main .v2 .as-planta strong { font-family: "Nunito", system-ui, sans-serif; font-weight: 800; font-size: 14px; color: #2F5E1F; text-align: left; }
+html body .app-main .v2 .as-planta .badge { align-self: flex-start; border-radius: 999px; font-size: 11px; }
+html body .app-main .v2 .v2-plantar { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: start; }
+html body .app-main .v2 .v2-plantar .as-elegida { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+html body .app-main .v2 .v2-plantar .as-elegida img { width: 100%; height: 160px; object-fit: cover; border-radius: 14px; border: 0; }
+html body .app-main .v2 .v2-plantar form { display: flex; flex-direction: column; gap: 12px; }
+html body .app-main .v2 .as-contador { max-width: 240px; }
+@media (max-width: 575.98px) { html body .app-main .v2 .v2-plantar { grid-template-columns: 1fr; } }
+html body .app-main .v2 .v2-plantar .as-acciones { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; } html body .app-main .v2 .v2-plantar .as-acciones .btn { width: auto; }
+html body .app-main .v2 .mis-plantas-resumen dd { margin: 0; }
+html body .app-main .v2 .mis-plantas-resumen > .v2-dato { padding: 14px 16px; }
+html body .app-main .v2 .mis-plantas-fila { border: 2px solid #E5DCCB; border-radius: 14px; background: #fff; padding: 10px 12px; }
+html body .app-main .v2 .mis-plantas-grupos, html body .app-main .v2 .mis-plantas-grupos > section { width: 100%; align-self: stretch; }
+html body .app-main #mis-plantas > div:has(> .mis-plantas-grupos) { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+html body .app-main .v2 .v2-cab h1 > span:has(> .etiqueta-espanol) { display: inline; }
+html body .app-main .v2 .v2-cab h1 .etiqueta-shuar { display: inline; margin-left: 6px; font: 700 16px "Nunito", sans-serif; color: #E3F0CF; text-shadow: none; }
+/* Ranking comunitario */
+.v2 .v2-filtros-ranking { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.v2 .v2-filtros-ranking > div { flex: 0 0 auto; }
+.v2 .v2-filtros-ranking input { min-width: 180px; }
+html body .app-main .v2 .v2-tabla-ranking .table thead th { background: #F6EEDB; color: #7A5A3A; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; border: 0; }
+html body .app-main .v2 .v2-tabla-ranking .table td { border-color: #EFE5D2; background: transparent; }
+html body .app-main .v2 .v2-tabla-ranking .table td a { font-weight: 800; color: #2F5E1F; text-decoration: none; }
+html body .app-main .v2 .v2-tabla-ranking .v2-barra { min-width: 140px; }
+.v2 .v2-posicion { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #F6EEDB; color: #5A3414; font-weight: 900; font-size: 14px; }
+.v2 .v2-posicion-1 { background: #F2C94C; color: #5A3414; }
+.v2 .v2-posicion-2 { background: #D9DDE2; }
+.v2 .v2-posicion-3 { background: #E3B07A; }
+html body .app-main .v2 .v2-podio { margin: 0; }
+@media (max-width: 767.98px) { .v2 .v2-filtros-ranking { width: 100%; } .v2 .v2-filtros-ranking > div:nth-child(-n+2) { flex: 1 1 140px; } }
+html body .app-main .v2 .v2-tabla-ranking .table-responsive { border: 0 !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+/* Comunidad pública */
+html body .app-main .v2 .pub-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; }
+html body .app-main .v2 .pub-metrics > div { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: 16px; background: #FFFDF6 !important; border: 2px solid #D9C7A3 !important; box-shadow: 0 3px 0 #D9C7A3 !important; text-align: left; transform: none; }
+html body .app-main .v2 .pub-metrics strong { font: 400 26px/1.1 "Lilita One", sans-serif !important; color: #2F5E1F !important; text-shadow: none !important; }
+html body .app-main .v2 .pub-metrics strong .etiqueta-shuar { font: 700 12px "Nunito", sans-serif; display: inline; margin-left: 4px; }
+html body .app-main .v2 .pub-metrics span { font-size: 12.5px; color: #7A5A3A !important; font-weight: 700; }
+html body .app-main .v2 .pub-detail-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+html body .app-main .v2 .pub-location-card, html body .app-main .v2 .pub-plants-section, html body .app-main .v2 .pub-info-box { background: #FFFDF6 !important; border: 2px solid #D9C7A3 !important; border-radius: 18px !important; box-shadow: 0 3px 0 #D9C7A3 !important; }
+html body .app-main .v2 .pub-info-box { padding: 14px 16px; }
+html body .app-main .v2 .pub-plant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+html body .app-main .v2 .pub-plant { display: flex; gap: 10px; padding: 10px 12px; background: #fff !important; border: 2px solid #E5DCCB !important; border-radius: 14px !important; box-shadow: none !important; transform: none !important; }
+html body .app-main .v2 .pub-plant-icon { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #5DA332; color: #fff; }
+html body .app-main .v2 .pub-plant h3 { font: 800 14px "Nunito", sans-serif !important; color: #2F5E1F !important; margin: 0 0 2px; }
+html body .app-main .v2 .pub-stage { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #E3F1D2 !important; color: #2F5E1F !important; font-size: 11.5px; font-weight: 800; border: 0 !important; }
+@media (max-width: 991.98px) { html body .app-main .v2 .pub-detail-grid { grid-template-columns: 1fr; } html body .app-main .v2 .pub-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+html body .app-main .v2 .v2-cab-etiqueta { align-self: flex-start; width: auto !important; }
+html body .app-main .v2 .pub-metrics strong .etiqueta-espanol { color: #2F5E1F !important; background: none !important; font: inherit; }
+html body .app-main .v2 .pub-detail-grid > .v2-panel .hv-huerto { border: 0 !important; padding: 0 !important; box-shadow: none !important; background: none !important; }
+/* Acceso: formularios con marco de madera, como en el mockup */
+html body .app-main .v2 .v2-madera { padding: 18px 20px; border-radius: 18px; background: #FFF8E6; border: 4px solid #7A4A1E; box-shadow: 0 5px 0 #5A3414, inset 0 0 0 3px #E8C88F; }
+.v2 .v2-registro { display: flex; flex-direction: column; gap: 20px; }
+.v2 .v2-registro-cuerpo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.v2 .v2-registro-lado { display: flex; flex-direction: column; gap: 16px; }
+html body .app-main .v2 h2.v2-subtitulo { margin: .4rem 0 -.25rem !important; font: 400 18px/1.1 "Lilita One", sans-serif !important; color: #2F5E1F !important; background: none !important; border: 0 !important; padding: 0 calc(var(--bs-gutter-x) * .5) !important; }
+.v2 .v2-pasos-lista { list-style: none; counter-reset: paso; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.v2 .v2-pasos-lista li { counter-increment: paso; display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; font-size: 13.5px; }
+.v2 .v2-pasos-lista li::before { content: counter(paso); grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: #E3F1D2; color: #2F5E1F; font-weight: 900; border: 2px solid #5DA332; }
+.v2 .v2-pasos-lista b { color: #2F5E1F; }
+.v2 .v2-pasos-lista span { color: #7A5A3A; }
+@media (max-width: 991.98px) { .v2 .v2-registro-cuerpo { grid-template-columns: 1fr; } }
+html body .app-main .v2 form > h2.v2-subtitulo { flex: 0 0 100%; width: 100% !important; max-width: 100%; }
+/* Glosario */
+.v2 .v2-fuentes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.v2 .v2-fuentes li { padding: 10px 12px; border-radius: 12px; background: #fff; border: 2px solid #E5DCCB; font-size: 13px; }
+.v2 .v2-fuentes li a { display: block; font-weight: 800; color: #2F7A1D; }
+.v2 .v2-fuentes li .text-muted { font-size: 12px; }
+html body .app-main .v2 .v2-termino { color: #2F5E1F; font-weight: 900; }
+html body .app-main .v2 .glosario-resultados { border: 0 !important; box-shadow: none !important; background: none !important; padding: 0 !important; }
+html body .app-main .v2 .v2-madera form, html body .app-main .v2 .v2-panel > form { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+html body .app-main .v2 .v2-madera form::before, html body .app-main .v2 .v2-madera form::after, html body .app-main .v2 .v2-panel > form::before, html body .app-main .v2 .v2-panel > form::after { display: none !important; }
+/* Mi cuenta sin comunidad: accesos en tarjetas */
+.v2 .v2-atajos-cuenta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.v2 .v2-atajo-cuenta { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: #FFFDF6; border: 2px solid #D9C7A3; box-shadow: 0 3px 0 #D9C7A3; text-decoration: none; color: #3A2E1F; }
+.v2 .v2-atajo-cuenta:hover { border-color: #5DA332; }
+.v2 .v2-atajo-cuenta b { display: block; color: #2F5E1F; font-weight: 900; }
+.v2 .v2-atajo-cuenta small { display: block; color: #7A5A3A; font-size: 12.5px; margin-top: 2px; }
+.v2 .v2-atajo-icono { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: #E3F1D2; color: #2F5E1F; }
+.v2 .v2-atajo-icono svg { width: 18px; height: 18px; }
+.v2 .v2-atajo-principal { background: #F1F8E6; border-color: #5DA332; box-shadow: 0 3px 0 #5DA332; }
+.v2 .v2-atajo-principal .v2-atajo-icono { background: #5DA332; color: #fff; }
+@media (max-width: 991.98px) { .v2 .v2-atajos-cuenta { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .v2 .v2-atajos-cuenta { grid-template-columns: 1fr; } }
+.v2 .v2-lista-invitaciones { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.v2 .v2-invitacion { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: #FFFDF6; border: 2px solid #D9C7A3; box-shadow: 0 3px 0 #D9C7A3; flex-wrap: wrap; }
+.v2 .v2-invitacion-texto { flex: 1; min-width: 200px; font-size: 13.5px; color: #5A3414; }
+html body .app-main .v2 h2.v2-invitacion-titulo { font: 800 16px "Nunito", sans-serif !important; color: #2F5E1F !important; margin: 0 0 2px !important; background: none !important; border: 0 !important; padding: 0 !important; }
+.v2 .v2-rol-rechazo { background: #FBE3DC; color: #A33A22; }
+html body .app-main .v2 .v2-panel .table-responsive { border: 0 !important; box-shadow: none !important; background: none !important; padding: 0 !important; }
+/* Páginas de error */
+html body .app-main .v2 .v2-error { max-width: 520px; width: 100%; margin: 0 auto; align-items: center; text-align: center; gap: 10px; }
+.v2 .v2-error-icono { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #FFF1C9; border: 3px solid #F2C94C; color: #8A5A1A; }
+.v2 .v2-error-icono svg { width: 26px; height: 26px; }
+.v2 .v2-error p { margin: 0; color: #5A3414; }
+.v2 .v2-desplegable-simple { padding: 12px 14px; border-radius: 14px; background: #F6EEDB; border: 1px solid #E5DCCB; }
+.v2 .v2-desplegable-simple summary { font-weight: 900; color: #2F5E1F; cursor: pointer; }
+/* Barra superior más compacta, como en el mockup: todos los botones caben en una fila */
+@media (min-width: 992px) {
+    html body .app-navbar .al-nav-principal { gap: 6px; }
+    html body .app-navbar .al-nav-principal .nav-link { font-size: .92rem; padding: .3rem .65rem; line-height: 1.1; }
+    html body .app-navbar .al-nav-principal .nav-link small { font-size: .68rem; }
+}
+@media (min-width: 1200px) { html body .app-navbar > .container { max-width: 1240px; } }
+@media (min-width: 992px) {
+    html body .app-navbar .al-nav-principal .nav-link { padding: .3rem .6rem !important; }
+    html body .app-navbar .al-nav-principal { margin-left: .5rem; }
+}
+.v2 .v2-campo-flex { flex: 1 1 200px; min-width: 0; }
+.v2 .v2-dos-iguales > *, .v2 .v2-registro-cuerpo > *, html body .app-main .v2 .pub-detail-grid > * { min-width: 0; }
+html body .app-main .v2 .v2-foto-ficha img { position: static; height: 160px; }
+
+/* ===== Ranking comunitario (igual al mockup V2) ===== */
+html body .app-main .v2.v2-ranking { display: flex; flex-direction: column; gap: 20px; }
+html body .app-main .v2 .v2-ranking-general { padding: 20px; gap: 16px; position: relative; }
+html body .app-main .v2 .v2-ranking-general > .v2-cab { margin: 0; }
+.v2 .v2-tu-comunidad { flex-direction: row !important; align-items: center; gap: 12px; }
+.v2 .v2-tu-comunidad b { display: block; font: 400 19px/1.1 "Lilita One", sans-serif; color: #2F3B1F; }
+.v2 .v2-tu-comunidad small { display: block; font-size: 13px; font-weight: 800; color: #5A3414; }
+.v2 .v2-tu-comunidad .v2-cab-mini { color: #3E7A24 !important; }
+.v2 .v2-tu-puesto { font: 400 34px/1 "Lilita One", sans-serif; color: #C98A1B; }
+/* Marco de madera del podio 3D */
+html body .app-main .v2 .v2-podio-marco { margin: 4px 0 6px; max-width: none; }
+html body .app-main .v2 .v2-podio-marco .e3d-marco { border-radius: 24px; border: 6px solid #3b1d07; box-shadow: 0 10px 0 #3b1d07, inset 0 0 0 4px #e0a055; overflow: hidden; }
+html body .app-main .v2 .v2-podio-marco .gp-ficha:not(:has(h2)) { display: none; }
+html body .app-main .v2 .v2-podio-marco .gp-ficha { margin: 12px; }
+/* Barra con título, filtro y buscador */
+.v2 .v2-ranking-barra { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+html body .app-main .v2 h2.v2-ranking-titulo { flex: 1; margin: 0 !important; font: 400 22px "Lilita One", sans-serif !important; color: #5A3414 !important; width: auto !important; }
+.v2 .v2-ranking-filtros { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.v2 .v2-chip-filtro { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 12px; background: #fff; border: 2px solid #D9C7A3; color: #5A3414; }
+.v2 .v2-chip-filtro svg, .v2 .v2-buscador svg { width: 15px; height: 15px; flex: none; }
+.v2 .v2-chip-filtro select { border: 0; background: transparent; font-size: 13px; font-weight: 800; color: #5A3414; padding: 0 2px; outline-offset: 2px; }
+.v2 .v2-buscador { display: flex; align-items: center; gap: 8px; width: 240px; background: #fff; border: 2px solid #CDBB97; border-radius: 12px; padding: 7px 12px; color: #8A7F6E; }
+.v2 .v2-buscador input { border: 0; outline: none; background: transparent; width: 100%; min-width: 0; font-size: 15px; color: #3A2E1F; }
+.v2 .v2-buscador:focus-within { border-color: #4E8F2B; box-shadow: 0 0 0 3px rgb(78 143 43 / .2); }
+/* Tablas del ranking */
+html body .app-main .v2 .v2-tabla-rk { border: 1.5px solid #EDE2CC; border-radius: 14px; background: #fff; overflow-x: auto; }
+html body .app-main .v2 .v2-tabla-rk table { margin: 0; }
+html body .app-main .v2 .v2-tabla-rk thead th { background: #F6EEDC !important; color: #7A6A55 !important; font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; border: 0; padding: 11px 16px; white-space: nowrap; }
+html body .app-main .v2 .v2-tabla-rk thead th .etiqueta-shuar { display: block; letter-spacing: 0; text-transform: none; font-weight: 600; font-size: 10px; }
+html body .app-main .v2 .v2-tabla-rk td { padding: 11px 16px; border-color: #EDE2CC; background: transparent !important; font-size: 15px; }
+html body .app-main .v2 .v2-tabla-rk td a { font-weight: 800; color: #3A2E1F; text-decoration: none; }
+html body .app-main .v2 .v2-tabla-rk td b { font-weight: 800; color: #3A2E1F; }
+html body .app-main .v2 .v2-tabla-rk tbody tr:last-child td { border-bottom: 0; }
+html body .app-main .v2 .v2-tabla-rk .v2-fila-yo td { background: #EAF4D9 !important; }
+html body .app-main .v2 .v2-tabla-rk .v2-fila-yo td:first-child { box-shadow: inset 4px 0 0 #4E8F2B; }
+.v2 .v2-rk-n { font: 400 18px "Lilita One", sans-serif; color: #5A3414; text-align: center; width: 56px; }
+.v2 .v2-rk-p { font: 400 18px "Lilita One", sans-serif; color: #2F5E1F; text-align: right; width: 80px; }
+.v2 .v2-rk-prov { font-size: 14px !important; color: #6E5A45; font-weight: 700; }
+.v2 .v2-prog { height: 10px; border-radius: 999px; background: #EFE6D2; overflow: hidden; min-width: 120px; }
+.v2 .v2-prog span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #8DBB5A, #4E8F2B); }
+.v2 .v2-niv { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 900; background: #F3EAD3; color: #7A4A1E; white-space: nowrap; }
+.v2 .v2-niv-yo { background: #DDEFC8; color: #2F5E1F; margin-left: 6px; }
+.v2 .v2-rk-nota { margin: 0; font-size: 12px; color: #7A6A55; font-weight: 700; }
+/* Ranking de mi comunidad */
+html body .app-main .v2 .v2-ranking-mio { padding: 20px; gap: 14px; }
+html body .app-main .v2 h2.v2-ranking-subtitulo { margin: 0 !important; font: 400 24px/1.1 "Lilita One", sans-serif !important; color: #2F5E1F !important; width: auto !important; }
+.v2 .v2-mi-avance { display: flex; gap: 14px; align-items: center; background: #EAF4D9; border-radius: 14px; padding: 12px 14px; font-size: 14px; color: #4A3524; }
+.v2 .v2-mi-avance > div > b { font-size: 16px; color: #3A2E1F; }
+.v2 .v2-av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 400 16px "Lilita One", sans-serif; color: #fff; background: #4E8F2B; }
+.v2 .v2-mio-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; }
+/* Podio 2D del top 3 */
+.v2 .v2-podio2 { position: relative; width: 100%; border-radius: 18px; overflow: hidden; border: 2px solid #CFE0B5; background: #7BAF45; padding-bottom: 52px; container-type: inline-size; }
+.v2 .v2-podio2 > img { display: block; width: 100%; height: auto; }
+.v2 .v2-pban { position: absolute; left: 50%; top: 2.13cqw; transform: translateX(-50%); font: 400 clamp(11px, 2.6cqw, 16px)/1 "Lilita One", sans-serif; color: #FFF8E6; padding: 6px 22px 7px; background: #2F5E1F; border-radius: 6px; box-shadow: 0 4px 0 #1E4012; white-space: nowrap; }
+.v2 .v2-pnum { position: absolute; transform: translate(-50%, -50%); font: 400 clamp(16px, 5cqw, 30px)/1 "Lilita One", sans-serif; color: #FFE9B8; text-shadow: 0 3px 0 #5A3414; }
+.v2 .v2-pav { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; font: 400 clamp(11px, 3.4cqw, 18px)/1 "Lilita One", sans-serif; color: #fff; border: 3px solid #FFF8E6; box-shadow: 0 4px 0 rgb(60 35 10 / .35); }
+.v2 .v2-ptu { position: absolute; transform: translate(-50%, -50%); background: #2F5E1F; color: #fff; font: 900 11px "Nunito", sans-serif; border-radius: 999px; padding: 1px 7px; border: 2px solid #FFF8E6; }
+.v2 .v2-pl { position: absolute; top: 37.9cqw; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; background: #FFF8E6; border: 2.5px solid #7A4A1E; border-radius: 12px; box-shadow: 0 3px 0 #5A3414; padding: 4px 7px 5px; min-width: 17%; max-width: 20.5%; }
+.v2 .v2-pl b { font: 400 clamp(10px, 2.4cqw, 13px)/1.1 "Lilita One", sans-serif; color: #3A2E1F; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.v2 .v2-pl span { font-size: clamp(9px, 1.9cqw, 11px); font-weight: 800; color: #6E5A45; }
+.v2 .v2-pl strong { font: 400 clamp(11px, 2.6cqw, 14px)/1 "Lilita One", sans-serif; color: #2F5E1F; }
+.v2 .v2-pl small { font: 800 9px "Nunito", sans-serif; color: #2F5E1F; }
+.v2 .v2-pl-yo { border-color: #2F5E1F; background: #EAF4D9; }
+.v2 .v2-pnum.v2-l1 { left: 50%; top: 31.14cqw; } .v2 .v2-pav.v2-l1 { left: 50%; top: 19.72cqw; width: 9.1%; background: #7A4A1E; } .v2 .v2-pl.v2-l1 { left: 50%; }
+.v2 .v2-pnum.v2-l2 { left: 28.6%; top: 32.71cqw; } .v2 .v2-pav.v2-l2 { left: 28.6%; top: 23.61cqw; width: 7.6%; background: #4E8F2B; } .v2 .v2-pl.v2-l2 { left: 28.6%; } .v2 .v2-ptu.v2-l2 { left: 32.6%; top: 25.93cqw; }
+.v2 .v2-pnum.v2-l3 { left: 71.4%; top: 33.94cqw; } .v2 .v2-pav.v2-l3 { left: 71.4%; top: 26.50cqw; width: 6.9%; background: #B87945; } .v2 .v2-pl.v2-l3 { left: 71.4%; } .v2 .v2-ptu.v2-l3 { left: 75.4%; top: 28.82cqw; }
+.v2 .v2-ptu.v2-l1 { left: 54%; top: 22.04cqw; }
+@media (max-width: 991.98px) { .v2 .v2-mio-grid { grid-template-columns: 1fr; } }
+@media (max-width: 767.98px) {
+  .v2 .v2-ranking-filtros, .v2 .v2-buscador { width: 100%; }
+  html body .app-main .v2 .v2-ranking-general, html body .app-main .v2 .v2-ranking-mio { padding: 12px; }
+  html body .app-main .v2 .v2-tabla-rk td, html body .app-main .v2 .v2-tabla-rk thead th { padding: 9px 8px; }
+  .v2 .v2-tu-comunidad { width: 100%; }
+}
+@media (max-width: 575.98px) {
+  .v2 .v2-pl { padding: 2px 4px 3px; }
+  .v2 .v2-rk-n { width: 36px; }
+  .v2 .v2-rk-p { width: 50px; }
+  html body .app-main .v2 .v2-tabla-rk td a, html body .app-main .v2 .v2-tabla-rk td b { font-size: 14px; }
+}
+html body .app-main .v2 .v2-tabla-rk td { white-space: normal; }
+@media (max-width: 575.98px) { .v2 .v2-niv-yo { display: table; margin: 3px 0 0; } .v2 .v2-tabla-rk .v2-niv.d-sm-none { display: table !important; margin: 3px 0 0 !important; } }
+
+/* ===== Mapa (igual al mockup V2): dos paneles claros, lista en tarjetas y botones verdes ===== */
+html body .app-main .v2 .pub-explorer { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 20px; align-items: stretch; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible; padding: 0 !important; }
+html body .app-main .v2 .pub-sidebar { background: #FFFDF6 !important; border: 2px solid #D9C7A3 !important; border-radius: 18px !important; box-shadow: 0 3px 0 #D9C7A3 !important; overflow: hidden; display: flex; flex-direction: column; }
+html body .app-main .v2 .pub-sidebar { padding: 16px 16px 12px; gap: 10px; max-height: 760px; }
+html body .app-main .v2 .pub-sidebar-top { padding: 0 !important; border: 0 !important; background: none !important; }
+html body .app-main .v2 .pub-sidebar h2 { font: 400 22px/1.1 "Lilita One", sans-serif !important; color: #2F5E1F !important; margin: 0 !important; }
+html body .app-main .v2 .pub-count { min-width: 30px !important; height: 30px !important; padding: 0 8px; border-radius: 999px !important; display: inline-grid; place-items: center; background: #3E7A24 !important; border: 0 !important; box-shadow: none !important; color: #fff !important; font: 400 15px "Lilita One", sans-serif !important; }
+html body .app-main .v2 .pub-field-label { font-size: 13.5px; font-weight: 900; color: #3A2E1F; margin: 10px 0 5px; display: block; }
+html body .app-main .v2 .pub-field-label .etiqueta-shuar { display: inline; font-weight: 600; font-size: 11px; color: #7A6A55; margin-left: 4px; }
+html body .app-main .v2 .pub-search, html body .app-main .v2 .pub-filter-grid select { border: 2.5px solid #A9682A !important; border-radius: 12px !important; background: #fff !important; box-shadow: none !important; }
+html body .app-main .v2 .pub-filter-grid { gap: 10px; }
+html body .app-main .v2 .pub-filter-foot { margin-top: 10px; padding-bottom: 10px; border-bottom: 2px dashed #D9C7A3; font-size: 13.5px; color: #3A2E1F; }
+html body .app-main .v2 .pub-reset { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: #2F7A1D !important; font: 800 13.5px "Nunito", sans-serif !important; text-decoration: underline; text-shadow: none !important; transform: none !important; }
+html body .app-main .v2 .pub-results { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding: 2px 4px 4px 0; border: 0 !important; background: none !important; }
+html body .app-main .v2 .pub-garden { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px !important; border: 2px solid #E5DCCB !important; border-radius: 14px !important; background: #fff !important; box-shadow: none !important; }
+html body .app-main .v2 .pub-garden:hover, html body .app-main .v2 .pub-garden.is-selected { background: #F1F8E6 !important; border: 2px solid #8DBB5A !important; }
+html body .app-main .v2 .pub-garden .pub-place { font-size: 11.5px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: #3E7A24; }
+html body .app-main .v2 .pub-garden .pub-stage { background: none !important; border: 0 !important; padding: 0 !important; font-size: 12px; font-weight: 800; color: #2F5E1F !important; }
+html body .app-main .v2 .pub-garden .pub-stage .etiqueta-shuar { display: inline; font-weight: 600; font-size: 11px; color: #7A6A55; margin-left: 3px; }
+html body .app-main .v2 .pub-garden h3 { margin: 2px 0 0 !important; font: 400 18px/1.15 "Lilita One", sans-serif !important; }
+html body .app-main .v2 .pub-garden h3 a { color: #2F5E1F !important; text-decoration: underline; text-underline-offset: 2px; }
+html body .app-main .v2 .pub-garden .pub-garden-name { margin: 0; font-size: 13.5px; color: #5A3414; }
+html body .app-main .v2 .pub-garden .pub-location { display: none; }
+html body .app-main .v2 .pub-garden-foot { margin-top: 6px; font-size: 13.5px; color: #3A2E1F; }
+html body .app-main .v2 .pub-locate { background: #fff !important; border: 2px solid #3E7A24 !important; border-radius: 10px !important; box-shadow: none !important; padding: 3px 11px !important; color: #2F5E1F !important; font: 800 13px "Nunito", sans-serif !important; text-shadow: none !important; transform: none !important; }
+html body .app-main .v2 .pub-locate:hover { background: #F1F8E6 !important; filter: none; }
+html body .app-main .v2 .pub-live-dot { background: #3E7A24 !important; box-shadow: 0 0 0 3px #DDEFC8; }
+html body .app-main .v2 .pub-bottom-note { text-align: center; font-size: 13px; color: #6E5A45; margin: 0; }
+@media (max-width: 991.98px) {
+  html body .app-main .v2 .pub-explorer { grid-template-columns: 1fr; }
+  html body .app-main .v2 .pub-sidebar { max-height: none; }
+  html body .app-main .v2 .pub-results { max-height: 420px; }
+}
+
+/* Mapa: ventanita de la hoja (igual al mockup V2) */
+html body .app-main .v2 .leaflet-popup-content-wrapper { background: #FFFDF6 !important; border: 2px solid #D9C7A3 !important; border-radius: 14px !important; box-shadow: 0 4px 0 #D9C7A3, 0 8px 18px rgb(60 40 10 / .18) !important; }
+html body .app-main .v2 .leaflet-popup-tip { background: #FFFDF6 !important; border: 2px solid #D9C7A3; }
+html body .app-main .v2 .leaflet-popup-content { margin: 12px 16px 14px !important; }
+html body .app-main .v2 .pub-popup { min-width: 190px; padding: 0 !important; font-family: "Nunito", sans-serif !important; color: #3A2E1F; }
+html body .app-main .v2 .pub-popup .pub-place { display: block; font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: #3E7A24 !important; }
+html body .app-main .v2 .pub-popup strong { display: block; margin: 2px 0 4px; font: 400 19px/1.15 "Lilita One", sans-serif !important; color: #2F5E1F !important; }
+html body .app-main .v2 .pub-popup p { margin: 0 0 8px !important; font-size: 13px !important; font-weight: 600; color: #5A4A35 !important; }
+html body .app-main .v2 .pub-popup a, html body .app-main .v2 .pub-popup a:hover { display: inline !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: #2F5E1F !important; font: 800 13.5px "Nunito", sans-serif !important; text-decoration: underline !important; text-underline-offset: 3px; text-shadow: none !important; }
+html body .app-main .v2 .pub-popup a:hover { color: #3E7A24 !important; }
+
+/* ===== Glosario shuar (igual al mockup V2) ===== */
+.v2 .v2-gl-cifra { margin-left: auto; display: flex; align-items: center; gap: 12px; background: #FFFDF6; border: 2.5px solid #E8C35A; border-radius: 14px; box-shadow: 0 4px 0 #C9A13E; padding: 10px 18px; color: #3A2E1F; flex: none; position: relative; z-index: 1; }
+.v2 .v2-gl-cifra > strong { font: 400 34px/1 "Lilita One", sans-serif; color: #D9A21E; }
+.v2 .v2-gl-cifra div { display: flex; flex-direction: column; line-height: 1.15; }
+.v2 .v2-gl-cifra small { font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: #2F5E1F; }
+.v2 .v2-gl-cifra b { font: 400 17px "Lilita One", sans-serif; color: #2F3B1F; }
+.v2 .v2-gl-cifra span { font-size: 12.5px; font-weight: 700; color: #2F5E1F; }
+html body .app-main .v2 .v2-gl-filtros { padding: 18px 18px 16px; }
+.v2 .v2-gl-form { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.v2 .v2-gl-q { flex: 1 1 320px; min-width: 0; }
+.v2 .v2-gl-cat { flex: 1 1 240px; min-width: 0; }
+.v2 .v2-gl-form .form-label { display: flex; align-items: baseline; gap: 6px; font-weight: 800; font-size: 14px; color: #3A2E1F; margin-bottom: 6px; }
+.v2 .v2-gl-form .form-label .etiqueta-shuar { font-size: 11px; color: #8A7F6E; }
+html body .app-main .v2 .v2-gl-buscador { width: 100%; height: 44px; border-color: #B8834A; }
+html body .app-main .v2 .v2-gl-form .form-select { height: 44px; border: 2px solid #B8834A !important; border-radius: 12px !important; background-color: #fff !important; box-shadow: none !important; }
+html body .app-main .v2 .v2-gl-buscar { height: 44px; padding: 0 20px !important; }
+.v2 .v2-gl-switch { height: 44px; display: flex; align-items: center; }
+.v2 .v2-gl-switch .form-check-label { font-weight: 800; color: #3A2E1F; }
+html body .app-main .v2 .v2-gl-resultados { padding: 0 !important; overflow: hidden; }
+.v2 .v2-gl-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 16px 18px 12px; }
+.v2 .v2-gl-cabeza .v2-h2 { margin: 0; font-size: 20px; }
+.v2 .v2-gl-cabeza .v2-panel-resumen { font-size: 13px; font-weight: 600; color: #3A2E1F; }
+.v2 .v2-gl-cabeza .v2-panel-resumen a { color: #2F5E1F; font-weight: 800; text-decoration: underline; }
+.v2 .v2-gl-vacio { padding: 0 18px 18px; margin: 0; }
+html body .app-main .v2 .v2-gl-resultados .glosario-resultados { max-height: 640px; overflow: auto; border-radius: 0 !important; }
+html body .app-main .v2 .v2-gl-resultados thead th { position: sticky; top: 0; z-index: 1; background: #EEF6E2 !important; color: #3E7A24 !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: .1em; text-transform: uppercase; padding: 10px 16px !important; border-top: 1.5px solid #E3EDD3 !important; border-bottom: 1.5px solid #D6E6C1 !important; white-space: nowrap; }
+html body .app-main .v2 .v2-gl-resultados thead th .etiqueta-shuar { font-size: 11px; color: #7E8F6A; text-transform: lowercase; letter-spacing: .04em; display: inline; margin-left: 3px; }
+html body .app-main .v2 .v2-gl-resultados thead th .etiqueta-espanol { display: inline; }
+html body .app-main .v2 .v2-gl-resultados td, html body .app-main .v2 .v2-gl-resultados tbody th { padding: 9px 16px !important; background: #FFFDF6 !important; border-bottom: 1px solid #EFE6D3 !important; font-size: 14.5px; color: #3A2E1F; }
+html body .app-main .v2 .v2-gl-resultados tbody th.v2-termino { font-size: 15.5px; font-weight: 900; color: #2F5E1F !important; }
+.v2 .v2-gl-cat-chip { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #E6F2D6; color: #3E7A24; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.v2 .v2-gl-cat-chip.v2-gl-chip-tierra { background: #FBE9D3; color: #A0612A; }
+html body .app-main .v2 .v2-gl-fuente { font-size: 13px !important; color: #5A4A35 !important; white-space: nowrap; }
+html body .app-main .v2 .v2-gl-pag { text-align: right; white-space: nowrap; font-size: 13.5px !important; }
+.v2 .v2-gl-pag::before { content: "p. "; }
+.v2 .v2-gl-pag::after { content: " (" attr(data-numeracion) ")"; color: #8A7F6E; }
+.v2 .v2-gl-nota { font-size: 14px; color: #5A4A35; margin: 4px 0 14px; }
+html body .app-main .v2 .v2-fuentes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html body .app-main .v2 .v2-fuentes li { position: relative; padding: 14px 16px 14px 40px; border: 1.5px solid #E5DCCB; border-radius: 12px; background: #fff; }
+.v2 .v2-fuentes li .v2-gl-libro { position: absolute; left: 14px; top: 16px; width: 17px; height: 17px; color: #2F5E1F; }
+.v2 .v2-fuentes li .v2-gl-libro svg { width: 17px; height: 17px; display: block; }
+html body .app-main .v2 .v2-fuentes li a { display: inline; font-size: 14.5px; font-weight: 800; color: #2F5E1F; text-decoration: underline; text-underline-offset: 3px; }
+.v2 .v2-fuentes li > span:last-child { display: block; margin-top: 4px; font-size: 13px; color: #6E5A45; line-height: 1.6; }
+@media (max-width: 991.98px) { html body .app-main .v2 .v2-fuentes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767.98px) {
+  .v2 .v2-gl-cifra { margin-left: 0; width: 100%; }
+  .v2 .v2-gl-buscar, .v2 .v2-gl-switch { flex: 1 1 auto; }
+  html body .app-main .v2 .v2-fuentes { grid-template-columns: 1fr; }
+  html body .app-main .v2 .v2-gl-resultados td, html body .app-main .v2 .v2-gl-resultados tbody th, html body .app-main .v2 .v2-gl-resultados thead th { padding: 8px 10px !important; }
+  html body .app-main .v2 .v2-gl-resultados thead th .etiqueta-shuar { display: none; }
+}
+html body .app-main .v2 .v2-gl-filtros > form.v2-gl-form.m-0 { padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+html body .app-main .v2 .v2-gl-form .form-label > span, html body .app-main .v2 .v2-gl-form .form-label .etiqueta-shuar { display: inline !important; }
+html body .app-main .v2 .v2-gl-resultados .glosario-resultados, html body .app-main .v2 .v2-gl-resultados table { margin: 0 !important; }
+html body .app-main .v2 .v2-gl-cabeza { margin: 0 !important; }
+html body .app-main .v2 .v2-gl-resultados { gap: 0 !important; }
+@media (max-width: 575.98px) {
+  html body .app-main .v2 .v2-gl-resultados thead th { white-space: normal; letter-spacing: .05em; }
+  .v2 .v2-gl-cat-chip { white-space: normal; font-size: 11px; }
+}
+@media (max-width: 575.98px) {
+  html body .app-main .v2 .v2-gl-resultados td, html body .app-main .v2 .v2-gl-resultados tbody th { white-space: normal !important; overflow-wrap: anywhere; font-size: 14px; }
+}
+
+/* ===== Iniciar sesión (igual al mockup V2): tarjeta de madera angosta y centrada ===== */
+html body .app-main .v2 .v2-acceso .row > .v2-madera { flex: 0 0 auto; width: 100%; max-width: 426px; margin: 18px auto 0; padding: 22px 22px 24px !important; background: #FFF1D6 !important; border: 7px solid #6B3A14 !important; border-radius: 20px !important; box-shadow: inset 0 0 0 3px #C98A4B, inset 0 0 0 6px #FBE3B5, 0 6px 0 #4A2508, 0 12px 22px rgb(60 30 5 / .25) !important; }
+html body .app-main .v2 .v2-acceso .v2-madera .form-label { font-weight: 800 !important; font-size: 14px; color: #3A2410 !important; margin-bottom: 6px; }
+html body .app-main .v2 .v2-acceso .v2-madera .form-control { height: 44px; background: #FFFBF3 !important; border: 2.5px solid #B8732F !important; border-radius: 12px !important; box-shadow: inset 0 2px 0 rgb(120 70 20 / .08) !important; }
+html body .app-main .v2 .v2-acceso .v2-madera .form-control:focus { border-color: #4E8F2B !important; box-shadow: 0 0 0 3px rgb(78 143 43 / .22) !important; }
+html body .app-main .v2 .v2-acceso .v2-madera .btn-huerto { height: 46px; margin-top: 2px; background: linear-gradient(#8BD650, #4FA92A) !important; border: 2.5px solid #2F6E17 !important; border-radius: 12px !important; box-shadow: 0 4px 0 #24560F !important; color: #fff !important; font: 400 16px "Lilita One", sans-serif !important; text-shadow: 0 1px 0 rgb(0 0 0 / .25) !important; }
+html body .app-main .v2 .v2-acceso .row > p { font-size: 15px !important; color: #3A2E1F !important; }
+html body .app-main .v2 .v2-acceso .row > p a { color: #2F5E1F; font-weight: 800; text-decoration: underline; }
+html body:not(:has(.al-portada)) .app-main .v2 .v2-acceso .row > .v2-madera > form { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+html body .app-main .v2 .v2-acceso > .row { margin: 0 !important; }
+
+/* ===== Crear cuenta (igual al mockup V2) ===== */
+html body .app-main .v2 .v2-registro .v2-registro-cuerpo { grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); }
+html body .app-main .v2 .v2-registro .v2-madera { padding: 26px 26px 24px !important; background: #FFF1D6 !important; border: 7px solid #6B3A14 !important; border-radius: 20px !important; box-shadow: inset 0 0 0 3px #C98A4B, inset 0 0 0 6px #FBE3B5, 0 6px 0 #4A2508, 0 12px 22px rgb(60 30 5 / .25) !important; }
+html body:not(:has(.al-portada)) .app-main .v2 .v2-registro .v2-madera > form { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+html body .app-main .v2 .v2-registro h2.v2-subtitulo { display: flex; align-items: center; gap: 8px; margin: 0 0 -6px !important; font-size: 19px !important; }
+html body .app-main .v2 .v2-registro h2.v2-subtitulo.v2-sub-sep { border-top: 1.5px dashed #D8BE93 !important; padding-top: 18px !important; margin-top: 10px !important; }
+.v2 .v2-sub-ico, .v2 .v2-sub-ico svg { width: 18px; height: 18px; display: inline-block; color: #2F5E1F; flex: none; }
+html body .app-main .v2 .v2-registro .v2-madera .form-label { font-weight: 800 !important; font-size: 14px; color: #3A2410 !important; margin-bottom: 6px; }
+html body .app-main .v2 .v2-registro .v2-madera .form-control, html body .app-main .v2 .v2-registro .v2-madera .form-select { min-height: 44px; background-color: #FFFBF3 !important; border: 2.5px solid #B8732F !important; border-radius: 12px !important; box-shadow: none !important; }
+html body .app-main .v2 .v2-registro .v2-madera .form-control:focus, html body .app-main .v2 .v2-registro .v2-madera .form-select:focus { border-color: #4E8F2B !important; box-shadow: 0 0 0 3px rgb(78 143 43 / .22) !important; }
+html body .app-main .v2 .v2-registro .v2-madera .form-text { font-size: 12px; color: #6E5A45; }
+html body .app-main .v2 .v2-registro .v2-btn-grande { min-height: 48px; padding: 0 28px !important; background: linear-gradient(#8BD650, #4FA92A) !important; border: 2.5px solid #2F6E17 !important; border-radius: 12px !important; box-shadow: 0 4px 0 #24560F !important; color: #fff !important; font: 400 18px "Lilita One", sans-serif !important; text-shadow: 0 1px 0 rgb(0 0 0 / .25) !important; }
+html body .app-main .v2 .v2-registro .v2-link-cuenta { font-weight: 800; color: #2F7A1D !important; text-decoration: underline; }
+html body .app-main .v2 .v2-registro-lado .v2-panel { padding: 20px 22px !important; }
+html body .app-main .v2 .v2-registro-lado .v2-h2 { font-size: 21px !important; margin-bottom: 12px; }
+.v2 .v2-registro-lado .v2-pasos-lista { gap: 14px; }
+.v2 .v2-registro-lado .v2-pasos-lista li { grid-template-columns: 36px 1fr; column-gap: 12px; font-size: 13.5px; }
+.v2 .v2-registro-lado .v2-pasos-lista li::before { width: 34px; height: 34px; background: #FFFDF6; border: 2px solid #8DBB5A; }
+.v2 .v2-registro-lado .v2-pasos-lista b { color: #2F3B1F; font-weight: 600; font-size: 15px; }
+.v2 .v2-registro-lado .v2-pasos-lista span { color: #5A4A35; line-height: 1.5; }
+html body .app-main .v2 .v2-registro-lado .v2-panel p { font-size: 13.5px; color: #3A2E1F; margin-bottom: 10px !important; }
+html body .app-main .v2 .v2-registro-lado .v2-panel p.small { font-size: 12.5px; color: #7A6A55 !important; margin-bottom: 0 !important; }
+@media (max-width: 575.98px) { html body .app-main .v2 .v2-registro .v2-madera { padding: 18px 14px !important; } }
+@media (max-width: 991.98px) { html body .app-main .v2 .v2-registro .v2-registro-cuerpo { grid-template-columns: 1fr; } }

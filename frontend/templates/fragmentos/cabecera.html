@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/* Estilo V2: icono del juego de íconos ALLPANA (img/iconos/allpana-iconos.svg) para la banda verde de cada página.
+     Uso: <span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-actividad')}"></span> */-->
+<svg th:fragment="icono(nombre)" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use th:attr="href=@{/img/iconos/allpana-iconos.svg} + '#' + ${nombre}"></use></svg>
+</body>
+</html>

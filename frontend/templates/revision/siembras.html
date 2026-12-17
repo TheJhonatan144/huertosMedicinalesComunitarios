@@ -2,12 +2,12 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Revisión de siembras', ~{::section})}">
 <body>
-<section>
-    <h1 class="h3">Revisión de siembras</h1>
-    <p class="text-muted">Las plantas ya aparecen en el huerto y continúan creciendo desde su fecha de siembra mientras esperas revisarlas.</p>
-    <p class="text-muted" th:if="${items.isEmpty()}">No hay siembras pendientes de revisión.</p>
+<section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-siembra')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Ministerio de Salud · Revisor</p><h1>Revisión de siembras</h1><p class="v2-cab-bajada">Las plantas ya aparecen en el huerto y continúan creciendo desde su fecha de siembra mientras esperas revisarlas.</p></div><div class="v2-cab-acciones"><a th:href="@{/revision}">← Volver a evidencias</a></div></div></header>
+    <p class="v2-nota" th:if="${items.isEmpty()}">No hay siembras pendientes de revisión.</p>
+    <section class="v2-panel"><div><p class="v2-ceja">Pendientes</p><h2 class="v2-h2">Siembras por revisar</h2></div>
     <div class="table-responsive" th:unless="${items.isEmpty()}">
-        <table class="table align-middle">
+        <table class="table align-middle v2-tabla-suelta">
             <thead><tr><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Planta', 'planta')}">Planta</span></th><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th>Cantidad</th><th>Sembrada en</th><th>Decisión</th></tr></thead>
             <tbody>
             <tr th:each="i : ${items}">
@@ -28,8 +28,7 @@
             </tr>
             </tbody>
         </table>
-    </div>
-    <a class="btn btn-outline-secondary mt-3" th:href="@{/revision}">Volver a evidencias</a>
+    </div></section>
 </section>
 </body>
 </html>

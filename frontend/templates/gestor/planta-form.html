@@ -2,10 +2,11 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina(titulo='Planta', contenido=~{::section}, avisosPlantas=true)}">
 <body>
-<section>
+<section class="v2">
     <link rel="stylesheet" th:href="@{/css/plantas.css}">
-    <nav th:replace="~{fragmentos/plantas :: pestanas('mis-plantas')}"></nav>
-    <h1 class="h3"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Planta', 'planta')}">Planta</span></h1>
+    
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-planta')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Mis plantas</p><h1><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Planta', 'planta')}">Planta</span></h1></div></div></header>
+<nav th:replace="~{fragmentos/plantas :: pestanas('mis-plantas')}"></nav>
     <form th:action="@{${accion}}" th:object="${form}" method="post" data-una-vez novalidate>
         <div class="mb-3">
             <label for="nombreComun" class="form-label">Nombre común</label>

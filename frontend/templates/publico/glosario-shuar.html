@@ -2,18 +2,17 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina('Glosario shuar', ~{::section})}">
 <body>
-<section class="pagina-glosario">
-    <h1 class="h3">Glosario shuar</h1>
-    <p class="text-muted">Consulta vocabulario del huerto, sus plantas y las actividades de la comunidad.</p>
-    <div class="mb-3">
-        <div th:replace="~{fragmentos/vocabulario-shuar :: preferencia('shuar-glosario')}"></div>
-    </div>
-    <form class="row g-3 align-items-end mb-4" method="get" th:action="@{/glosario-shuar}" role="search">
-        <div class="col-12 col-md-5">
+<section class="v2 pagina-glosario">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-glosario')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Chicham · Vocabulario del huerto</p><h1>Glosario shuar</h1><p class="v2-cab-bajada">Consulta vocabulario del huerto, sus plantas y las actividades de la comunidad.</p></div>
+        <div class="v2-gl-cifra"><strong th:text="${totalTerminos}">148</strong><div><small>Términos</small><b th:text="'en ' + ${categorias.size()} + ' categorías'">en 12 categorías</b><span th:text="'de ' + ${totalFuentes} + ' fuentes'">de 6 fuentes</span></div></div>
+    </div></header>
+    <section class="v2-panel v2-gl-filtros">
+    <form class="v2-gl-form m-0" method="get" th:action="@{/glosario-shuar}" role="search">
+        <div class="v2-gl-q">
             <label for="q" class="form-label">Buscar en español o shuar</label>
-            <input type="search" class="form-control" id="q" name="q" th:value="${consulta}">
+            <span class="v2-buscador v2-gl-buscador"><span th:replace="~{fragmentos/cabecera :: icono('i-buscar')}"></span><input type="search" id="q" name="q" th:value="${consulta}" placeholder="Ej.: guayusa, wais, cosechar…"></span>
         </div>
-        <div class="col-12 col-md-4">
+        <div class="v2-gl-cat">
             <label for="categoria" class="form-label"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Categoría', 'categoria')}">Categoría</span></label>
             <select class="form-select" id="categoria" name="categoria">
                 <option value="">Todas las categorías</option>
@@ -21,66 +20,69 @@
                         th:selected="${opcion == categoria}" th:text="${opcion}"></option>
             </select>
         </div>
-        <div class="col-auto">
-            <button type="submit" class="btn btn-primary"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Buscar', 'buscar')}">Buscar</span></button>
-            <a th:if="${!consulta.isBlank() or !categoria.isBlank()}" class="btn btn-link"
-               th:href="@{/glosario-shuar}">Limpiar filtros</a>
-        </div>
+        <button type="submit" class="btn btn-huerto v2-gl-buscar"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Buscar', 'buscar')}">Buscar</span></button>
+        <div class="v2-gl-switch"><div th:replace="~{fragmentos/vocabulario-shuar :: preferencia('shuar-glosario')}"></div></div>
     </form>
-    <p th:if="${terminos.isEmpty()}" role="status">No hay coincidencias.</p>
+    </section>
+    <section class="v2-panel v2-gl-resultados">
+    <div class="v2-gl-cabeza"><h2 class="v2-h2">Resultados</h2><span class="v2-panel-resumen"><b th:text="${terminos.size()}">0</b> coincidencias<th:block th:if="${!consulta.isBlank() or !categoria.isBlank()}"> · <a th:href="@{/glosario-shuar}">Limpiar filtros</a></th:block></span></div>
+    <p th:if="${terminos.isEmpty()}" role="status" class="v2-gl-vacio">No hay coincidencias.</p>
     <div class="table-responsive glosario-resultados" role="region"
          aria-label="Resultados del glosario" tabindex="0" th:unless="${terminos.isEmpty()}">
-        <table class="table align-middle">
+        <table class="table align-middle mb-0">
             <caption class="visually-hidden">Términos shuar y sus equivalentes en español</caption>
             <thead>
                 <tr>
                     <th scope="col">Shuar</th>
                     <th scope="col">Español</th>
                     <th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Categoría', 'categoria')}">Categoría</span></th>
-                    <th scope="col">Fuente</th>
-                    <th scope="col"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Página', 'pagina')}">Página</span></th>
+                    <th scope="col" class="d-none d-md-table-cell">Fuente</th>
+                    <th scope="col" class="text-end d-none d-sm-table-cell"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Página', 'pagina')}">Página</span></th>
                 </tr>
             </thead>
             <tbody>
                 <tr th:each="termino : ${terminos}">
-                    <th scope="row" lang="jiv" th:text="${termino.shuar()}"></th>
+                    <th scope="row" lang="jiv" class="v2-termino" th:text="${termino.shuar()}"></th>
                     <td th:text="${termino.espanol()}"></td>
-                    <td th:text="${termino.categoria()}"></td>
-                    <td class="small" th:text="${termino.fuente()}"></td>
-                    <td th:text="${termino.pagina()}"></td>
+                    <td><span class="v2-gl-cat-chip" th:classappend="${termino.categoria() == 'Actividades del huerto'} ? 'v2-gl-chip-tierra'" th:text="${termino.categoria()}"></span></td>
+                    <td class="v2-gl-fuente d-none d-md-table-cell" th:title="${termino.fuente()}"
+                        th:text="${#strings.replace(#strings.replace(termino.fuente(), 'Diccionario', 'Dic.'), 'castellano-shuar ', '')}"></td>
+                    <td class="v2-gl-pag d-none d-sm-table-cell" th:attr="data-numeracion=${termino.numeracion()}" th:text="${termino.pagina()}"></td>
                 </tr>
             </tbody>
         </table>
     </div>
-    <div class="mt-4">
-        <h2 class="h5">Fuentes del glosario</h2>
-        <ul>
+    </section>
+    <section class="v2-panel">
+        <h2 class="v2-h2">Fuentes del glosario</h2>
+        <p class="v2-gl-nota">Cada término indica su fuente y la página donde se encuentra.</p>
+        <ul class="v2-fuentes">
             <li>
-                <a href="https://educacionbilingue.gob.ec/wp-content/uploads/2025/05/Diccionario-ilustrado-Shuar_compressed.pdf">Diccionario ilustrado Shuar</a>
-                <span class="text-muted"> · Usa el número impreso en el libro.</span>
+                <span class="v2-gl-libro" th:insert="~{fragmentos/cabecera :: icono('i-glosario')}"></span><a href="https://educacionbilingue.gob.ec/wp-content/uploads/2025/05/Diccionario-ilustrado-Shuar_compressed.pdf">Diccionario ilustrado Shuar &#8599;</a>
+                <span>Usa el número impreso en el libro.</span>
             </li>
             <li>
-                <a href="https://dspace.ups.edu.ec/handle/123456789/24366">Diccionario enciclopédico castellano-shuar A–E</a>
-                <span class="text-muted"> · Usa el número del visor PDF.</span>
+                <span class="v2-gl-libro" th:insert="~{fragmentos/cabecera :: icono('i-glosario')}"></span><a href="https://dspace.ups.edu.ec/handle/123456789/24366">Diccionario enciclopédico castellano-shuar A–E &#8599;</a>
+                <span>Usa el número del visor PDF.</span>
             </li>
             <li>
-                <a href="https://dspace.ups.edu.ec/handle/123456789/24367">Diccionario enciclopédico castellano-shuar F–Z</a>
-                <span class="text-muted"> · Usa el número del visor PDF.</span>
+                <span class="v2-gl-libro" th:insert="~{fragmentos/cabecera :: icono('i-glosario')}"></span><a href="https://dspace.ups.edu.ec/handle/123456789/24367">Diccionario enciclopédico castellano-shuar F–Z &#8599;</a>
+                <span>Usa el número del visor PDF.</span>
             </li>
             <li>
-                <a href="https://www.dspace.uce.edu.ec/bitstreams/c6e02005-a2fd-4282-ab44-3196677c126f/download#page=39">Calendario cultural shuar de Arajuno (UCE)</a>
-                <span class="text-muted"> · Usa el número del visor PDF.</span>
+                <span class="v2-gl-libro" th:insert="~{fragmentos/cabecera :: icono('i-glosario')}"></span><a href="https://www.dspace.uce.edu.ec/bitstreams/c6e02005-a2fd-4282-ab44-3196677c126f/download#page=39">Calendario cultural shuar de Arajuno (UCE) &#8599;</a>
+                <span>Usa el número del visor PDF.</span>
             </li>
             <li>
-                <a href="https://educacion.gob.ec/wp-content/uploads/downloads/2017/04/5-Visio-Funcional-de-la-Lengua-Shuar.pdf#page=116">Visión funcional de la lengua shuar</a>
-                <span class="text-muted"> · «Mis plantas» combina la estructura posesiva de la página 116 del PDF con «nupa», documentado en el diccionario F–Z, página 320 del PDF.</span>
+                <span class="v2-gl-libro" th:insert="~{fragmentos/cabecera :: icono('i-glosario')}"></span><a href="https://educacion.gob.ec/wp-content/uploads/downloads/2017/04/5-Visio-Funcional-de-la-Lengua-Shuar.pdf#page=116">Visión funcional de la lengua shuar &#8599;</a>
+                <span>«Mis plantas» combina la estructura posesiva de la página 116 del PDF con «nupa», documentado en el diccionario F–Z, página 320 del PDF.</span>
             </li>
             <li>
-                <a href="https://concurso.unae.edu.ec/media/documentos2023/Malla%20y%20descripci%C3%B3n%20microcurricular%20EIB.pdf#page=45">Malla y descripción microcurricular EIB (UNAE)</a>
-                <span class="text-muted"> · Página 45 del visor PDF.</span>
+                <span class="v2-gl-libro" th:insert="~{fragmentos/cabecera :: icono('i-glosario')}"></span><a href="https://concurso.unae.edu.ec/media/documentos2023/Malla%20y%20descripci%C3%B3n%20microcurricular%20EIB.pdf#page=45">Malla y descripción microcurricular EIB (UNAE) &#8599;</a>
+                <span>Página 45 del visor PDF.</span>
             </li>
         </ul>
-    </div>
+    </section>
 </section>
 </body>
 </html>

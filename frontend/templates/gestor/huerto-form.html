@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/base :: pagina('Datos del huerto', ~{::section})}">
-<body><section>
-    <h1 class="h3">Datos de la comunidad y del huerto</h1>
-    <form th:action="@{/gestor/huerto}" th:object="${form}" method="post" data-una-vez novalidate class="row g-4">
+<body><section class="v2">
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-espacio')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Mi comunidad · Gestor</p><h1>Datos de la comunidad y del huerto</h1><p class="v2-cab-bajada">Mantén al día la información que ven tus integrantes y el mapa público.</p></div><div class="v2-cab-acciones"><a th:href="@{/gestor}">← Volver al panel</a><a th:href="@{/gestor/integrantes}">Integrantes ↗</a></div></div></header>
+    <div class="v2-panel v2-panel-bloque"><form th:action="@{/gestor/huerto}" th:object="${form}" method="post" data-una-vez novalidate class="row g-3 v2-form-huerto">
         <div class="col-12 alert alert-danger" role="alert" th:if="${#fields.hasAnyErrors()}"><p class="mb-1">Revisa estos campos:</p><ul class="mb-0"><li th:each="err : ${#fields.allErrors()}" th:text="${err}">Campo inválido</li></ul></div>
         <h2 class="h5"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></h2>
         <div class="col-md-6"><label class="form-label" for="nombreComunidad">Nombre de la comunidad</label><input class="form-control" id="nombreComunidad" th:field="*{nombreComunidad}" maxlength="120" required></div>
@@ -36,5 +36,5 @@
             <div class="col-12 col-md-4" th:each="op : ${cerramientos}"><input class="btn-check" type="checkbox" th:field="*{gruposCerramiento}" th:value="${op[0]}"><label class="card h-100 huerto-opcion" th:for="${#ids.prev('gruposCerramiento')}"><img class="card-img-top ilustracion-opcion" th:src="@{|/img/huerto/cerramientos/${op[3]}|}" th:alt="${op[1]}"><span class="opcion-seleccionada">✓ Seleccionado</span><span class="card-body py-2"><strong th:text="${op[1]}">Natural</strong><span class="d-block small text-muted" th:text="${op[2]}">Tipos representativos</span></span></label></div>
         </div></fieldset>
         <div class="col-12"><button class="btn btn-huerto" type="submit"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Guardar', 'guardar')}">Guardar</span></button> <a class="btn btn-link" th:href="@{/gestor}"><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Volver', 'volver')}">Volver</span></a></div>
-    </form>
+    </form></div>
 </section></body></html>

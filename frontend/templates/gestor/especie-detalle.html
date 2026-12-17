@@ -2,9 +2,9 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina(titulo='Consultar especie', contenido=~{::#ficha-botanica}, avisosPlantas=true)}">
 <body>
-<section id="ficha-botanica">
+<section id="ficha-botanica" class="v2">
   <link rel="stylesheet" th:href="@{/css/plantas.css}">
-  <th:block th:unless="${editorCatalogo}"><nav th:replace="~{fragmentos/plantas :: pestanas('catalogo')}"></nav></th:block>
+  
 
   <nav aria-label="Ruta de navegación">
     <ol class="breadcrumb ficha-ruta">
@@ -13,18 +13,18 @@
     </ol>
   </nav>
 
-  <header class="ficha-portada">
-    <div class="ficha-portada-foto">
-      <img th:classappend="${especie.fotoClave == null ? 'ficha-ilustracion' : ''}"
-           th:src="${especie.fotoClave != null} ? @{/gestor/plantas/catalogo/{id}/foto(id=${especie.id})} : @{/img/planta-referencia.svg}"
-           th:alt="${especie.fotoClave != null} ? 'Fotografía de ' + ${especie.nombreComun} : 'Ilustración genérica; fotografía pendiente'">
-    </div>
-    <div class="ficha-portada-texto">
-      <p class="plantas-ceja">Ficha botánica</p>
+  <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-planta')}"></span><div class="v2-cab-texto">
+      <p class="v2-cab-ceja">Ficha botánica</p>
       <h1><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta(${especie.nombreComun}, null)}"></span></h1>
-      <p class="fst-italic mb-0" th:text="${especie.nombreCientifico ?: 'Nombre científico pendiente'}"></p>
-    </div>
-  </header>
+      <p class="v2-cab-bajada"><i th:text="${especie.nombreCientifico ?: 'Nombre científico pendiente'}"></i><th:block th:if="${especie.familiaBotanica != null}" th:text="' · ' + ${especie.familiaBotanica}"></th:block></p>
+    </div><div class="v2-cab-acciones" th:unless="${editorCatalogo}"><span class="v2-cab-mini">En mi comunidad</span>
+      <span class="v2-chip-estado" th:if="${registrada != null}" th:text="${registrada.plantada} ? 'Ya sembrada' : 'En mi lista'">Ya sembrada</span>
+      <a class="btn btn-huerto btn-sm" th:href="@{/gestor/plantar/{id}(id=${especie.id})}"
+         th:text="${registrada != null and registrada.plantada} ? 'Cambiar cantidad' : 'Plantar en mi huerto'">Plantar en mi huerto</a>
+    </div><div class="v2-cab-acciones" th:if="${editorCatalogo}"><span class="v2-cab-mini">Común a todas</span>
+      <a class="btn btn-huerto btn-sm" th:href="@{/gestor/plantas/catalogo/{id}/editar(id=${especie.id})}">Editar ficha común</a>
+    </div></div></header>
+
 
   <nav class="ficha-indice" aria-label="Secciones de la ficha">
     <a href="#identificacion">Identificación</a>
@@ -38,7 +38,13 @@
   <div class="ficha-contenido">
     <div class="ficha-informacion">
       <section id="identificacion" class="plantas-panel" aria-labelledby="titulo-identificacion">
-        <h2 id="titulo-identificacion" class="h5">Identificación botánica</h2>
+        <p class="v2-ceja">01</p><h2 id="titulo-identificacion" class="h5">Identificación botánica</h2>
+        <div class="v2-ident">
+  <figure class="ficha-portada-foto v2-foto-ficha">
+      <img th:classappend="${especie.fotoClave == null ? 'ficha-ilustracion' : ''}"
+           th:src="${especie.fotoClave != null} ? @{/gestor/plantas/catalogo/{id}/foto(id=${especie.id})} : @{/img/planta-referencia.svg}"
+           th:alt="${especie.fotoClave != null} ? 'Fotografía de ' + ${especie.nombreComun} : 'Ilustración genérica; fotografía pendiente'">
+  </figure>
         <dl class="ficha-datos">
           <div>
             <dt>Familia botánica</dt>
@@ -49,10 +55,11 @@
             <dd th:text="${especie.otrosNombres ?: 'Sin documentar'}"></dd>
           </div>
         </dl>
+        </div>
       </section>
 
       <section id="distribucion" class="plantas-panel" aria-labelledby="titulo-distribucion">
-        <h2 id="titulo-distribucion" class="h5">Distribución y entorno</h2>
+        <p class="v2-ceja">02</p><h2 id="titulo-distribucion" class="h5">Distribución y entorno</h2>
         <dl class="ficha-datos">
           <div class="ficha-dato-amplio">
             <dt>Regiones</dt>
@@ -85,7 +92,7 @@
       </section>
 
       <section id="ciclo" class="plantas-panel" aria-labelledby="titulo-ciclo">
-        <h2 id="titulo-ciclo" class="h5">Ciclo y cualidad tradicional</h2>
+        <p class="v2-ceja">03</p><h2 id="titulo-ciclo" class="h5">Ciclo y cualidad tradicional</h2>
         <dl class="ficha-datos">
           <div>
             <dt>Ciclo</dt>
@@ -103,7 +110,7 @@
       </section>
 
       <section id="usos" class="plantas-panel" aria-labelledby="titulo-usos">
-        <h2 id="titulo-usos" class="h5">Usos y saberes</h2>
+        <p class="v2-ceja">04</p><h2 id="titulo-usos" class="h5">Usos y saberes</h2>
         <h3 class="h6">Usos medicinales documentados</h3>
         <p class="texto-documentado" th:text="${especie.usosMedicinales ?: 'Sin documentar.'}"></p>
         <h3 class="h6">Saberes y contexto cultural</h3>
@@ -112,7 +119,7 @@
       </section>
 
       <section id="fuentes" class="plantas-panel" aria-labelledby="titulo-fuentes">
-        <h2 id="titulo-fuentes" class="h5">Fuentes y créditos</h2>
+        <p class="v2-ceja">05</p><h2 id="titulo-fuentes" class="h5">Fuentes y créditos</h2>
         <h3 class="h6">Fuentes documentales</h3>
         <p class="texto-documentado" th:text="${especie.fuenteDocumental ?: 'Sin documentar.'}"></p>
         <details class="ficha-creditos">
@@ -123,13 +130,14 @@
     </div>
 
     <aside th:unless="${editorCatalogo}" id="mi-comunidad" class="plantas-panel ficha-comunidad" aria-labelledby="titulo-comunidad">
-      <h2 id="titulo-comunidad" class="h5">En mi comunidad</h2>
+      <p class="v2-ceja">Mi comunidad</p><h2 id="titulo-comunidad" class="h5">En mi comunidad</h2>
       <p th:if="${registrada != null}"><span class="catalogo-estado" th:text="${registrada.plantada} ? 'Sembrada en mi huerto' : 'En mi lista, por sembrar'">En mi huerto</span></p>
       <a class="btn btn-huerto w-100" th:href="@{/gestor/plantar/{id}(id=${especie.id})}"
          th:text="${registrada != null and registrada.plantada} ? 'Cambiar cantidad' : 'Plantar en mi huerto'">Plantar en mi huerto</a>
     </aside>
     <aside th:if="${editorCatalogo}" class="plantas-panel" aria-labelledby="titulo-edicion">
-      <h2 id="titulo-edicion" class="h5">Catálogo común</h2>
+      <p class="v2-ceja">Común a todas</p><h2 id="titulo-edicion" class="h5">Catálogo común</h2>
+      <p class="small text-muted">Esta ficha la comparten todas las comunidades.</p>
       <a class="btn btn-huerto w-100" th:href="@{/gestor/plantas/catalogo/{id}/editar(id=${especie.id})}">Editar ficha común</a>
     </aside>
   </div>

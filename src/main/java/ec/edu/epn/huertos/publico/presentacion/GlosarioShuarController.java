@@ -22,6 +22,9 @@ public class GlosarioShuarController {
         model.addAttribute("categoria", categoria);
         model.addAttribute("categorias", glosario.categorias());
         model.addAttribute("terminos", glosario.buscar(q, categoria));
+        var todos = glosario.buscar("", "");
+        model.addAttribute("totalTerminos", todos.size());
+        model.addAttribute("totalFuentes", todos.stream().map(GlosarioShuar.Termino::fuente).distinct().count());
         return "publico/glosario-shuar";
     }
 }
