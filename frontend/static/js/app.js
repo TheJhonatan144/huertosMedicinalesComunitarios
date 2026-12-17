@@ -30,4 +30,14 @@
             evento.preventDefault();
         }
     });
+
+    // Aviso «¡Nueva insignia!»: se pasa al <body> y se abre como modal para
+    // que cubra toda la pantalla aunque su sección tenga transformaciones.
+    document.querySelectorAll('dialog.v2-celebracion[open]').forEach(function (aviso) {
+        document.body.appendChild(aviso);
+        if (typeof aviso.showModal === 'function') {
+            aviso.close();
+            aviso.showModal();
+        }
+    });
 })();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{fragmentos/base :: pagina('Mis solicitudes', ~{::section})}">
 <body><section class="v2">
-    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-en-revision')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Ministerio de Salud</p><h1>Mis solicitudes comunitarias</h1><p class="v2-cab-bajada">El Ministerio de Salud revisará las solicitudes antes de ejecutar la creación o eliminación.</p></div><div class="v2-cab-acciones"><a th:href="@{/cuenta}">← Volver a mi cuenta</a></div></div></header>
+    <header class="v2-cab"><div class="v2-cab-banda"><span class="v2-cab-icono" th:insert="~{fragmentos/cabecera :: icono('i-en-revision')}"></span><div class="v2-cab-texto"><p class="v2-cab-ceja">Ministerio de Salud</p><h1>Mis solicitudes comunitarias</h1><p class="v2-cab-bajada">El Ministerio de Salud revisará las solicitudes antes de ejecutar la creación o eliminación.</p></div><div class="v2-cab-acciones"><a th:href="@{/panel}">← Volver</a></div></div></header>
     <div th:if="${param.creacionEnviada}" class="alert alert-success">Tu solicitud de creación fue enviada. La comunidad se creará después de su aprobación.</div>
     <div th:if="${solicitudes.isEmpty()}" class="v2-nota">Todavía no tienes solicitudes.</div>
     <section class="v2-panel" th:unless="${solicitudes.isEmpty()}"><div><p class="v2-ceja">Historial</p><h2 class="v2-h2">Solicitudes enviadas</h2></div>
