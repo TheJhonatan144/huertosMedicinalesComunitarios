@@ -41,3 +41,25 @@
         }
     });
 })();
+
+// Muestra el nombre del archivo elegido en los campos de archivo con estilo V2.
+document.addEventListener('change', function (evento) {
+    var campo = evento.target;
+    if (!campo.classList || !campo.classList.contains('v2-archivo-input')) return;
+    var etiqueta = document.querySelector('label.v2-archivo[for="' + campo.id + '"] [data-archivo-nombre]');
+    if (etiqueta) etiqueta.textContent = campo.files && campo.files.length ? campo.files[0].name : 'Elegir archivo';
+});
+
+// Panel técnico: muestra u oculta el formulario de reasignación de cada comunidad.
+document.addEventListener('click', function (evento) {
+    var abrir = evento.target.closest && evento.target.closest('.v2-asig-abrir');
+    var cancelar = evento.target.closest && evento.target.closest('.v2-asig-cancelar');
+    if (!abrir && !cancelar) return;
+    var fila = abrir ? document.getElementById(abrir.getAttribute('aria-controls')) : cancelar.closest('.v2-asig-form');
+    if (!fila) return;
+    var boton = abrir || document.querySelector('.v2-asig-abrir[aria-controls="' + fila.id + '"]');
+    var mostrar = fila.hidden;
+    fila.hidden = !mostrar;
+    if (boton) boton.setAttribute('aria-expanded', String(mostrar));
+    if (mostrar) { var campo = fila.querySelector('select'); if (campo) campo.focus(); } else if (boton) { boton.focus(); }
+});
