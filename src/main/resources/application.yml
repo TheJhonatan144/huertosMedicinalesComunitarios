@@ -77,6 +77,13 @@ app:
       - { nombre: Brote, desde: 10 }
       - { nombre: Planta joven, desde: 30 }
       - { nombre: Huerto floreciente, desde: 60 }
+  foro:
+    ia:
+      # La clave se entrega por variable de entorno (en Render, en el panel del servicio). Nunca en el repositorio.
+      clave: ${FORO_IA_CLAVE:}
+      # Nombre del modelo de Gemini (se copia de Google AI Studio, por ejemplo uno "Flash-Lite").
+      modelo: ${FORO_IA_MODELO:}
+      plazo-segundos: 20
   demo:
     habilitado: false
   admin-tecnico:

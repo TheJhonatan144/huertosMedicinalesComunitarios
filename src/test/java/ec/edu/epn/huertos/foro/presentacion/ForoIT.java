@@ -51,6 +51,7 @@ class ForoIT extends PruebaIntegracion {
         foro.publicarTema(participante, "Otro tema de siembra", CONSULTA);
         var encontrados = foro.buscar("  RIEGO comunidad  ", 0).elementos();
         assertThat(encontrados).extracting(t -> t.id()).containsExactly(reciente, antiguo);
+        assertThat(foro.buscar("MAÑANA CÓMO", 0).elementos()).extracting(t -> t.id()).containsExactly(antiguo);
         assertThat(foro.buscar("%", 0).elementos()).isEmpty();
         String html = mvc.perform(get("/foro").param("q", "riego"))
                 .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
@@ -129,6 +130,23 @@ class ForoIT extends PruebaIntegracion {
         String html = mvc.perform(get("/revision/foro").with(user(revisor))).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
         assertThat(html).contains("Revisar la respuesta", "Historial de decisiones", "Restaurado");
+    }
+
+    @Test
+    void elReporteInvalidoMuestraElErrorEnSuFormularioYConservaElMotivo() throws Exception {
+        long tema = foro.publicarTema(participante, "Un tema para reportar", CONSULTA);
+        foro.responder(participante, tema, "Respuesta que se quiere reportar");
+        long respuesta = foro.hilo(tema).respuestas().getFirst().id();
+        var revisor = cuenta("revisor_reporte_invalido", Rol.ADMIN_MINISTERIO_SALUD);
+        String motivo = "Motivo extenso ".repeat(40);
+        String html = mvc.perform(post("/foro/temas/" + tema + "/reportes")
+                        .with(user(participante)).with(csrf())
+                        .param("respuestaId", Long.toString(respuesta)).param("motivo", motivo))
+                .andExpect(status().is(422)).andReturn().getResponse().getContentAsString();
+        assertThat(html).contains("aria-describedby=\"motivo-" + respuesta + "-error\"",
+                        "El motivo debe tener entre 1 y 500 caracteres.", motivo)
+                .doesNotContain("motivo-tema-error");
+        assertThat(foro.bandeja(revisor, 0).elementos()).isEmpty();
     }
 
     @Test

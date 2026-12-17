@@ -1,5 +1,6 @@
 target/
 bin/
+tmp/huertos-antes-catalogo.dump
 .git/
 .env
 datos/
