@@ -59,6 +59,10 @@ Resultados y alcance: [calidad de pruebas](docs/calidad-pruebas.md) y [registro]
 
 El foro público está en `/foro`. Con una cuenta activa se puede publicar, responder y reportar. Los revisores del Ministerio gestionan los reportes en `/revision/foro`.
 
+Para activar Gemini en local, copia `.env.example` a `.env` si aún no existe y completa `FORO_IA_CLAVE` en ese archivo privado. El modelo predeterminado es `gemini-3.5-flash-lite`. Aplica los cambios con `docker compose up -d` y publica un tema nuevo para comprobar la respuesta automática.
+
+En Render, guarda `FORO_IA_CLAVE` en **Environment** del servicio web `allpana`. El Blueprint configura `FORO_IA_MODELO` con el mismo modelo. Consulta la [guía de configuración de la IA](docs/foro-ia-v2.md).
+
 ```powershell
 .\mvnw.cmd "-Dit.test=ForoIT,RecorridoPrincipalIT" verify
 ```

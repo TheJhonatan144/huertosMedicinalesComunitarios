@@ -36,7 +36,7 @@ services:
       ADMIN_TECNICO_NOMBRE: ${ADMIN_TECNICO_NOMBRE:-}
       ADMIN_TECNICO_CLAVE: ${ADMIN_TECNICO_CLAVE:-}
       FORO_IA_CLAVE: ${FORO_IA_CLAVE:-}
-      FORO_IA_MODELO: ${FORO_IA_MODELO:-}
+      FORO_IA_MODELO: ${FORO_IA_MODELO:-gemini-3.5-flash-lite}
       EVIDENCIAS_DIR: /datos/evidencias
     ports:
       - "${APP_PUERTO:-8081}:8080"

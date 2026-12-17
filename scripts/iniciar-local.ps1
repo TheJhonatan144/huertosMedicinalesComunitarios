@@ -23,5 +23,8 @@ $env:SERVER_PORT = $valores['APP_PUERTO'] ?? '8081'
 $env:ADMIN_TECNICO_USUARIO = $valores['ADMIN_TECNICO_USUARIO'] ?? ''
 $env:ADMIN_TECNICO_NOMBRE = $valores['ADMIN_TECNICO_NOMBRE'] ?? ''
 $env:ADMIN_TECNICO_CLAVE = $valores['ADMIN_TECNICO_CLAVE'] ?? ''
+$env:FORO_IA_CLAVE = $valores['FORO_IA_CLAVE'] ?? $env:FORO_IA_CLAVE
+$modeloForo = $valores['FORO_IA_MODELO'] ?? $env:FORO_IA_MODELO
+$env:FORO_IA_MODELO = if ([string]::IsNullOrWhiteSpace($modeloForo)) { 'gemini-3.5-flash-lite' } else { $modeloForo }
 
 .\mvnw.cmd spring-boot:run

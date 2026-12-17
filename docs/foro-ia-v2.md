@@ -15,7 +15,7 @@
 | Variable | Uso |
 | --- | --- |
 | `FORO_IA_CLAVE` | Clave del proveedor. En Render se define en el panel del servicio (`render.yaml` la declara con `sync: false`). Nunca se sube al repositorio. |
-| `FORO_IA_MODELO` | Nombre del modelo de Gemini (se copia de AI Studio). |
+| `FORO_IA_MODELO` | Modelo de Gemini. Docker Compose, el arranque local de PowerShell y el Blueprint de Render usan `gemini-3.5-flash-lite` por defecto. |
 | `app.foro.ia.plazo-segundos` | Plazo máximo de espera (20). |
 
 ## Proveedor: Gemini (Google AI Studio)
@@ -23,9 +23,9 @@
 `GeneradorGemini` se activa solo si existe `FORO_IA_CLAVE`. Sin clave el foro funciona y muestra «respuesta no disponible».
 
 1. En Google AI Studio (aistudio.google.com) crear una clave de API (plan gratuito).
-2. Elegir un modelo pequeño de la lista (por ejemplo uno «Flash-Lite») y copiar su nombre exacto. Los nombres cambian con el tiempo, por eso no está fijo en el código.
-3. Definir `FORO_IA_CLAVE` y `FORO_IA_MODELO`: en local, en el archivo `.env` que usa Docker Compose; en Render, en el panel del servicio.
-4. Ejecutar las 15 preguntas de [pruebas-ia-foro-v2.md](pruebas-ia-foro-v2.md) y registrar cómo responde.
+2. En local, guardar `FORO_IA_CLAVE` en `.env` y aplicar el cambio con `docker compose up -d`. Para elegir otro modelo, cambiar `FORO_IA_MODELO` en ese mismo archivo.
+3. En un servicio existente de Render, agregar la clave desde **Environment** del servicio web y desplegar. El Blueprint configura el modelo y solo solicita la clave durante la creación inicial.
+4. Publicar un tema nuevo para verificar la respuesta automática y ejecutar las 15 preguntas de [pruebas-ia-foro-v2.md](pruebas-ia-foro-v2.md) para registrar cómo responde.
 
 Notas:
 
