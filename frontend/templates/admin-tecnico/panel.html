@@ -19,13 +19,20 @@
     </section>
     <section class="v2-panel"><div><p class="v2-ceja">Asignación</p><h2 class="v2-h2">Comunidades y responsables asignados</h2></div>
     <p class="small text-muted">Solo este perfil puede hacer cambios manuales; cada cambio requiere motivo y queda auditado.</p>
-    <div class="table-responsive"><table class="table align-middle v2-tabla-suelta"><thead><tr><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th>Estado</th><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Ubicación', 'ubicacion')}">Ubicación</span></th><th>Responsable MSP</th><th>Reasignación excepcional</th></tr></thead>
-        <tbody><tr th:each="c : ${comunidades}"><td th:text="${c.comunidad()}"></td><td th:text="${c.estado()}"></td><td th:text="${c.canton()} + ', ' + ${c.provincia()}"></td><td th:text="${c.revisor() == null} ? 'Sin asignar' : ${c.revisor()}"></td>
-            <td><form th:action="@{/admin-tecnico/comunidades/{id}/reasignar(id=${c.comunidadId()})}" method="post" class="d-flex flex-wrap gap-2 align-items-center">
-                <select class="form-select form-select-sm w-auto" name="revisorId" required><option value="">Selecciona MSP activo</option><option th:each="r : ${revisoresActivos}" th:value="${r.id}" th:text="${r.nombreCompleto}"></option></select>
-                <input class="form-control form-control-sm w-auto" name="motivo" maxlength="2000" placeholder="Motivo obligatorio" required>
-                <button class="btn btn-sm btn-outline-success">Reasignar</button>
-            </form></td></tr></tbody>
+    <div class="table-responsive"><table class="table align-middle v2-tabla-suelta v2-tabla-asignacion"><thead><tr><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Comunidad', 'comunidad')}">Comunidad</span></th><th>Estado</th><th><span th:replace="~{fragmentos/vocabulario-shuar :: etiqueta('Ubicación', 'ubicacion')}">Ubicación</span></th><th>Responsable MSP</th><th class="text-end">Reasignación</th></tr></thead>
+        <tbody><th:block th:each="c : ${comunidades}"><tr class="v2-asig-fila">
+            <td class="v2-asig-nombre" th:text="${c.comunidad()}">Comunidad</td>
+            <td><span class="v2-asig-estado" th:classappend="${c.estado() == 'Activa'} ? 'es-activa' : 'es-archivada'"><span th:replace="~{fragmentos/cabecera :: icono(${c.estado() == 'Activa'} ? 'i-aprobado' : 'i-bodega')}"></span> <span th:text="${c.estado()}">Activa</span></span></td>
+            <td class="v2-asig-lugar" th:text="${#strings.capitalizeWords(#strings.toLowerCase(c.canton()))} + ', ' + ${#strings.capitalizeWords(#strings.toLowerCase(c.provincia()))}">Otavalo, Imbabura</td>
+            <td class="v2-asig-revisor"><span th:replace="~{fragmentos/cabecera :: icono('i-usuario')}"></span> <span th:text="${c.revisor() == null} ? 'Sin asignar' : ${c.revisor()}">Revisor</span></td>
+            <td class="text-end"><button type="button" class="btn btn-outline-success v2-asig-abrir" th:attr="aria-controls=${'reasignar-' + c.comunidadId()}" aria-expanded="false"><span th:replace="~{fragmentos/cabecera :: icono('i-editar')}"></span> Reasignar</button></td>
+        </tr><tr class="v2-asig-form" th:id="${'reasignar-' + c.comunidadId()}" hidden><td colspan="5">
+            <form th:action="@{/admin-tecnico/comunidades/{id}/reasignar(id=${c.comunidadId()})}" method="post" class="v2-asig-formulario">
+                <div><label class="form-label" th:for="${'revisor-' + c.comunidadId()}">Nuevo responsable MSP</label><select class="form-select" th:id="${'revisor-' + c.comunidadId()}" name="revisorId" required><option value="">Selecciona MSP activo</option><option th:each="r : ${revisoresActivos}" th:unless="${r.id == c.revisorId()}" th:value="${r.id}" th:text="${r.nombreCompleto}"></option></select></div>
+                <div class="v2-asig-motivo"><label class="form-label" th:for="${'motivo-' + c.comunidadId()}">Motivo (queda auditado)</label><input class="form-control" th:id="${'motivo-' + c.comunidadId()}" name="motivo" maxlength="2000" placeholder="Motivo obligatorio" required></div>
+                <div class="v2-asig-botones"><button class="btn btn-huerto"><span th:replace="~{fragmentos/cabecera :: icono('i-aprobado')}"></span> Confirmar</button><button type="button" class="btn btn-link v2-asig-cancelar">Cancelar</button></div>
+            </form>
+        </td></tr></th:block></tbody>
     </table></div>
     </section>
 </section></body></html>
