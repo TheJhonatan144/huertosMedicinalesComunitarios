@@ -13,3 +13,6 @@ target/
 .factorypath
 .claude
 HELP.md
+
+# Archivos temporales de trabajo
+tmp/claude/
