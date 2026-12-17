@@ -16,15 +16,16 @@
         </div>
     </article>
     <p class="alert alert-success" th:if="${confirmacion != null}" role="status" th:text="${confirmacion}"></p>
+    <p class="alert alert-warning" th:if="${avisoIa != null}" role="status" th:text="${avisoIa}"></p>
     <h2 id="respuestas" class="h4">Respuestas</h2>
     <p class="text-muted" th:if="${hilo.respuestas().isEmpty()}">Este tema aún no tiene respuestas.</p>
-    <article class="card mb-3" th:each="r : ${hilo.respuestas()}">
+    <article class="card mb-3" th:each="r : ${hilo.respuestas()}" th:classappend="${r.generadaIa()} ? 'border-info'">
         <div class="card-body">
             <p class="small text-muted">
                 <strong th:text="${r.generadaIa() ? 'Respuesta generada por IA' : r.autor()}">Autor</strong> ·
                 <time th:datetime="${r.creadoEn()}" th:text="${r.fecha()}">Fecha</time>
             </p>
-            <p th:if="${r.generadaIa()}" class="small">Si la consulta es médica, acude al personal de salud.</p>
+            <p th:if="${r.generadaIa()}" class="small">Esta respuesta la generó un sistema automático y puede equivocarse. No sustituye al personal de salud: si la consulta es médica, acude a un profesional.</p>
             <p class="text-break" style="white-space: pre-wrap" th:text="${r.texto()}">Respuesta</p>
             <th:block th:replace="~{foro/hilo :: formularioReporte(${hilo.tema().id()}, ${r.id()})}"></th:block>
         </div>
