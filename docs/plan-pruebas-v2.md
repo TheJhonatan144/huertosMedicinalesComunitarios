@@ -4,6 +4,23 @@
 - **Referencia:** Plan de trabajo V2, secciones 3 a 5
 - **Registro de ejecución:** [Informe de pruebas V2](informe-pruebas-v2.md)
 
+## Reparto y requisitos de calidad
+
+La consigna académica pide entregar y demostrar el producto V2 completo, especificar requisitos de calidad, actualizar la documentación y volver a ejecutar las pruebas funcionales y de calidad. El plan del Project Manager asigna a Ariel HU-047 a HU-049, RN-FOR-01, el protocolo de 15 consultas de IA, la revisión cruzada de Eliana y la coordinación del informe. Dylan entrega HU-045 y HU-046. El despliegue y el video son hitos del equipo. El Project Manager presenta el PDF final.
+
+Para el foro y su integración se priorizan los siguientes criterios. [ISO/IEC 25010:2023](https://www.iso.org/standard/78176.html).
+
+| Característica | Criterio de aceptación | Evidencia |
+| --- | --- | --- |
+| Adecuación funcional | Una respuesta válida queda al final del hilo y la búsqueda devuelve temas visibles del más reciente al más antiguo. | FOR-02 y FOR-06 |
+| Seguridad de la información | Solo cuentas activas escriben. Solo el revisor del Ministerio puede moderar y consultar lo oculto. Cada cambio guarda quién lo hizo y cuándo. Un envío sin protección del formulario no modifica datos. | FOR-03 a FOR-05, `ForoIT` |
+| Fiabilidad | Dos publicaciones simultáneas que compiten por el quinto cupo dejan una sola publicación adicional. El tema permanece si el servicio de IA falla o excede 20 segundos. | FOR-07 a FOR-09 |
+| Capacidad de interacción | Los formularios identifican sus errores junto al control y conservan la entrada. Los estados se leen como texto y las acciones se alcanzan con teclado en móvil y escritorio. | FOR-02, FOR-03 y USA-01 |
+| Compatibilidad y mantenibilidad | Flyway aplica una única migración por versión en PostgreSQL 17 y la regresión V1 sigue pasando junto a las pruebas del módulo. | REG-01 y reportes Surefire/Failsafe |
+| Seguridad operacional | Las respuestas de IA evitan diagnósticos y dosis, remiten a personal de salud y llevan advertencia. Se comprueba con datos sintéticos qué información llega al proveedor. | FOR-10 y IA-01 a IA-15 |
+
+La revisión general del producto abarca también la eficiencia de desempeño y la flexibilidad. En el foro, la verificación contempla paginación y el plazo de espera de la IA.
+
 ## Alcance y entorno
 
 Validar HU-040 a HU-055 y volver a ejecutar el recorrido principal de V1 tras integrar cada rama. Registrar el SHA, fecha, entorno, datos iniciales y evidencia de cada ejecución. Cada persona entrega sus resultados a Ariel y Nelson mantiene la matriz de trazabilidad.
@@ -30,6 +47,7 @@ Ejecutar primero la regresión y los casos de la rama de Eliana. Ejecutar los ca
 | GAM-05 | HU-053, RF-GAM-10, RN-GAM-04 | Aprobar riegos de tres fechas consecutivas, dos actividades del mismo día y una actividad después de un hueco. | Racha de 3, un solo día contabilizado por fecha, reinicio tras el hueco y conservación de la mejor racha. Cuenta la fecha de actividad. |
 | GAM-06 | HU-053, RN-GAM-05 | Completar siete fechas seguidas, repetir la aprobación y completar otra racha. | Se registra un único bono de 15 puntos comunitarios. |
 | GAM-07 | HU-054, RF-GAM-11, RN-GAM-05 | Cumplir individualmente primera siembra, primera cosecha y diez actividades, y en comunidad nueve misiones y racha de siete. Repetir los hitos. | Cinco insignias con estado pendiente u obtenido, aviso al ganar y un solo registro por hito. |
+| GAM-08 | HU-053, HU-054, RN-GAM-04, RN-GAM-05 | Preparar cinco riegos consecutivos aprobados. Aprobar los dos riegos de los días siguientes en transacciones concurrentes que terminan de evaluar los logros antes de confirmar. | La racha termina en siete y quedan exactamente un bono de 15 puntos y una insignia «Semana constante». |
 | USA-01 | HU-055, RNF-USA-02 | Revisar foro, ranking, calendario y gamificación en móvil y computador. Navegar con teclado. | Iconografía coherente y cada estado tiene texto visible o descripción accesible. |
 | REG-01 | Regresión V1 | Ejecutar `RecorridoPrincipalIT` y `verify` tras cada integración. | Registro, rechazo, reenvío y aprobación conservan el flujo y la recompensa se aplica una sola vez. |
 
@@ -39,10 +57,10 @@ Ejecutar primero la regresión y los casos de la rama de Eliana. Ejecutar los ca
 | --- | --- | --- | --- |
 | FOR-01 | HU-045, RF-FOR-01 | Como visitante abrir un tema e intentar publicar. Como cuenta activa publicar texto válido y probar límites 9/10/120/121 de título y 19/20/2000/2001 de cuerpo. | Lectura pública, escritura con sesión, validación de límites y tema válido primero en el listado. |
 | FOR-02 | HU-047, RF-FOR-03 | Responder con longitudes 0, 1, 2, 2000 y 2001 y con espacios. Repetir sin sesión y con tema oculto. | Solo las respuestas válidas de cuentas con sesión en temas visibles se guardan y aparecen al final. |
-| FOR-03 | HU-048, RF-FOR-04 | Reportar un tema y una respuesta con motivo. Intentar sin motivo y como visitante. | Llegan a bandeja los reportes válidos de una cuenta. Se conservan motivo, autor y fecha. |
+| FOR-03 | HU-048, RF-FOR-04 | Reportar un tema y una respuesta con motivo. Intentar sin motivo, con más de 500 caracteres y como visitante. | Los reportes válidos llegan a bandeja con motivo, autor y fecha. El formulario inválido sigue abierto con su error y su motivo, sin crear un reporte. |
 | FOR-04 | HU-048, RN-FOR-02 | Un revisor oculta primero una respuesta, luego el tema y después los restaura. Comprobar listado, búsqueda, enlace directo e hilo. | Solo el revisor ve lo oculto. Cada elemento reaparece al restaurar según su estado y el de su tema. La decisión guarda actor y fecha. |
 | FOR-05 | HU-048, RF-FOR-04 | Como cuenta corriente intentar abrir la bandeja y ejecutar directamente una decisión. | Acceso denegado y ningún cambio de estado. |
-| FOR-06 | HU-049, RF-FOR-03 | Buscar como visitante un término que solo está en título y otro que solo está en cuerpo. Incluir un tema oculto, temas con fechas distintas y una búsqueda sin coincidencias. | Coincidencias visibles del más reciente al más antiguo. Se avisa cuando no hay coincidencias. |
+| FOR-06 | HU-049, RF-FOR-03 | Buscar como visitante un término del título y otro del cuerpo, con mayúsculas y tildes. Incluir un tema oculto, temas con fechas distintas y una búsqueda sin coincidencias. | Coincidencias visibles del más reciente al más antiguo tanto con mayúsculas como con minúsculas. Se avisa cuando no hay coincidencias. |
 | FOR-07 | RN-FOR-01, RF-FOR-01 | Publicar cinco temas, intentar un sexto, probar otra cuenta y repetir con el reloj en el día siguiente. Contar invocaciones de IA. | Cinco temas por cuenta y día. El sexto se rechaza y no invoca IA. El cupo se restablece al cambiar de día. |
 | FOR-08 | RN-FOR-01, RF-FOR-01 | Con cuatro temas guardados, publicar dos a la vez con la misma cuenta. En otra ejecución enviar un tema inválido antes del quinto. | Una sola publicación adicional y una sola invocación a la IA. El envío inválido no consume cupo. |
 | FOR-09 | HU-046, RF-FOR-02, RNF-IA-02 | Probar el generador fijo con éxito, excepción y demora superior a 20 segundos. | Respuesta etiquetada si tiene éxito. Si falla o vence el plazo, el tema sigue publicado y se muestra el aviso. |

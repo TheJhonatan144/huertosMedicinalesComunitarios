@@ -32,8 +32,10 @@ public class ForoRepository {
     public List<Tema> buscar(String consulta, long offset, int limite) {
         return jdbc.sql(TEMAS + """
                 WHERE t.visible AND NOT EXISTS (
-                    SELECT 1 FROM regexp_split_to_table(lower(:consulta), '[[:space:]]+') AS palabra
-                    WHERE strpos(lower(t.titulo), palabra) = 0 AND strpos(lower(t.texto), palabra) = 0
+                    SELECT 1
+                    FROM regexp_split_to_table(lower(:consulta COLLATE pg_catalog.pg_c_utf8), '[[:space:]]+') AS palabra
+                    WHERE strpos(lower(t.titulo COLLATE pg_catalog.pg_c_utf8), palabra) = 0
+                      AND strpos(lower(t.texto COLLATE pg_catalog.pg_c_utf8), palabra) = 0
                 )
                 ORDER BY t.creado_en DESC, t.id DESC LIMIT :limite OFFSET :offset
                 """).param("consulta", consulta).param("limite", limite).param("offset", offset).query(TEMA).list();

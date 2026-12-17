@@ -2,6 +2,7 @@ package ec.edu.epn.huertos.foro.presentacion;
 
 import ec.edu.epn.huertos.autenticacion.aplicacion.UsuarioAutenticado;
 import ec.edu.epn.huertos.compartido.dominio.ReglaNegocioException;
+import ec.edu.epn.huertos.foro.aplicacion.ForoIaServicio;
 import ec.edu.epn.huertos.foro.aplicacion.ForoServicio;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
@@ -17,9 +18,11 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 @Controller
 public class ForoController {
     private final ForoServicio foro;
+    private final ForoIaServicio foroIa;
 
-    public ForoController(ForoServicio foro) {
+    public ForoController(ForoServicio foro, ForoIaServicio foroIa) {
         this.foro = foro;
+        this.foroIa = foroIa;
     }
 
     @GetMapping("/foro")
@@ -38,9 +41,15 @@ public class ForoController {
     @PostMapping("/foro/temas")
     String publicar(@AuthenticationPrincipal UsuarioAutenticado usuario,
                     @RequestParam(defaultValue = "") String titulo, @RequestParam(defaultValue = "") String texto,
-                    Model modelo, HttpServletResponse respuesta) {
+                    Model modelo, HttpServletResponse respuesta, RedirectAttributes destino) {
         try {
-            return "redirect:/foro/temas/" + foro.publicarTema(usuario, titulo, texto);
+            long temaId = foro.publicarTema(usuario, titulo, texto);
+            // El tema ya está guardado: si la IA falla, el tema sigue publicado.
+            if (!foroIa.responderAutomaticamente(temaId)) {
+                destino.addFlashAttribute("avisoIa",
+                        "La respuesta automática no está disponible por ahora. La comunidad podrá responder tu tema.");
+            }
+            return "redirect:/foro/temas/" + temaId;
         } catch (ReglaNegocioException e) {
             respuesta.setStatus(HttpStatus.UNPROCESSABLE_CONTENT.value());
             modelo.addAttribute("error", e.getMessage());
@@ -73,8 +82,16 @@ public class ForoController {
     @PostMapping("/foro/temas/{temaId}/reportes")
     String reportar(@AuthenticationPrincipal UsuarioAutenticado usuario, @PathVariable long temaId,
                     @RequestParam(required = false) Long respuestaId, @RequestParam(defaultValue = "") String motivo,
-                    RedirectAttributes destino) {
-        foro.reportar(usuario, temaId, respuestaId, motivo);
+                    Model modelo, HttpServletResponse respuesta, RedirectAttributes destino) {
+        try {
+            foro.reportar(usuario, temaId, respuestaId, motivo);
+        } catch (ReglaNegocioException e) {
+            respuesta.setStatus(HttpStatus.UNPROCESSABLE_CONTENT.value());
+            modelo.addAttribute("errorReporte", e.getMessage());
+            modelo.addAttribute("respuestaReportada", respuestaId);
+            modelo.addAttribute("motivoReporte", motivo);
+            return hilo(temaId, modelo);
+        }
         destino.addFlashAttribute("confirmacion", "Se envió el reporte al personal revisor.");
         return "redirect:/foro/temas/" + temaId;
     }

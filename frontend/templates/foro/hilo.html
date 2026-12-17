@@ -16,15 +16,16 @@
         </div>
     </article>
     <p class="alert alert-success" th:if="${confirmacion != null}" role="status" th:text="${confirmacion}"></p>
+    <p class="alert alert-warning" th:if="${avisoIa != null}" role="status" th:text="${avisoIa}"></p>
     <h2 id="respuestas" class="h4">Respuestas</h2>
     <p class="text-muted" th:if="${hilo.respuestas().isEmpty()}">Este tema aún no tiene respuestas.</p>
-    <article class="card mb-3" th:each="r : ${hilo.respuestas()}">
+    <article class="card mb-3" th:each="r : ${hilo.respuestas()}" th:classappend="${r.generadaIa()} ? 'border-info'">
         <div class="card-body">
             <p class="small text-muted">
                 <strong th:text="${r.generadaIa() ? 'Respuesta generada por IA' : r.autor()}">Autor</strong> ·
                 <time th:datetime="${r.creadoEn()}" th:text="${r.fecha()}">Fecha</time>
             </p>
-            <p th:if="${r.generadaIa()}" class="small">Si la consulta es médica, acude al personal de salud.</p>
+            <p th:if="${r.generadaIa()}" class="small">Esta respuesta la generó un sistema automático y puede equivocarse. No sustituye al personal de salud: si la consulta es médica, acude a un profesional.</p>
             <p class="text-break" style="white-space: pre-wrap" th:text="${r.texto()}">Respuesta</p>
             <th:block th:replace="~{foro/hilo :: formularioReporte(${hilo.tema().id()}, ${r.id()})}"></th:block>
         </div>
@@ -33,7 +34,8 @@
         <p class="text-danger" id="error-respuesta" role="alert" th:if="${errorRespuesta != null}" th:text="${errorRespuesta}"></p>
         <label class="form-label" for="respuesta">Tu respuesta</label>
         <textarea id="respuesta" name="texto" class="form-control mb-2" minlength="2" maxlength="2000" rows="4"
-                  th:attr="aria-describedby=${errorRespuesta != null ? 'error-respuesta' : null}"
+                  th:attr="aria-describedby=${errorRespuesta != null ? 'error-respuesta' : null},
+                           aria-invalid=${errorRespuesta != null ? 'true' : null}"
                   required th:text="${textoRespuesta}"></textarea>
         <button class="btn btn-huerto" type="submit">Responder</button>
     </form>
@@ -41,12 +43,20 @@
 </section>
 
 <th:block th:fragment="formularioReporte(temaId, respuestaId)">
-    <details th:if="${usuarioActual != null}" th:with="campo=${respuestaId == null ? 'motivo-tema' : 'motivo-' + respuestaId}">
+    <details th:if="${usuarioActual != null}"
+             th:with="campo=${respuestaId == null ? 'motivo-tema' : 'motivo-' + respuestaId},
+                      tieneError=${errorReporte != null and respuestaId == respuestaReportada}"
+             th:open="${tieneError}">
         <summary th:text="${respuestaId == null ? 'Reportar tema' : 'Reportar respuesta'}">Reportar</summary>
         <form class="mt-2" method="post" th:action="@{/foro/temas/{id}/reportes(id=${temaId})}">
             <input th:if="${respuestaId != null}" type="hidden" name="respuestaId" th:value="${respuestaId}">
             <label class="form-label" th:for="${campo}">Motivo del reporte</label>
-            <textarea class="form-control mb-2" th:id="${campo}" name="motivo" rows="2" maxlength="500" required></textarea>
+            <p class="text-danger" th:if="${tieneError}" th:id="${campo + '-error'}" role="alert"
+               th:text="${errorReporte}"></p>
+            <textarea class="form-control mb-2" th:id="${campo}" name="motivo" rows="2" maxlength="500" required
+                      th:attr="aria-describedby=${tieneError ? campo + '-error' : null},
+                               aria-invalid=${tieneError ? 'true' : null}"
+                      th:text="${tieneError ? motivoReporte : ''}"></textarea>
             <button class="btn btn-outline-secondary btn-sm" type="submit">Enviar reporte</button>
         </form>
     </details>
