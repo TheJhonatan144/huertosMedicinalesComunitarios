@@ -28,6 +28,12 @@ public enum FaseLunar {
         return nombre;
     }
 
+    /** Nombre abreviado para las celdas del calendario. */
+    public String nombreCorto() {
+        return nombre.replace("Luna ll", "Ll").replace("Luna n", "N")
+                .replace("creciente", "crec.").replace("menguante", "meng.");
+    }
+
     public PeriodoLunar periodo() {
         return periodo;
     }

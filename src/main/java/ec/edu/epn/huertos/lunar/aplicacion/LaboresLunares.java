@@ -41,10 +41,13 @@ public final class LaboresLunares {
     }
 
     private final String aviso;
+    private final List<String> fuentes;
     private final Map<PeriodoLunar, Labores> porPeriodo;
 
-    private LaboresLunares(String aviso, Map<PeriodoLunar, Labores> porPeriodo) {
+    private LaboresLunares(
+            String aviso, List<String> fuentes, Map<PeriodoLunar, Labores> porPeriodo) {
         this.aviso = aviso;
+        this.fuentes = fuentes;
         this.porPeriodo = porPeriodo;
     }
 
@@ -73,7 +76,10 @@ public final class LaboresLunares {
             boolean acordado = "ACORDADO".equals(texto(datos.get("estado")));
             resultado.put(periodo, new Labores(periodo, List.copyOf(labores), acordado));
         }
-        return new LaboresLunares(texto(raiz.get("aviso")), resultado);
+        List<String> citadas = resultado.values().stream().flatMap(l -> l.fuentes().stream()).toList();
+        List<String> ordenadas =
+                fuentes.values().stream().map(LaboresLunares::texto).filter(citadas::contains).toList();
+        return new LaboresLunares(texto(raiz.get("aviso")), ordenadas, resultado);
     }
 
     /** Labor válida o null si le falta el texto o su fuente no está en la lista de fuentes. */
@@ -100,6 +106,16 @@ public final class LaboresLunares {
 
     public String aviso() {
         return aviso;
+    }
+
+    /** Fuentes citadas por alguna labor, en el orden del archivo; su posición es el número de la cita. */
+    public List<String> fuentes() {
+        return fuentes;
+    }
+
+    /** Si todos los periodos tienen su texto acordado. */
+    public boolean acordadas() {
+        return porPeriodo.values().stream().allMatch(Labores::acordado);
     }
 
     public Labores de(PeriodoLunar periodo) {
