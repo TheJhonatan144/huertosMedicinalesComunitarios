@@ -1,12 +1,12 @@
-# Integración de las historias de Ariel en el foro
+# Integración del foro de Allpana V2
 
-**Alcance:** HU-047, HU-048, HU-049 y RN-FOR-01. La rama de Ariel trae un foro funcional con una publicación mínima de temas. Las tablas y rutas sirven como propuesta de integración para Dylan.
+El foro integrado reúne HU-045 a HU-049 y RN-FOR-01. Las historias de Ariel resuelven respuestas, moderación, búsqueda y cupo. La integración de Dylan conecta la respuesta de IA al tema ya guardado. [Arquitectura](arquitectura.md#publicación-y-respuesta-automática-del-foro) · [Reprueba local](informe-pruebas-v2.md).
 
 ## Probar en la aplicación
 
 - Abrir `/foro` para buscar temas públicos. Una cuenta con sesión puede publicar, responder y reportar temas o respuestas.
 - Abrir `/revision/foro` con el rol `ADMIN_MINISTERIO_SALUD` para consultar reportes, ocultar, restaurar y revisar el historial.
-- `mvnw.cmd -Dit.test=ForoIT,RecorridoPrincipalIT verify` ejecuta los casos del foro y el recorrido V1, además de la suite rápida. Requiere Docker para Testcontainers o un [PostgreSQL de prueba desechable](../src/test/README.md#integración-aislada). Las mismas opciones funcionan con `./mvnw` fuera de Windows.
+- `.\mvnw.cmd "-Dit.test=ForoIT,ForoIaIT,RecorridoPrincipalIT" verify` ejecuta los casos del foro y el recorrido V1, además de la suite rápida. Requiere Docker para Testcontainers o un [PostgreSQL de prueba desechable](../src/test/README.md#integración-aislada). Las mismas opciones funcionan con `./mvnw` fuera de Windows.
 
 ## Datos y permisos compartidos
 
@@ -25,14 +25,14 @@
 - **HU-049.** La búsqueda exige que aparezcan todas las palabras. Admite coincidencias parciales en el título o el cuerpo, ignora mayúsculas y conserva las tildes. Los resultados son visibles, paginados y ordenados por fecha descendente e ID.
 - **RN-FOR-01.** `ForoServicio.publicarTema` valida el título y la consulta, bloquea la cuenta en la transacción para serializar publicaciones y permite cinco temas por día, incluidos los ocultos. El día usa `Fechas.ZONA` (`America/Guayaquil`). El método devuelve el ID después del guardado si se llama desde el controlador sin una transacción exterior.
 
-## Puntos de integración con Dylan
+## Contrato del generador integrado
 
 1. Revisar la [migración del foro](../src/main/resources/db/migration/V2026121501__foro_ariel.sql) y reutilizar sus tablas, claves y visibilidad. Si se necesita modificar el esquema después de aplicarla, añadir una migración posterior.
-2. Conservar `ForoServicio.publicarTema` como entrada de escritura. Invocar el generador después de que confirme el guardado. Si el método se llama dentro de otra transacción, diferir el llamado hasta que esa transacción confirme. Un rechazo por cupo o validación no debe iniciar una consulta a la IA.
-3. Persistir la respuesta automática con `generada_ia = true` y `autor_id = NULL`. El hilo ya distingue esas filas y coloca la respuesta automática antes de las humanas. Queda por conectar el generador, gestionar el plazo de 20 segundos y mostrar el aviso si falla.
-4. Antes de habilitar el proveedor, verificar con datos sintéticos que los datos del perfil y los datos personales escritos en la consulta no salen de la aplicación, como exige RNF-IA-01.
+2. `ForoController` invoca a `ForoServicio.publicarTema` para confirmar el guardado y luego llama al generador. Un rechazo por cupo o validación devuelve el formulario y mantiene el proveedor fuera de la operación. En título o consulta inválidos, el aviso se vincula a su campo.
+3. `ForoIaServicio` guarda la respuesta automática con `generada_ia = true` y `autor_id = NULL`. Usa el plazo configurado, de 20 s por defecto. Ante fallo o ausencia de proveedor, se conserva el hilo y se muestra el aviso de indisponibilidad. [Configuración del generador](foro-ia-v2.md).
+4. El generador recibe solo el título y texto filtrados. El ensayo con un proveedor simulado verifica exclusión del perfil y la limpieza de patrones reconocidos. La validación de RNF-IA-01 con Gemini real queda pendiente.
 
-Para comprobar el módulo integrado, ejecutar FOR-01 a FOR-10 del [plan de pruebas](plan-pruebas-v2.md), comparar el comportamiento de los accesos directos con el listado y la búsqueda y ejecutar la carrera de dos publicaciones cuando queda un solo cupo. Cuando estén listos el proveedor, su advertencia y la identificación visual de respuestas generadas, ejecutar las [15 preguntas](pruebas-ia-foro-v2.md).
+Para comprobar el módulo integrado, ejecutar los casos FOR del [plan de pruebas](plan-pruebas-v2.md). El corte local registró resultados de `ForoIT`, `ForoIaIT`, búsqueda, moderación y formularios en Chrome. Quedan las [15 preguntas](pruebas-ia-foro-v2.md) en un entorno de evaluación con proveedor activo.
 
 ## Orden de migración para V2
 

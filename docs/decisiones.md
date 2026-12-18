@@ -8,6 +8,20 @@ Cada fila indica su **tipo**:
 - **Supuesto de demostración** — valor provisional para poder mostrar el funcionamiento.
 - **Implementada y verificada** — se indica la evidencia en [pruebas](pruebas.md).
 
+## Inventario tecnológico V2
+
+Las versiones fijadas se leen del proyecto. Las versiones del entorno de QA corresponden a la reprueba del 17 de diciembre de 2026. [Informe de ejecución V2](informe-pruebas-v2.md).
+
+| Área | Herramienta o tecnología | Uso en V2 y referencia |
+| --- | --- | --- |
+| Compilación y aplicación | Java 21, Spring Boot 4.1.2 y Maven 3.9.11 mediante Wrapper | JAR único con Spring MVC y Spring Security. [POM](../pom.xml) · [Maven Wrapper](../.mvn/wrapper/maven-wrapper.properties). |
+| Datos | PostgreSQL 17, Spring Data JPA/Hibernate y Flyway | Migraciones, restricciones y transacciones. PostgreSQL 17.11 en la reprueba local. [Arquitectura de persistencia](arquitectura.md#persistencia-y-transacciones). |
+| Interfaz | Thymeleaf, Bootstrap, JavaScript y Leaflet | Vistas servidas por el JAR. Leaflet consume datos de mapas de OpenStreetMap. [Estructura del frontend](../frontend/README.md). |
+| Servicios externos | Gemini mediante `GeneradorGemini` | Respuestas automáticas del foro detrás de `GeneradorRespuesta`. La reprueba usó un generador simulado y Chrome sin proveedor configurado. [Configuración del foro](foro-ia-v2.md). |
+| Entorno y empaquetado | Docker, Docker Compose, Render y FFprobe | Contenedor de aplicación, base y evidencias. FFprobe valida duración de videos. [Dockerfile](../Dockerfile) · [Compose](../compose.yaml) · [Render](../render.yaml). |
+| QA automatizado | JUnit Jupiter, MockMvc, Maven Surefire y Failsafe, PostgreSQL y Testcontainers | Pruebas rápidas y de integración. La reprueba usó PostgreSQL externo y desechable. [Guía de pruebas](../src/test/README.md). |
+| QA de navegador | Playwright con Chrome `159.0.8154.59` en la reprueba | Dieciocho escenarios con sesión y sin sesión. Casos `WEB-*` en el [ZIP de evidencias](informes/Evidencias_QA_Allpana_V2.zip). |
+
 ## Reglas de negocio
 
 | ID | Decisión | Tipo | Estado de implementación |
@@ -38,12 +52,12 @@ Cada fila indica su **tipo**:
 
 | ID | Decisión | Motivo |
 |---|---|---|
-| T-01 | Spring Boot **4.1.2** (último estable consultado el 2026-10-23 en `api.github.com/repos/spring-projects/spring-boot/releases`; 4.2.0-RC1 es *pre-release*) | Versión estable vigente con el mayor soporte restante |
-| T-02 | Versiones gestionadas por el BOM de Boot 4.1.2 (leído de Maven Central): Hibernate 7.4.13.Final, Flyway 12.4.0, PostgreSQL JDBC 42.7.14, Spring Security 7.1.2, Testcontainers 2.0.5, Thymeleaf 3.1.5.RELEASE | Compatibilidad garantizada por el BOM |
+| T-01 | Spring Boot **4.1.2** | Versión fijada en el POM de V2. |
+| T-02 | Versiones del JAR probado: Hibernate 7.4.13.Final, Flyway 12.4.0, PostgreSQL JDBC 42.7.14, Spring Security 7.1.2 y Thymeleaf 3.1.5.RELEASE. El POM usa también Testcontainers para integración. | Las dependencias se gestionan con el BOM de Spring Boot y se verifican junto con la suite del proyecto. |
 | T-03 | Compilación con `--release 21` usando JDK 21.0.9 (Temurin). El equipo también tiene JDK 25; se evitó para no depender de él | El encargo exige Java 21 |
 | T-04 | PostgreSQL **17-alpine**, Bootstrap **5.3.3** y Leaflet **1.9.4** (local, en `static/vendor`), Maven Wrapper 3.9.11 | Versiones estables conocidas; **no se verificó** en fuentes oficiales si existen versiones más recientes → revisar |
 | T-05 | Triggers PL/pgSQL como última defensa de reglas críticas (cupo, inmutabilidad, revisor, recompensas) | Las restricciones declarativas no alcanzan para reglas entre tablas; la concurrencia debe resolverse en la BD |
-| T-06 | Bloqueo pesimista (`FOR UPDATE`) del envío al decidir | Serializa decisiones; el perdedor falla limpio sin efectos |
+| T-06 | Bloqueo pesimista del envío al decidir. Las aprobaciones toman antes el bloqueo de la comunidad | Serializa la decisión sobre un envío y permite que el cálculo de la racha observe aprobaciones confirmadas de la misma comunidad. [Flujo de aprobación](arquitectura.md#aprobación-de-evidencias-y-racha-de-riego). |
 | T-07 | Totales derivados de movimientos (sin contadores) | Imposible desincronizar puntos |
 | T-08 | Entidades con identificadores en vez de asociaciones JPA | Evita cargas perezosas; consultas explícitas |
 | T-09 | Fotografías JPEG/PNG únicamente (WebP/GIF excluidos) | `ImageIO` estándar puede verificar su contenido real sin dependencias nuevas |

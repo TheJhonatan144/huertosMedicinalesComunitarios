@@ -1,10 +1,12 @@
 package ec.edu.epn.huertos.huertos.presentacion;
 import ec.edu.epn.huertos.autenticacion.aplicacion.UsuarioAutenticado;
+import ec.edu.epn.huertos.huertos.aplicacion.EspacioVista;
 import ec.edu.epn.huertos.huertos.aplicacion.FormularioHuerto;
 import ec.edu.epn.huertos.huertos.aplicacion.FormularioPlanta;
 import ec.edu.epn.huertos.huertos.aplicacion.HuertoServicio;
 import jakarta.validation.Valid;
 import java.util.List;
+import java.util.stream.Collectors;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -57,12 +59,11 @@ public class GestorHuertoController {
     @GetMapping("/gestor/huerto")
     String huerto(@AuthenticationPrincipal UsuarioAutenticado usuario, Model model) {
         var huerto = consultas.huertoDeGestor(usuario.getId());
-        List<String> disenosGuardados = consultas.espaciosDeGestor(usuario.getId()).stream().map(ec.edu.epn.huertos.huertos.aplicacion.EspacioVista::getDiseno).toList();
+        List<String> disenosGuardados = disenosGuardados(usuario.getId());
         FormularioHuerto formulario = FormularioHuerto.de(huerto, consultas.comunidadDeGestor(usuario.getId()), disenosGuardados,
                 consultas.gruposCerramientoDeGestor(usuario.getId()));
         model.addAttribute("form", formulario);
-        model.addAttribute("disenosGuardados", disenosGuardados);
-        agregarOpciones(model);
+        agregarOpciones(model, disenosGuardados);
         return "gestor/huerto-form";
     }
 
@@ -70,7 +71,7 @@ public class GestorHuertoController {
     String guardarHuerto(@Valid @ModelAttribute("form") FormularioHuerto form, BindingResult resultado,
                          @AuthenticationPrincipal UsuarioAutenticado usuario, Model model, RedirectAttributes flash) {
         if (resultado.hasErrors()) {
-            agregarOpciones(model);
+            agregarOpciones(model, disenosGuardados(usuario.getId()));
             return "gestor/huerto-form";
         }
         huertos.actualizarHuerto(usuario.getId(), form);
@@ -78,10 +79,18 @@ public class GestorHuertoController {
         return "redirect:/gestor";
     }
 
-    private void agregarOpciones(Model model) {
+    private List<String> disenosGuardados(Long gestorId) {
+        return consultas.espaciosDeGestor(gestorId).stream().map(EspacioVista::getDiseno).toList();
+    }
+
+    private void agregarOpciones(Model model, List<String> disenosGuardados) {
         model.addAttribute("disenos", DISENOS); model.addAttribute("suelos", SUELOS);
         model.addAttribute("cerramientos", CERRAMIENTOS);
         model.addAttribute("abonos", ABONOS);
+        model.addAttribute("nombresDisenosGuardados", DISENOS.stream()
+                .filter(opcion -> disenosGuardados.contains(opcion.getFirst()))
+                .map(opcion -> opcion.get(1))
+                .collect(Collectors.joining(", ")));
     }
 
     @GetMapping("/gestor/plantas")

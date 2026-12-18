@@ -32,7 +32,7 @@
             <div class="col-md-4"><label class="form-label" for="longitud">Longitud</label><input class="form-control" id="longitud" type="number" step="any" th:field="*{longitud}" min="-92.5" max="-75" required><div class="form-text">Debe ser negativa en Ecuador, entre -92.5 y -75.</div></div>
         </div></fieldset>
         <hr class="v2-form-sep">
-        <fieldset class="col-12"><legend class="h5">Espacios y diseños del huerto</legend><p class="small text-muted">Selecciona uno o varios. El área total se distribuirá entre los espacios. Los guardados actualmente son: <span class="fw-semibold" th:text="${#strings.listJoin(disenos.?[#root.disenosGuardados.contains(#this[0])].![#this[1]], ', ')}">Diseños guardados</span>.</p><div class="row g-3">
+        <fieldset class="col-12"><legend class="h5">Espacios y diseños del huerto</legend><p class="small text-muted">Selecciona uno o varios. El área total se distribuirá entre los espacios. Los guardados actualmente son: <span class="fw-semibold" th:text="${nombresDisenosGuardados}">Diseños guardados</span>.</p><div class="row g-3">
             <div class="col-6 col-md-4 col-lg-3" th:each="op : ${disenos}"><input class="btn-check" type="checkbox" th:field="*{disenos}" th:value="${op[0]}"><label class="card h-100 huerto-opcion" th:for="${#ids.prev('disenos')}"><img class="card-img-top ilustracion-opcion" th:src="@{|/img/huerto/disenos/${op[2]}|}" th:alt="${op[1]}"><span class="opcion-seleccionada">✓ Seleccionado</span><span class="card-body py-2" th:text="${op[1]}">Diseño</span></label></div>
         </div></fieldset>
         <hr class="v2-form-sep">

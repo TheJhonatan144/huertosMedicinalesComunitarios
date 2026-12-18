@@ -1,10 +1,12 @@
-# Arquitectura
+# Arquitectura de Allpana V2
 
 ## Estilo y alcance
 
 **Monolito modular por capas**: un proyecto Maven, un JAR, una aplicación Spring Boot y una base PostgreSQL. Los módulos agrupan funciones de negocio; no son microservicios ni despliegues independientes. Las llamadas entre casos de uso siguen siendo síncronas para conservar las transacciones existentes.
 
 `frontend/` contiene las vistas Thymeleaf y los recursos del navegador. Se empaqueta en el mismo JAR: no es una SPA independiente del servidor.
+
+Esta descripción corresponde al código de `Develop` `7fb8cd1` con las correcciones de QA de `32b1f99`. Para los escenarios de aceptación y las verificaciones por característica, consulta la [matriz de calidad V2](matriz-iso-25010-v2.md) y el [informe de QA](informes/Informe_QA_Allpana_V2.pdf).
 
 ## Estructura física
 
@@ -55,10 +57,12 @@ La coordinación entre módulos está en aplicación. Esta arquitectura no decla
 | `huertos` | Huerto real, espacios, cerramientos, catálogo común, plantas seleccionadas y lectura del huerto virtual |
 | `actividades` | Registro, participantes fijados, edición, reenvío, detalle y panel del participante |
 | `evidencias` | Validación de imágenes/videos, almacenamiento, envíos, revisión y limpieza de archivos |
-| `gamificacion` | Recompensas, niveles, puntos, progreso y ranking |
-| `misiones` | Plantillas, dependencias, instancias por huerto y transiciones |
+| `gamificacion` | Recompensas, niveles, puntos, progreso, ranking comunitario e interno, rachas e insignias |
+| `misiones` | Plantillas, dependencias, instancias por huerto y periodo, retos recurrentes y transiciones |
 | `bodega` | CRUD básico de artículos, categorías y cantidades |
-| `publico` | Lecturas del mapa, fichas, portada y ranking público |
+| `publico` | Lecturas del mapa, fichas, portada, ranking público y glosario shuar |
+| `foro` | Temas, respuestas, búsqueda, reportes, moderación y adaptador de IA |
+| `lunar` | Cálculo de fases, calendario, labores tradicionales y exportación ICS |
 | `compartido` | Excepciones de dominio, fechas, seguridad y manejo web de errores |
 | `demo` | Carga sintética al arrancar con perfil demo y base sin usuarios |
 
@@ -90,13 +94,23 @@ La migración `V2026111102__revision_siembra_plantas.sql` se conserva sin altera
 
 ## Persistencia y transacciones
 
-Los servicios declaran lectura por defecto y los comandos mantienen transacciones de escritura. Se conservan autorización, bloqueos e idempotencia existentes.
+Los servicios declaran lectura por defecto y los comandos mantienen transacciones de escritura. Las operaciones críticas combinan autorización en aplicación y restricciones de persistencia.
 
 Las consultas JDBC de misiones pertenecen a `MisionDependenciaRepository`; las fotos iniciales, a `FotoCatalogoInicialRepository`; el bloqueo de asignación, a `AsignacionBloqueo`. La eliminación se coordina en `comunidades.aplicacion.EliminacionComunidadServicio` y ejecuta SQL mediante `comunidades.persistencia.EliminacionComunidadRepository`.
 
-La decisión sobre evidencia sigue siendo una transacción: bloquear envío, validar revisor/comunidad/estado, escribir revisión, actualizar actividad/envío, hacer flush y generar recompensas. No se introduce mensajería asíncrona ni consistencia eventual.
+### Aprobación de evidencias y racha de riego
 
-Flyway gobierna el esquema y Hibernate lo valida. Se mantienen versiones, SQL histórico y checksums de las migraciones. FKs compuestas, índices parciales y triggers continúan respaldando las reglas implementadas. Esta reorganización no equivale a afirmar que todas las invariantes funcionales estén completas; los pendientes están en `cambios-arquitectura.md`.
+En una aprobación, `RevisionServicio` identifica la comunidad del envío, verifica al revisor asignado y toma el bloqueo de la comunidad **antes** de bloquear el envío. La eliminación de comunidad adquiere ese mismo bloqueo antes de modificar sus envíos. El rechazo conserva el bloqueo por envío para proteger la decisión individual.
+
+Dentro de la transacción se comprueban el acceso a la actividad, la prohibición de autorrevisión y el estado pendiente. Se escribe la revisión, se actualizan la actividad y el envío, y se vuelcan los cambios antes de otorgar puntos, completar la misión y evaluar los logros. Al competir por el mismo bloqueo de comunidad, la segunda aprobación puede calcular la racha después de que confirme la primera. PostgreSQL mantiene la unicidad del bono de racha y de las insignias. [Caso concurrente y criterio de cierre](plan-pruebas-v2.md#casos-por-frente).
+
+### Publicación y respuesta automática del foro
+
+`ForoController` llama a `ForoServicio.publicarTema`. La escritura valida el título y la consulta, toma un bloqueo de cuenta para aplicar el cupo diario y confirma el tema. Los errores de campo se muestran junto al control correspondiente y el formulario conserva el texto ingresado.
+
+Con el tema ya guardado, `ForoIaServicio` llama al puerto `GeneradorRespuesta` fuera de la transacción de publicación. La consulta saliente contiene el título y el texto después del saneamiento de patrones, sin los datos del perfil. El adaptador configurado es `GeneradorGemini`. La respuesta se identifica como automática. Ante ausencia del proveedor, error o espera agotada, el hilo conserva el tema y avisa a quien publica. El plazo se configura en `app.foro.ia.plazo-segundos`, con valor 20 en `application.yml`. [Integración del foro](integracion-foro-v2.md) · [Configuración y alcance de las pruebas](foro-ia-v2.md).
+
+Flyway gobierna el esquema y Hibernate lo valida. En la V2 auditada, `2026121501` crea el esquema del foro y `2026121502` agrega retos recurrentes, rachas e insignias. Las claves foráneas compuestas, los índices parciales y los triggers respaldan las reglas de persistencia. Conserva el historial y los checksums al actualizar una base ya migrada. [Orden de migración](integracion-foro-v2.md#orden-de-migración-para-v2).
 
 ## Seguridad, errores y archivos
 
@@ -112,7 +126,7 @@ Se conservan la compensación de subidas fallidas y la cola de borrados posterio
 
 Maven toma las vistas solo de `frontend/`. Las antiguas rutas de plantillas/estáticos bajo `src/main/resources` se excluyen del empaquetado y las pruebas rechazan archivos allí. `bin/` es un árbol heredado ajeno a las fuentes activas y excluido del contexto Docker; no debe editarse ni ejecutarse como esta versión.
 
-Se conserva un despliegue con aplicación, PostgreSQL y almacenamiento de evidencias. Compose declara volúmenes para ambos. La persistencia del almacenamiento de un despliegue externo debe resolverse según su configuración; este cambio no contrata ni configura un proveedor nuevo.
+Docker Compose levanta la aplicación y PostgreSQL con volúmenes para la base y las evidencias. `render.yaml` define el despliegue externo y la ruta de salud. La disponibilidad publicada y la restauración de evidencias se registran en la matriz de calidad. [Guía de despliegue](despliegue.md) · [Inventario de tecnología](decisiones.md#inventario-tecnológico-v2).
 
 ## Comprobaciones ejecutables
 

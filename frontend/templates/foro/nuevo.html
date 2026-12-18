@@ -5,16 +5,21 @@
 <section>
     <a th:href="@{/foro}">Volver al foro</a>
     <h1 class="h2 mt-2">Publicar un tema</h1>
-    <p class="alert alert-warning" role="alert" th:if="${error != null}" th:text="${error}">Error</p>
+    <p class="alert alert-warning" role="alert" th:if="${errorPublicacion != null}" th:text="${errorPublicacion}">Error</p>
     <form method="post" th:action="@{/foro/temas}">
         <div class="mb-3">
             <label class="form-label" for="titulo">Título</label>
-            <input id="titulo" name="titulo" class="form-control" minlength="10" maxlength="120" required th:value="${titulo}">
+            <input id="titulo" name="titulo" class="form-control" minlength="10" maxlength="120" required
+                   th:value="${tituloTema}" th:classappend="${errorTitulo != null ? 'is-invalid' : ''}"
+                   th:attr="aria-describedby=${errorTitulo != null ? 'error-titulo' : null}, aria-invalid=${errorTitulo != null ? 'true' : null}">
+            <p class="invalid-feedback" id="error-titulo" role="alert" th:if="${errorTitulo != null}" th:text="${errorTitulo}"></p>
         </div>
         <div class="mb-3">
             <label class="form-label" for="texto">Consulta</label>
-            <textarea id="texto" name="texto" class="form-control" rows="6" minlength="20" maxlength="2000"
-                      aria-describedby="aviso-publicacion" required th:text="${texto}"></textarea>
+            <textarea id="texto" name="texto" class="form-control" rows="6" minlength="20" maxlength="2000" required
+                      th:text="${consultaTema}" th:classappend="${errorConsulta != null ? 'is-invalid' : ''}"
+                      th:attr="aria-describedby=${errorConsulta != null ? 'aviso-publicacion error-consulta' : 'aviso-publicacion'}, aria-invalid=${errorConsulta != null ? 'true' : null}"></textarea>
+            <p class="invalid-feedback" id="error-consulta" role="alert" th:if="${errorConsulta != null}" th:text="${errorConsulta}"></p>
             <p id="aviso-publicacion" class="form-text">El tema es público. Evita incluir datos personales.</p>
         </div>
         <button class="btn btn-huerto" type="submit">Publicar</button>

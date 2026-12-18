@@ -20,6 +20,13 @@ public interface EnvioEvidenciaRepository extends JpaRepository<EnvioEvidencia, 
     @Query("select e from EnvioEvidencia e where e.id = :id")
     Optional<EnvioEvidencia> bloquearPorId(@Param("id") Long id);
 
+    @Query("""
+            select a.comunidadId from EnvioEvidencia e
+            join ec.edu.epn.huertos.actividades.dominio.Actividad a on a.id = e.actividadId
+            where e.id = :id
+            """)
+    Optional<Long> buscarComunidadId(@Param("id") Long id);
+
     @Query("select coalesce(max(e.numero), 0) from EnvioEvidencia e where e.actividadId = :actividadId")
     int ultimoNumero(@Param("actividadId") Long actividadId);
 

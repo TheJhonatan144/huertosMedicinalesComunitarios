@@ -27,6 +27,21 @@ public class ForoServicio {
     private static final int POR_PAGINA = 20;
     private static final int LIMITE_DIARIO = 5;
 
+    public enum CampoTema { TITULO, CONSULTA }
+
+    public static final class CampoTemaInvalido extends ReglaNegocioException {
+        private final CampoTema campo;
+
+        private CampoTemaInvalido(CampoTema campo, String mensaje) {
+            super(mensaje);
+            this.campo = campo;
+        }
+
+        public CampoTema campo() {
+            return campo;
+        }
+    }
+
     private final ForoRepository foro;
     private final UsuarioRepository usuarios;
     private final AutorizacionServicio autorizacion;
@@ -59,8 +74,8 @@ public class ForoServicio {
     @Transactional
     public long publicarTema(UsuarioAutenticado usuario, String titulo, String texto) {
         long autor = cuenta(usuario);
-        String tituloValidado = validar(titulo, 10, 120, "El título");
-        String textoValidado = validar(texto, 20, 2000, "La consulta");
+        String tituloValidado = validarCampoTema(titulo, 10, 120, "El título", CampoTema.TITULO);
+        String textoValidado = validarCampoTema(texto, 20, 2000, "La consulta", CampoTema.CONSULTA);
         // Dos publicaciones del mismo autor deben comprobar el cupo de forma consecutiva.
         if (usuarios.bloquearPorId(autor).filter(u -> u.isActivo()).isEmpty()) {
             throw new AccessDeniedException("La cuenta no está activa.");
@@ -155,6 +170,14 @@ public class ForoServicio {
             throw new ReglaNegocioException(campo + " debe tener entre " + minimo + " y " + maximo + " caracteres.");
         }
         return texto;
+    }
+
+    private static String validarCampoTema(String valor, int minimo, int maximo, String etiqueta, CampoTema campo) {
+        try {
+            return validar(valor, minimo, maximo, etiqueta);
+        } catch (ReglaNegocioException e) {
+            throw new CampoTemaInvalido(campo, e.getMessage());
+        }
     }
 
     private static RecursoNoEncontradoException contenidoNoDisponible() {

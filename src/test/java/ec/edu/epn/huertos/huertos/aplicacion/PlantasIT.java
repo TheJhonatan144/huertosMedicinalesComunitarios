@@ -118,6 +118,7 @@ class PlantasIT extends PruebaIntegracion {
         siembra.setPlantada(true);
         var otra = catalogo.seleccionar(b.gestorUsuario().getId(), especieId, siembra);
         String ruta = "/gestor/plantas/" + planta.getId() + "/eliminar";
+        String quitar = "/gestor/plantas/" + planta.getId() + "/plantada";
         var gestorA = new UsuarioAutenticado(a.gestorUsuario());
         var gestorB = new UsuarioAutenticado(b.gestorUsuario());
 
@@ -127,10 +128,18 @@ class PlantasIT extends PruebaIntegracion {
                         .andReturn()
                         .getResponse()
                         .getContentAsString();
-        assertThat(lista).contains("action=\"" + ruta + "\"", "data-confirmar=");
+        assertThat(lista).contains("action=\"" + quitar + "\"", "Quitar del huerto")
+                .doesNotContain("action=\"" + ruta + "\"");
         mvc.perform(post(ruta).with(user(gestorB)).with(csrf())).andExpect(status().isForbidden());
         mvc.perform(post(ruta).with(user(gestorA))).andExpect(status().isForbidden());
         assertThat(servicio.plantasPlantadasDeGestor(a.gestorUsuario().getId())).hasSize(1);
+        mvc.perform(post(quitar).with(user(gestorA)).with(csrf()).param("plantada", "false"))
+                .andExpect(redirectedUrl("/gestor/plantas"));
+        assertThat(servicio.plantasDeGestor(a.gestorUsuario().getId())).hasSize(1);
+        assertThat(servicio.plantasPlantadasDeGestor(a.gestorUsuario().getId())).isEmpty();
+        String listaPorPlantar = mvc.perform(get("/gestor/plantas").with(user(gestorA)))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        assertThat(listaPorPlantar).contains("action=\"" + ruta + "\"", "data-confirmar=");
         mvc.perform(post(ruta).with(user(gestorA)).with(csrf()))
                 .andExpect(redirectedUrl("/gestor/plantas"));
 
