@@ -4,6 +4,7 @@ import ec.edu.epn.huertos.autenticacion.aplicacion.UsuarioAutenticado;
 import ec.edu.epn.huertos.compartido.dominio.ReglaNegocioException;
 import ec.edu.epn.huertos.foro.aplicacion.ForoIaServicio;
 import ec.edu.epn.huertos.foro.aplicacion.ForoServicio;
+import ec.edu.epn.huertos.foro.aplicacion.ForoServicio.CampoTemaInvalido;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -42,21 +43,29 @@ public class ForoController {
     String publicar(@AuthenticationPrincipal UsuarioAutenticado usuario,
                     @RequestParam(defaultValue = "") String titulo, @RequestParam(defaultValue = "") String texto,
                     Model modelo, HttpServletResponse respuesta, RedirectAttributes destino) {
+        long temaId;
         try {
-            long temaId = foro.publicarTema(usuario, titulo, texto);
-            // El tema ya está guardado: si la IA falla, el tema sigue publicado.
-            if (!foroIa.responderAutomaticamente(temaId)) {
-                destino.addFlashAttribute("avisoIa",
-                        "La respuesta automática no está disponible por ahora. La comunidad podrá responder tu tema.");
-            }
-            return "redirect:/foro/temas/" + temaId;
+            temaId = foro.publicarTema(usuario, titulo, texto);
         } catch (ReglaNegocioException e) {
             respuesta.setStatus(HttpStatus.UNPROCESSABLE_CONTENT.value());
-            modelo.addAttribute("error", e.getMessage());
-            modelo.addAttribute("titulo", titulo);
-            modelo.addAttribute("texto", texto);
+            String atributo = "errorPublicacion";
+            if (e instanceof CampoTemaInvalido invalido) {
+                atributo = switch (invalido.campo()) {
+                    case TITULO -> "errorTitulo";
+                    case CONSULTA -> "errorConsulta";
+                };
+            }
+            modelo.addAttribute(atributo, e.getMessage());
+            modelo.addAttribute("tituloTema", titulo);
+            modelo.addAttribute("consultaTema", texto);
             return "foro/nuevo";
         }
+        // Si la IA falla, el tema ya está publicado.
+        if (!foroIa.responderAutomaticamente(temaId)) {
+            destino.addFlashAttribute("avisoIa",
+                    "La respuesta automática no está disponible por ahora. La comunidad podrá responder tu tema.");
+        }
+        return "redirect:/foro/temas/" + temaId;
     }
 
     @GetMapping("/foro/temas/{temaId}")

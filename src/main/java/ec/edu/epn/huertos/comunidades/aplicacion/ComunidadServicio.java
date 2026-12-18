@@ -25,6 +25,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Propagation;
 
 @Service
 @org.springframework.transaction.annotation.Transactional(readOnly = true)
@@ -74,6 +75,13 @@ public class ComunidadServicio {
     @Transactional(readOnly = true)
     public Comunidad comunidad(Long id) {
         return comunidades.findById(id).orElseThrow(() -> new RecursoNoEncontradoException("La comunidad no existe."));
+    }
+
+    /** Serializa las aprobaciones que calculan recompensas sobre toda la comunidad. */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void bloquearParaAprobarEvidencia(Long comunidadId) {
+        comunidades.bloquearPorId(comunidadId)
+                .orElseThrow(() -> new RecursoNoEncontradoException("La comunidad no existe."));
     }
 
     @Transactional(readOnly = true)

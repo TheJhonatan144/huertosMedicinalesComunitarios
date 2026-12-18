@@ -32,7 +32,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Casos de uso del administrador de evidencias. La decisión, su historial y la recompensa se resuelven
- * en una sola transacción; el envío se bloquea con SELECT ... FOR UPDATE para serializar revisiones concurrentes.
+ * en una sola transacción. El bloqueo del envío impide revisar dos veces la misma evidencia;
+ * el de la comunidad serializa las aprobaciones que calculan logros compartidos.
  */
 @Service
 @org.springframework.transaction.annotation.Transactional(readOnly = true)
@@ -137,6 +138,13 @@ public class RevisionServicio {
         if (decision != EstadoRevision.APROBADA && decision != EstadoRevision.RECHAZADA) {
             throw new ReglaNegocioException("La decisión debe ser aprobar o rechazar.");
         }
+        if (decision == EstadoRevision.APROBADA) {
+            Long comunidadId = envios.buscarComunidadId(envioId)
+                    .orElseThrow(() -> new RecursoNoEncontradoException("El envío no existe."));
+            exigirRevisorAsignado(revisorId, comunidadId);
+            // La eliminación de una comunidad toma este mismo bloqueo antes de tocar sus envíos.
+            comunidades.bloquearParaAprobarEvidencia(comunidadId);
+        }
         EnvioEvidencia envio = envios.bloquearPorId(envioId)
                 .orElseThrow(() -> new RecursoNoEncontradoException("El envío no existe."));
         Actividad actividad = actividadRevisable(revisorId, envio);
@@ -169,12 +177,16 @@ public class RevisionServicio {
     private Actividad actividadRevisable(Long revisorId, EnvioEvidencia envio) {
         Actividad actividad = actividades.findById(envio.getActividadId())
                 .orElseThrow(() -> new RecursoNoEncontradoException("La actividad no existe."));
-        if (!comunidades.revisorAsignado(revisorId, actividad.getComunidadId())) {
-            throw new AccessDeniedException("La comunidad no está asignada a este revisor");
-        }
+        exigirRevisorAsignado(revisorId, actividad.getComunidadId());
         if (actividad.getRegistradaPor().equals(revisorId)) {
             throw new AccessDeniedException("Un revisor no puede revisar actividades registradas por él mismo");
         }
         return actividad;
+    }
+
+    private void exigirRevisorAsignado(Long revisorId, Long comunidadId) {
+        if (!comunidades.revisorAsignado(revisorId, comunidadId)) {
+            throw new AccessDeniedException("La comunidad no está asignada a este revisor");
+        }
     }
 }
