@@ -65,7 +65,7 @@
     </div>
     <div class="v2-racha-bono" role="progressbar" aria-label="Avance hacia el bono de racha"
          th:attr="aria-valuenow=${dias},aria-valuemin=0,aria-valuemax=7,aria-valuetext=${dias} + ' de 7 días'">
-        <div class="v2-racha-moneda"><img th:src="@{/img/juego/moneda.svg}" width="34" height="40" alt=""><div><b>+15</b><span>bono comunitario</span></div></div>
+        <div class="v2-racha-moneda"><img th:src="@{/img/juego/moneda.svg}" width="36" height="36" alt=""><div><b>+15</b><span>bono comunitario</span></div></div>
         <span class="v2-racha-falta" th:if="${estado.bonoObtenido()}">Bono de 15 puntos comunitarios obtenido.</span>
         <span class="v2-racha-falta" th:unless="${estado.bonoObtenido()}"
               th:utext="${estado.racha().faltanParaBono() == 0} ? 'Siete días seguidos: el bono se otorga al aprobar el riego.' : 'Faltan <b>' + ${estado.racha().faltanParaBono()} + (${estado.racha().faltanParaBono() == 1} ? ' día' : ' días') + '</b> seguidos para ganarlo.'">Faltan 7 días.</span>
