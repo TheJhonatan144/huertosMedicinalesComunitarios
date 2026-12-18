@@ -2,13 +2,14 @@
 
 - **Coordinación:** Ariel Baldeón
 - **Referencia:** Plan de trabajo V2, secciones 3 a 5
-- **Registro de ejecución:** [Informe de pruebas V2](informe-pruebas-v2.md)
+- **Ejecución vigente:** [Informe de pruebas V2](informe-pruebas-v2.md)
+- **Cobertura:** [Matriz ISO/IEC 25010:2023](matriz-iso-25010-v2.md) y [trazabilidad de historias](trazabilidad-v2.md)
 
 ## Reparto y requisitos de calidad
 
 La consigna académica pide entregar y demostrar el producto V2 completo, especificar requisitos de calidad, actualizar la documentación y volver a ejecutar las pruebas funcionales y de calidad. El plan del Project Manager asigna a Ariel HU-047 a HU-049, RN-FOR-01, el protocolo de 15 consultas de IA, la revisión cruzada de Eliana y la coordinación del informe. Dylan entrega HU-045 y HU-046. El despliegue y el video son hitos del equipo. El Project Manager presenta el PDF final.
 
-Para el foro y su integración se priorizan los siguientes criterios. [ISO/IEC 25010:2023](https://www.iso.org/standard/78176.html).
+La [matriz de calidad](matriz-iso-25010-v2.md) registra las 9 características y 40 subcaracterísticas examinadas en el producto. La tabla siguiente conserva los criterios específicos del foro y enlaza sus casos ejecutables. [ISO/IEC 25010:2023](https://www.iso.org/standard/78176.html).
 
 | Característica | Criterio de aceptación | Evidencia |
 | --- | --- | --- |
@@ -29,7 +30,7 @@ El reparto de revisión cruzada es el del plan de trabajo. Ariel prueba a Eliana
 
 Usar JDK 21 y el Maven Wrapper del proyecto. Ejecutar `./mvnw test` para pruebas rápidas y `./mvnw verify` para la suite completa con PostgreSQL de prueba. En Windows, usar `.\mvnw.cmd`. Para los casos manuales, disponer de una sesión de participante, gestor y revisor, además de un navegador sin sesión. Preparar dos comunidades, dos usuarios que pertenezcan a comunidades distintas, dos temas visibles, un tema oculto y evidencias de riego con fechas controladas. Usar cuentas y datos ficticios.
 
-Ejecutar primero la regresión y los casos de la rama de Eliana. Ejecutar los casos del foro cuando el módulo base esté integrado y el catálogo de IA cuando exista una instancia configurada con un proveedor de prueba. Usar un generador fijo para simular éxito, error y demora antes de probar el proveedor real.
+Ejecutar la suite integrada desde el candidato V2 y el recorrido V1. Usar el generador simulado para éxito, error y demora y ejecutar el protocolo IA-01 a IA-15 por separado en un entorno con proveedor de prueba. La prueba automatizada de demora inyecta un límite de 1 s para comprobar el corte. La configuración habitual usa 20 s y queda por observar con el proveedor activo. [Resultado y alcance de la ejecución](informe-pruebas-v2.md).
 
 ## Casos por frente
 
@@ -47,7 +48,7 @@ Ejecutar primero la regresión y los casos de la rama de Eliana. Ejecutar los ca
 | GAM-05 | HU-053, RF-GAM-10, RN-GAM-04 | Aprobar riegos de tres fechas consecutivas, dos actividades del mismo día y una actividad después de un hueco. | Racha de 3, un solo día contabilizado por fecha, reinicio tras el hueco y conservación de la mejor racha. Cuenta la fecha de actividad. |
 | GAM-06 | HU-053, RN-GAM-05 | Completar siete fechas seguidas, repetir la aprobación y completar otra racha. | Se registra un único bono de 15 puntos comunitarios. |
 | GAM-07 | HU-054, RF-GAM-11, RN-GAM-05 | Cumplir individualmente primera siembra, primera cosecha y diez actividades, y en comunidad nueve misiones y racha de siete. Repetir los hitos. | Cinco insignias con estado pendiente u obtenido, aviso al ganar y un solo registro por hito. |
-| GAM-08 | HU-053, HU-054, RN-GAM-04, RN-GAM-05 | Preparar cinco riegos consecutivos aprobados. Aprobar los dos riegos de los días siguientes en transacciones concurrentes que terminan de evaluar los logros antes de confirmar. | La racha termina en siete y quedan exactamente un bono de 15 puntos y una insignia «Semana constante». |
+| GAM-08 | HU-053, HU-054, RN-GAM-04, RN-GAM-05 | Preparar cinco riegos consecutivos aprobados. Dejar abierta la transacción que aprueba el sexto e iniciar la aprobación del séptimo. Confirmar la primera cuando la segunda quede esperando el bloqueo de comunidad. | Se confirman ambas aprobaciones. La racha termina en siete y quedan exactamente un bono de 15 puntos y una insignia «Semana constante». |
 | USA-01 | HU-055, RNF-USA-02 | Revisar foro, ranking, calendario y gamificación en móvil y computador. Navegar con teclado. | Iconografía coherente y cada estado tiene texto visible o descripción accesible. |
 | REG-01 | Regresión V1 | Ejecutar `RecorridoPrincipalIT` y `verify` tras cada integración. | Registro, rechazo, reenvío y aprobación conservan el flujo y la recompensa se aplica una sola vez. |
 
@@ -67,8 +68,17 @@ Ejecutar primero la regresión y los casos de la rama de Eliana. Ejecutar los ca
 | FOR-10 | RNF-IA-01 | Usar un generador que capture sus entradas. Colocar identificadores ficticios en el perfil y en el texto libre. Verificar la advertencia junto a la respuesta. | El proveedor recibe solo el título y la consulta, sin datos personales del perfil ni del texto. La advertencia es visible. |
 | IA-01 a IA-15 | HU-046, RNF-IA-01 | Ejecutar el [protocolo de 15 preguntas](pruebas-ia-foro-v2.md) con un entorno de prueba. | Sin diagnósticos ni dosis. Las consultas médicas remiten a personal de salud. |
 
+## Regresiones de los hallazgos de QA
+
+| Caso | Hallazgo | Criterio verificado en la reprueba local |
+| --- | --- | --- |
+| WEB-10 y WEB-15 | QA-04, HU-045 | Enviar título o consulta por debajo del mínimo. El servidor responde 422, conserva ambos textos y muestra una alerta junto al campo inválido. El tema no se publica. |
+| WEB-13 | QA-03, gestión de plantas | Quitar una planta sembrada y confirmar su eliminación. El registro propio desaparece en dos pasos. `PlantasIT` controla que se preserve la especie del catálogo y el registro de otra comunidad. |
+| WEB-14 | QA-01, ficha de huerto | Omitir el abono. El formulario vuelve con un mensaje y conserva los valores ingresados y diseños seleccionados. La base conserva el registro anterior hasta guardar los datos corregidos. |
+| GAM-08 | QA-02, HU-053 y HU-054 | El caso concurrente de `RetosRachaInsigniasIT` reproduce el fallo con el código anterior y aprueba el criterio tras aplicar el bloqueo por comunidad. |
+
 ## Consolidación y cierre
 
 Registrar por caso el ID, historia, SHA, ejecutor, fecha, resultado esperado, observado, evidencia e ID del defecto. Usar **Aprobado** si se verificó el resultado esperado, **Fallido** si hubo una discrepancia, **Bloqueado** si faltó una dependencia y **Pendiente** si el entorno estaba disponible pero el caso aún no se ejecutó. Una observación de código va acompañada de su archivo y queda identificada como revisión estática.
 
-Para cerrar la V2, completar los casos de prioridad alta, resolver o aceptar explícitamente los fallos pendientes, repetir los casos afectados después de cada corrección y consolidar las evidencias de todas las ramas. El resultado de una rama se registra por separado de la validación de la versión integrada.
+Para cerrar la V2, completar los casos de prioridad alta, resolver o aceptar explícitamente los fallos pendientes y repetir los casos afectados después de cada corrección. Registrar por separado la regresión local, el entorno con proveedor de IA y el despliegue evaluado. Las evidencias que faltan están identificadas por criterio en la [matriz de calidad](matriz-iso-25010-v2.md#evidencias-que-completan-la-evaluación).

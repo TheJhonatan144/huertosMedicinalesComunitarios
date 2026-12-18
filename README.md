@@ -13,7 +13,7 @@ revisión humana autorizada → aprobación o rechazo (con observaciones y reenv
 
 Java 21 · Spring Boot 4.1.2 · Maven Wrapper · Thymeleaf + Bootstrap 5 + JavaScript · Spring Security · PostgreSQL 17 ·
 Spring Data JPA/Hibernate + Flyway · Docker Compose · JUnit Jupiter + Testcontainers · Leaflet + OpenStreetMap.
-Detalle de versiones en [docs/decisiones.md](docs/decisiones.md).
+Versiones configuradas y herramientas de la reprueba en el [inventario tecnológico V2](docs/decisiones.md#inventario-tecnológico-v2).
 
 ## Requisitos
 
@@ -67,7 +67,7 @@ En Render, guarda `FORO_IA_CLAVE` en **Environment** del servicio web `allpana`.
 .\mvnw.cmd "-Dit.test=ForoIT,RecorridoPrincipalIT" verify
 ```
 
-Consulta el [plan V2](docs/plan-pruebas-v2.md), el [informe de resultados](docs/informe-pruebas-v2.md) y el [contrato del foro](docs/integracion-foro-v2.md) para la integración con IA y el orden de las migraciones.
+Consulta el [plan V2](docs/plan-pruebas-v2.md), el [informe de resultados](docs/informe-pruebas-v2.md), la [matriz de calidad ISO/IEC 25010:2023](docs/matriz-iso-25010-v2.md) y el [contrato del foro](docs/integracion-foro-v2.md) para la integración con IA y el orden de las migraciones.
 
 ## Cuentas de demostración (solo perfil `demo`)
 
@@ -134,13 +134,18 @@ frontend/static/                   CSS, JavaScript, imágenes y librerías local
 docs/                              documentación académica y técnica
 ```
 
-## Documentación
+## Documentación de V2
 
-Los tres documentos fundamentales de la entrega son:
+- [Plan de trabajo, historias y criterios de aceptación](entrega_desarrollo_allpana_v2/Plan_trabajo_V2_Allpana.docx).
+- [Arquitectura vigente](docs/arquitectura.md) y [paquete de diseño V2](entrega_desarrollo_allpana_v2/LEEME.md).
+- [Matriz ISO/IEC 25010:2023](docs/matriz-iso-25010-v2.md) y [trazabilidad de las historias V2](docs/trazabilidad-v2.md).
+- [Plan de pruebas](docs/plan-pruebas-v2.md), [informe de QA V2](docs/informes/Informe_QA_Allpana_V2.pdf) y [casos ejecutados y evidencias](docs/informes/Evidencias_QA_Allpana_V2.zip).
 
-1. **Diseño del sistema:** `Informe_diseno_Allpana` (nombre acordado por el equipo; integrar el archivo final en `docs/referencias/`).
-2. **Requisitos:** `Requisitos Huertos Medicinales Comunitarios.pdf` (documento fuente; integrar la copia final en `docs/referencias/`).
-3. **Casos de prueba:** `Casos de prueba.pdf` (documento de TDD y pruebas del incremento; integrar la copia final en `docs/referencias/`).
+### Referencias históricas
+
+- [Diseño técnico e interfaces](docs/informes_finales/Informe_diseno_Allpana.pdf).
+- [Requisitos e historias de V1](docs/informes_finales/01_Requisitos_Historias_V1.pdf).
+- [Casos de prueba de V1](docs/informes_finales/05_Pruebas_V1.pdf).
 
 La documentación técnica vigente está en [arquitectura](docs/arquitectura.md), [decisiones](docs/decisiones.md),
 [integración de Develop](docs/integracion-develop.md), [pruebas](docs/pruebas.md), [calidad de pruebas](docs/calidad-pruebas.md),
@@ -157,7 +162,7 @@ Las pantallas siguen en `frontend/templates` y `frontend/static`; se empaquetan 
 
 ## Informe técnico y calidad de pruebas
 
-- [Informe de arquitectura y diseño técnico (PDF)](docs/informes/02_Arquitectura_V1.pdf).
+- [Informe histórico de arquitectura y diseño técnico V1 (PDF)](docs/informes/02_Arquitectura_V1.pdf).
 - [Diagrama de clases: tres vistas UML (PDF)](docs/informes/Diagrama_clases.pdf), con versiones SVG y PNG en la misma carpeta.
 - [Contenido editable y generador del informe](docs/informes/fuentes/LEEME.md).
 - [Calidad y refactorización de pruebas](docs/calidad-pruebas.md) y [guía de ejecución](src/test/README.md).
