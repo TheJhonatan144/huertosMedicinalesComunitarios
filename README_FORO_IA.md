@@ -31,7 +31,7 @@ notepad .env
 En el **Bloc de notas** (no en PowerShell), completa estas líneas. Si no existen, agrégalas al final:
 
 ```
-FORO_IA_CLAVE=AQ.Ab8RN6I8HGDJ0jdpiNliXELtq9HkYU2QHyEfEzNgxpMNL9U-Mw
+FORO_IA_CLAVE=PEGA_AQUI_TU_CLAVE
 FORO_IA_MODELO=gemini-3.5-flash-lite
 ```
 

@@ -143,9 +143,9 @@ docs/                              documentación académica y técnica
 
 ### Referencias históricas
 
-- [Diseño técnico e interfaces](docs/informes_finales/Informe_diseno_Allpana.pdf).
-- [Requisitos e historias de V1](docs/informes_finales/01_Requisitos_Historias_V1.pdf).
-- [Casos de prueba de V1](docs/informes_finales/05_Pruebas_V1.pdf).
+- [Diseño técnico e interfaces](docs/informes_finales/informes_V1/Informe_diseno_Allpana.pdf).
+- [Requisitos e historias de V1](docs/informes_finales/informes_V1/01_Requisitos_Historias_V1.pdf).
+- [Casos de prueba de V1](docs/informes_finales/informes_V1/05_Pruebas_V1.pdf).
 
 La documentación técnica vigente está en [arquitectura](docs/arquitectura.md), [decisiones](docs/decisiones.md),
 [integración de Develop](docs/integracion-develop.md), [pruebas](docs/pruebas.md), [calidad de pruebas](docs/calidad-pruebas.md),
