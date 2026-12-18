@@ -45,6 +45,26 @@ class ForoIT extends PruebaIntegracion {
     }
 
     @Test
+    void publicarConDatosInvalidosConservaLaEntradaYVinculaElErrorAlCampo() throws Exception {
+        String tituloInvalido = mvc.perform(post("/foro/temas").with(user(participante)).with(csrf())
+                        .param("titulo", "Riego").param("texto", CONSULTA))
+                .andExpect(status().is(422)).andReturn().getResponse().getContentAsString();
+        assertThat(tituloInvalido).contains("value=\"Riego\"", CONSULTA,
+                        "aria-describedby=\"error-titulo\"", "aria-invalid=\"true\"")
+                .doesNotContain("value=\"Publicar un tema\"", "id=\"error-consulta\"");
+        assertThat(tituloInvalido).containsOnlyOnce("El título debe tener entre 10 y 120 caracteres.");
+
+        String consultaInvalida = mvc.perform(post("/foro/temas").with(user(participante)).with(csrf())
+                        .param("titulo", "Riego en el huerto").param("texto", "Duda"))
+                .andExpect(status().is(422)).andReturn().getResponse().getContentAsString();
+        assertThat(consultaInvalida).contains("value=\"Riego en el huerto\"", "Duda</textarea>",
+                        "aria-describedby=\"aviso-publicacion error-consulta\"", "aria-invalid=\"true\"")
+                .doesNotContain("id=\"error-titulo\"");
+        assertThat(consultaInvalida).containsOnlyOnce("La consulta debe tener entre 20 y 2000 caracteres.");
+        assertThat(foro.buscar("", 0).elementos()).isEmpty();
+    }
+
+    @Test
     void laLecturaEsPublicaYLaBusquedaIncluyeTituloYTextoEnOrden() throws Exception {
         long antiguo = foro.publicarTema(participante, "Riego por la mañana", CONSULTA);
         long reciente = foro.publicarTema(participante, "Cuidados por la tarde", CONSULTA + " Pregunta de riego.");

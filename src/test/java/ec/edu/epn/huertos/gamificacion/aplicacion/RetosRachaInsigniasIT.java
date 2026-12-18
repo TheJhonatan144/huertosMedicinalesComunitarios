@@ -17,15 +17,20 @@ import ec.edu.epn.huertos.evidencias.persistencia.EnvioEvidenciaRepository;
 import ec.edu.epn.huertos.misiones.aplicacion.MisionServicio;
 import ec.edu.epn.huertos.misiones.aplicacion.MisionServicio.MisionVista;
 import ec.edu.epn.huertos.misiones.dominio.EstadoMision;
+import ec.edu.epn.huertos.soporte.concurrencia.EjecucionConcurrente;
 import ec.edu.epn.huertos.soporte.datos.FabricaDatos;
 import ec.edu.epn.huertos.soporte.datos.FabricaDatos.Escenario;
 import ec.edu.epn.huertos.soporte.datos.ImagenesPrueba;
 import ec.edu.epn.huertos.soporte.integracion.PruebaIntegracion;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.transaction.TransactionStatus;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /** Retos periódicos, racha de riego e insignias contra PostgreSQL real (HU-052, HU-053, HU-054). */
 class RetosRachaInsigniasIT extends PruebaIntegracion {
@@ -41,6 +46,7 @@ class RetosRachaInsigniasIT extends PruebaIntegracion {
     @Autowired SolicitudComunidadServicio solicitudes;
     @Autowired SolicitudComunidadRepository solicitudesRepo;
     @Autowired JdbcTemplate jdbc;
+    @Autowired TransactionTemplate transacciones;
 
     private Long registrar(Escenario e, TipoActividad tipo, LocalDate fecha, List<Integrante> quienes, Long misionId) {
         FormularioActividad form = new FormularioActividad();
@@ -187,6 +193,69 @@ class RetosRachaInsigniasIT extends PruebaIntegracion {
                         comunidad)).isEqualTo(1);
         assertThat(contar("select count(*) from insignia_otorgada where comunidad_id = ? and codigo = 'SEMANA_CONSTANTE'",
                         comunidad)).isEqualTo(1);
+    }
+
+    @Test
+    void dosAprobacionesConcurrentesRegistranUnSoloBonoYUnaSolaInsignia() throws Exception {
+        Escenario e = fabrica.escenario(1);
+        Long comunidad = e.comunidad().getId();
+        LocalDate hoy = Fechas.hoy();
+        List<Integrante> integrantes = List.of(e.gestor());
+        for (int dias = 6; dias >= 2; dias--) {
+            aprobar(e, registrar(e, TipoActividad.RIEGO, hoy.minusDays(dias), integrantes, null));
+        }
+        Long ayer = registrar(e, TipoActividad.RIEGO, hoy.minusDays(1), integrantes, null);
+        Long hoyId = registrar(e, TipoActividad.RIEGO, hoy, integrantes, null);
+        var primeraAprobada = new CompletableFuture<Void>();
+        var segundoPid = new CompletableFuture<Integer>();
+        var segundaAprobada = new CompletableFuture<Void>();
+
+        assertThat(EjecucionConcurrente.exitos(List.of(
+                () -> {
+                    TransactionStatus primera = transacciones.getTransactionManager()
+                            .getTransaction(transacciones);
+                    try {
+                        aprobar(e, ayer);
+                        primeraAprobada.complete(null);
+                        esperarSegundaAprobacion(segundoPid.get(8, TimeUnit.SECONDS), segundaAprobada);
+                    } catch (Exception | AssertionError error) {
+                        transacciones.getTransactionManager().rollback(primera);
+                        throw error;
+                    }
+                    transacciones.getTransactionManager().commit(primera);
+                    return true;
+                },
+                () -> {
+                    primeraAprobada.get(8, TimeUnit.SECONDS);
+                    transacciones.executeWithoutResult(estado -> {
+                        segundoPid.complete(jdbc.queryForObject("select pg_backend_pid()", Integer.class));
+                        aprobar(e, hoyId);
+                        segundaAprobada.complete(null);
+                    });
+                    return true;
+                }))).isEqualTo(2);
+
+        assertThat(rachas.de(comunidad).actual()).isEqualTo(7);
+        assertThat(contar("select count(*) from recompensa_comunitaria where comunidad_id = ? and motivo = 'BONO_RACHA'",
+                comunidad)).isEqualTo(1);
+        assertThat(contar("select puntos from recompensa_comunitaria where comunidad_id = ? and motivo = 'BONO_RACHA'",
+                comunidad)).isEqualTo(15);
+        assertThat(contar("select count(*) from insignia_otorgada where comunidad_id = ? and codigo = 'SEMANA_CONSTANTE'",
+                comunidad)).isEqualTo(1);
+    }
+
+    private void esperarSegundaAprobacion(int segundoPid, CompletableFuture<Void> segundaAprobada)
+            throws InterruptedException {
+        long limite = System.nanoTime() + TimeUnit.SECONDS.toNanos(8);
+        while (System.nanoTime() < limite) {
+            // Con el arreglo, la segunda transacción espera el bloqueo. Sin él, aprueba antes del primer commit.
+            if (segundaAprobada.isDone() || Boolean.TRUE.equals(jdbc.queryForObject(
+                    "select pg_backend_pid() = any(pg_blocking_pids(?))", Boolean.class, segundoPid))) {
+                return;
+            }
+            TimeUnit.MILLISECONDS.sleep(20);
+        }
+        throw new AssertionError("La segunda aprobación no terminó ni esperó el bloqueo de la primera");
     }
 
     @Test
