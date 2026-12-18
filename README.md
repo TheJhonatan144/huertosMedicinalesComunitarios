@@ -80,6 +80,8 @@ Contraseña de todas: `Demo-2026!` (configurable con `DEMO_CLAVE`). **Son creden
 | `revisor_b` | Administrador del Ministerio de Salud | revisa solo B y gestiona solicitudes comunitarias |
 | `admin_tecnico` | Administrador técnico | crea cuentas MSP y controla reasignaciones excepcionales |
 
+` | Administrador técnico | crea cuentas MSP y controla reasignaciones excepcionales |
+
 Las cuentas demo las crea el cargador sintético ([DatosDemo](src/main/java/ec/edu/epn/huertos/demo/aplicacion/DatosDemo.java)). También se puede crear una cuenta personal desde la portada; esta empieza sin comunidad. Crear una comunidad y su primer huerto genera una solicitud que el Administrador del Ministerio de Salud debe aprobar. Para integrarse a otra comunidad, el gestor envía una invitación que la persona acepta desde Mi cuenta.
 
 En un despliegue, el primer administrador técnico se puede provisionar una sola vez definiendo `ADMIN_TECNICO_USUARIO`, `ADMIN_TECNICO_NOMBRE` y `ADMIN_TECNICO_CLAVE` en el entorno; la clave debe tener al menos 12 caracteres. En una base demo vacía se crea además la cuenta `admin_tecnico` con la contraseña demo. Retira las variables de bootstrap tras usarlas. El administrador técnico crea usuarios MSP con una clave inicial y reasigna comunidades solo como excepción, indicando motivo.
